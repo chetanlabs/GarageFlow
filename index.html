@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GarageFlow — Garage Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
    GarageFlow — Core Design System & Base Styles (style.css)
@@ -44,7 +47,7 @@
   --color-border-subtle: #edf2f7;
 
   /* Mobile-First Typography Scale (Section 6 Guidelines) */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-sans: 'Poppins', sans-serif;
   --text-xs: 0.75rem;      /* 12px - small labels */
   --text-sm: 0.875rem;     /* 14px - secondary information */
   --text-base: 1rem;       /* 16px - body text & buttons */
@@ -94,6 +97,10 @@
   padding: 0;
 }
 
+html, body {
+  font-family: 'Poppins', sans-serif;
+}
+
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -104,8 +111,9 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: 'Poppins', sans-serif;
   font-size: var(--text-base);
+  font-weight: 500;
   background-color: var(--color-background);
   color: var(--color-text);
   line-height: 1.5;
@@ -275,8 +283,105 @@ ul, ol {
 .font-bold { font-weight: 700; }
 .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
 
+/* Fintech / GPay-Style Poppins Typography Hierarchy & Multilingual Polish */
+h1, h2, h3,
+.page-title,
+.section-title,
+.card-title,
+.sa-card-title,
+.btn-primary,
+.sa-submit-btn {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.text-muted,
+.form-helper,
+.sa-card-desc,
+.login-subtitle,
+small {
+  font-weight: 400;
+}
+
+/* Tabular numerals for clean ₹ currency and invoice table alignment */
+.invoice-details-table,
+.invoice-card-amounts,
+.bill-table-input,
+.summary-grid-3,
+.amount-pay-row,
+.invoice-paper-card table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marathi & Hindi (Devanagari) matra breathing room & intact shirorekha */
+:lang(mr), :lang(hi) {
+  line-height: 1.65;
+  letter-spacing: 0 !important;
+}
+
+/* Subtle overflow protection for wider Poppins glyphs on compact mobile nav */
+.bottom-nav-item span {
+  font-size: 0.72rem;
+}
+
+/* Edit Bill: previously saved numerical values appear in readable grey until edited */
+.saved-numeric-value {
+  color: #64748b !important;
+}
+.saved-numeric-value:focus {
+  color: var(--color-text) !important;
+}
+
+/* Bill Details: strict 3 equal-width aligned columns on mobile & desktop */
+.bill-details-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  width: 100%;
+}
+.bill-details-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bill-details-col .form-label {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bill-details-col .form-input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 8px;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+@media (max-width: 390px) {
+  .bill-details-grid-3 {
+    gap: 6px;
+  }
+  .bill-details-col .form-label {
+    font-size: 0.66rem;
+  }
+  .bill-details-col .form-input {
+    height: 38px;
+    padding: 7px 6px;
+    font-size: 0.75rem;
+  }
+}
+
 /* Print Styles for Bill Details */
 @media print {
+  .invoice-paper-card,
+  .invoice-details-table {
+    font-size: 0.94em;
+    font-variant-numeric: tabular-nums;
+  }
   body {
     background: #ffffff !important;
   }
@@ -6688,12 +6793,20 @@ function generateInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings
  * Opens a blank Gmail compose experience directly (Section 12 Help & Support rule:
  * no in-app form, no popup, no pre-filled subject, no pre-filled body, no invented email).
  */
-function openBlankGmailCompose(configuredSupportEmail = '') {
-  const toParam = configuredSupportEmail ? `&to=${encodeURIComponent(configuredSupportEmail)}` : '';
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1${toParam}`;
+function openBlankGmailCompose(configuredSupportEmail = '', subject = '', body = '') {
+  const to = String(configuredSupportEmail || 'garageflow.official@gmail.com').trim();
+  const su = subject || 'GarageFlow – Help & Support';
+  const msgBody =
+    body ||
+    'Hello GarageFlow Support Team,\n\nI need assistance regarding my GarageFlow account/application.\n\nIssue Description:\n\nPlease help me resolve this issue.\n\nThank you,\nGarageFlow User';
+  const gmailUrl =
+    `https://mail.google.com/mail/?view=cm&fs=1` +
+    `&to=${encodeURIComponent(to)}` +
+    `&su=${encodeURIComponent(su)}` +
+    `&body=${encodeURIComponent(msgBody)}`;
   const win = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
   if (!win) {
-    window.location.href = configuredSupportEmail ? `mailto:${configuredSupportEmail}` : 'mailto:';
+    window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(msgBody)}`;
   }
 }
 
@@ -8035,7 +8148,6 @@ const TenantDataService = {
     const [
       invSetRes,
       notifSetRes,
-      waRes,
       staffRes,
       custRes,
       vehRes,
@@ -8047,7 +8159,6 @@ const TenantDataService = {
     ] = await Promise.all([
       client.from('invoice_settings').select('*').eq('garage_id', garageId).maybeSingle(),
       client.from('notification_settings').select('*').eq('garage_id', garageId).maybeSingle(),
-      client.from('whatsapp_integrations').select('*').eq('garage_id', garageId).maybeSingle(),
       client.from('staff_accounts').select('*').eq('garage_id', garageId).order('created_at', { ascending: false }),
       client.from('customers').select('*').eq('garage_id', garageId).order('created_at', { ascending: false }),
       client.from('vehicles').select('*').eq('garage_id', garageId).order('created_at', { ascending: true }),
@@ -8103,17 +8214,6 @@ const TenantDataService = {
         paymentReceivedAlerts: n.notify_payment_received !== false,
         pendingDuesAlerts: n.notify_pending_dues !== false,
         staffRequestAlerts: n.notify_staff_requests !== false
-      };
-    }
-
-    if (waRes && waRes.data) {
-      const w = waRes.data;
-      freshData.whatsappIntegration = {
-        status: w.connection_status || 'Not Connected',
-        businessPhone: w.business_phone || '',
-        displayName: w.display_name || freshData.businessProfile.displayName,
-        autoSendServiceUpdates: Boolean(w.auto_send_service_updates),
-        autoSendInvoices: Boolean(w.auto_send_invoices)
       };
     }
 
@@ -8314,6 +8414,7 @@ const TenantDataService = {
         vehicleType: job ? job.vehicleType : (cust && cust.vehicles[0] ? cust.vehicles[0].type : 'Car'),
         jobId: job ? job.id : '',
         date: inv.invoice_date ? parseSelectedDateMeta(String(inv.invoice_date)).formattedLong : '',
+        dateIso: inv.invoice_date ? String(inv.invoice_date).slice(0, 10) : (inv.created_at ? String(inv.created_at).slice(0, 10) : ''),
         discount: Number(inv.discount_amount) || 0,
         items: itemsByInv.get(inv.id) || [],
         payments: paysByInv.get(inv.id) || []
@@ -8819,7 +8920,7 @@ const TenantDataService = {
     }
   },
 
-  async syncInvoiceUpdate(invoice) {
+  async syncInvoiceUpdate(invoice, paymentsChanged = false) {
     if (!this.isLiveTenantSession() || !invoice || !invoice.dbId) return;
     const client = this.getClient();
     const garageId = AppState.user.garageId;
@@ -8841,7 +8942,6 @@ const TenantDataService = {
         .eq('id', invoice.dbId)
         .eq('garage_id', garageId);
 
-      // Replace only invoice_items for this existing invoice; never touch invoice_payments
       await client
         .from('invoice_items')
         .delete()
@@ -8859,6 +8959,27 @@ const TenantDataService = {
       }));
       if (itemRows.length > 0) {
         await client.from('invoice_items').insert(itemRows);
+      }
+
+      if (paymentsChanged) {
+        await client
+          .from('invoice_payments')
+          .delete()
+          .eq('invoice_id', invoice.dbId)
+          .eq('garage_id', garageId);
+
+        const payRows = (invoice.payments || [])
+          .filter((p) => Number(p.amount) > 0)
+          .map((p) => ({
+            garage_id: garageId,
+            invoice_id: invoice.dbId,
+            amount: Number(p.amount) || 0,
+            payment_method: ['Cash', 'UPI', 'Card', 'Bank Transfer', 'Other'].includes(p.method) ? p.method : 'Cash',
+            reference_note: p.reference || p.notes || ''
+          }));
+        if (payRows.length > 0) {
+          await client.from('invoice_payments').insert(payRows);
+        }
       }
     } catch (e) {
       showToast('Warning: Could not sync updated invoice to Supabase.', 'warning');
@@ -10724,6 +10845,8 @@ const AppState = {
       payments.push({
         id: `PAY-${Date.now().toString().slice(-4)}`,
         date: payload.date || parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
+      dateIso: getLocalTodayIso(),
+      createdAt: new Date().toISOString(),
         amount: receivedAmount,
         method: payload.paymentMethod || 'Cash',
         reference: '',
@@ -10841,21 +10964,79 @@ const AppState = {
     const discount = parsedDiscount;
     const grandTotal = Math.max(0, subtotal - discount);
 
-    // Protect financial integrity: revised bill total cannot be lower than already-received payments
-    const alreadyPaid = (invoice.payments || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
-    if (grandTotal < alreadyPaid) {
+    const existingPayments = Array.isArray(invoice.payments) ? invoice.payments : [];
+    const existingPaidTotal = existingPayments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    const existingMethod =
+      (existingPayments[0] && existingPayments[0].method) || 'Cash';
+
+    const hasAmountReceived = payload.amountReceived !== undefined && payload.amountReceived !== null;
+    const rawRec = hasAmountReceived ? String(payload.amountReceived).trim() : String(existingPaidTotal);
+    const parsedRec = rawRec === '' ? 0 : Number(rawRec);
+    if (isNaN(parsedRec) || !isFinite(parsedRec) || parsedRec < 0) {
+      return { ok: false, error: 'Amount received must be a valid non-negative number.' };
+    }
+    if (parsedRec > grandTotal) {
       return {
         ok: false,
-        error: `Revised bill total (${formatCurrency(grandTotal)}) cannot be lower than the amount already received (${formatCurrency(alreadyPaid)}).`
+        error: 'Amount received cannot exceed the Grand Total. Please correct the received amount before saving.'
       };
     }
+    const nextMethod = payload.paymentMethod || existingMethod;
+    const paymentsChanged = parsedRec !== existingPaidTotal || nextMethod !== existingMethod;
 
-    // Update existing invoice in-place (never change id, dbId, customerId, jobId, or payments)
-    invoice.items = cleanItems;
+    // Update existing invoice in-place: strictly preserve invoice.id (number) & invoice.date
+    invoice.items = cleanItems.map((it) => ({ ...it }));
     invoice.discount = discount;
-    if (payload.date && String(payload.date).trim()) {
-      invoice.date = String(payload.date).trim();
+
+    // Refresh customer & vehicle details from latest saved customer record so Invoice Preview is never stale
+    const latestCustomer = this.getCustomerById(invoice.customerId);
+    if (latestCustomer) {
+      invoice.customerName = latestCustomer.name || invoice.customerName;
+      invoice.customerPhone = latestCustomer.phone || invoice.customerPhone;
+      const latestVeh =
+        (latestCustomer.vehicles || []).find((v) => v.regNumber === invoice.vehicleNumber) ||
+        (latestCustomer.vehicles || [])[0] ||
+        null;
+      if (latestVeh) {
+        invoice.vehicleNumber = latestVeh.regNumber || invoice.vehicleNumber;
+        invoice.vehicleBrand = latestVeh.brand || invoice.vehicleBrand || '';
+        invoice.vehicleModel = latestVeh.model || invoice.vehicleModel || '';
+      }
     }
+
+    if (paymentsChanged) {
+      if (parsedRec === 0) {
+        invoice.payments = [];
+      } else if (existingPayments.length === 1) {
+        invoice.payments = [
+          {
+            ...existingPayments[0],
+            amount: parsedRec,
+            method: nextMethod
+          }
+        ];
+      } else {
+        invoice.payments = [
+          {
+            id: `PAY-${Date.now()}`,
+            date: invoice.date || parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
+            amount: parsedRec,
+            method: nextMethod,
+            reference: '',
+            notes: 'Updated via Edit Bill'
+          }
+        ];
+      }
+    }
+
+    // Keep derived totals & payment summary fields synchronized on the saved invoice record
+    const freshSummary = calculateInvoiceSummary(invoice);
+    invoice.subtotal = freshSummary.subtotal;
+    invoice.total = freshSummary.total;
+    invoice.paid = freshSummary.paid;
+    invoice.balance = freshSummary.balance;
+    invoice.status = freshSummary.status;
+    invoice.paymentMethod = freshSummary.latestMethod;
 
     // Sync updated amount on linked customer serviceHistory entry without creating duplicate visits
     const customer = this.getCustomerById(invoice.customerId);
@@ -10870,7 +11051,7 @@ const AppState = {
     }
 
     this.notify();
-    TenantDataService.syncInvoiceUpdate(invoice);
+    TenantDataService.syncInvoiceUpdate(invoice, paymentsChanged);
     SessionManager.clearDraftForRoute('create-bill', { editInvoiceId: invoice.id });
     return { ok: true, invoice };
   },
@@ -11195,7 +11376,7 @@ const SessionManager = {
       if (routeName === 'staff-profile' && params.staffId && !AppState.getStaffById(params.staffId)) {
         return { route: 'staff-list', params: {} };
       }
-      if ((routeName === 'bill-details' || routeName === 'invoice-preview') && params.invoiceId && !AppState.getInvoiceById(params.invoiceId)) {
+      if (routeName === 'invoice-preview' && params.invoiceId && !AppState.getInvoiceById(params.invoiceId)) {
         return { route: 'payments', params: {} };
       }
 
@@ -13140,7 +13321,7 @@ function renderBottomNav(activeRoute) {
 function getActiveTabKey(route) {
   if (['services', 'new-service'].includes(route)) return 'services';
   if (['customers', 'add-customer', 'customer-profile'].includes(route)) return 'customers';
-  if (['payments', 'create-bill', 'invoice-preview', 'bill-details'].includes(route)) return 'payments';
+  if (['payments', 'create-bill', 'invoice-preview'].includes(route)) return 'payments';
   return 'dashboard';
 }
 
@@ -14070,18 +14251,64 @@ function renderDashboardPage(container) {
     (j) => j.status === 'Received'
   ).length;
 
-  // Calculate date-dependent revenue when a historical date is selected, or Today's Revenue
+  // Helper: Check if an active (non-cancelled/non-deleted) invoice belongs to target calendar day
+  const isInvoiceForDate = (inv, targetIso, targetShort, targetLong) => {
+    if (!inv || inv.deleted || String(inv.status || '').toLowerCase() === 'cancelled') return false;
+    if (inv.dateIso && String(inv.dateIso).slice(0, 10) === targetIso) return true;
+    const rawDate = String(inv.date || '').trim();
+    if (rawDate && (rawDate === targetShort || rawDate === targetLong || rawDate === targetIso)) return true;
+    if (inv.createdAt) {
+      const dt = new Date(inv.createdAt);
+      if (!isNaN(dt.getTime())) {
+        const localIso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        if (localIso === targetIso) return true;
+      }
+    }
+    return false;
+  };
+
+  // Today's Revenue = Total billing amount generated today (auto-resets to ₹0 on every new day)
+  const todayMeta = parseSelectedDateMeta(todayIso);
+  const seenTodayInvIds = new Set();
   const todaysRevenue = isCustomDateSelected
     ? invoices.reduce((sum, inv) => {
-        const datePaid = (inv.payments || [])
-          .filter((p) => p.date === selectedDateStr)
-          .reduce((s, p) => s + Number(p.amount || 0), 0);
-        return sum + datePaid;
+        if (!isInvoiceForDate(inv, activeDateIso, selectedDateStr, dateMeta.formattedLong)) return sum;
+        const key = inv.dbId || inv.id;
+        if (seenTodayInvIds.has(key)) return sum;
+        seenTodayInvIds.add(key);
+        return sum + calculateInvoiceSummary(inv).total;
       }, 0)
     : invoices.reduce((sum, inv) => {
-        const summary = calculateInvoiceSummary(inv);
-        return sum + summary.paid;
+        if (!isInvoiceForDate(inv, todayIso, todayMeta.formattedShort, todayMeta.formattedLong)) return sum;
+        const key = inv.dbId || inv.id;
+        if (seenTodayInvIds.has(key)) return sum;
+        seenTodayInvIds.add(key);
+        return sum + calculateInvoiceSummary(inv).total;
       }, 0);
+
+  // Automatic daily rollover watcher: refreshes Home Dashboard automatically when a new day starts
+  if (typeof window !== 'undefined' && !window.__gfDailyRevenueWatcherBound) {
+    window.__gfDailyRevenueWatcherBound = true;
+    window.__gfLastKnownTodayIso = todayIso;
+    const checkDailyRollover = () => {
+      const currentIso = getLocalTodayIso();
+      if (currentIso !== window.__gfLastKnownTodayIso) {
+        window.__gfLastKnownTodayIso = currentIso;
+        if (AppState.data && AppState.data.businessProfile && !AppState.data.businessProfile.calendarDateFilterActive) {
+          AppState.data.businessProfile.selectedCalendarDate = currentIso;
+        }
+        if (AppState.user && AppState.currentRoute === 'dashboard') {
+          Router.renderCurrent();
+        }
+      }
+    };
+    setInterval(checkDailyRollover, 60 * 1000);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkDailyRollover();
+      });
+    }
+  }
 
   const revenueLabel = isCustomDateSelected ? 'Selected Revenue' : "Today's Revenue";
   const dateContextLabel = isCustomDateSelected
@@ -17897,25 +18124,33 @@ function renderCreateBillPage(container, params = {}) {
         (sum, p) => sum + (Number(p.amount) || 0),
         0
       );
+      const savedDiscountStr =
+        editingInvoice.discount !== undefined && editingInvoice.discount !== null
+          ? String(Number(editingInvoice.discount) || 0)
+          : '0';
       billDraft = {
         editInvoiceId: editingInvoice.id,
-        returnTo: params.returnTo || 'bill-details',
+        returnTo: params.returnTo || 'payments',
         returnCustomerId: params.customerId || editingInvoice.customerId,
         customerId: invCustomer.id,
         vehicleId: matchedVehicle ? matchedVehicle.id : null,
         customInvoiceNumber: editingInvoice.id,
         date: resolveEditInvoiceDate(editingInvoice.date),
         jobId: editingInvoice.jobId || '',
-        items: (editingInvoice.items || []).map((it) => ({
-          description: it.description || '',
-          qty: it.qty !== undefined && it.qty !== null && it.qty !== '' ? Number(it.qty) : 1,
-          rate:
-            it.rate !== undefined && it.rate !== null && it.rate !== ''
-              ? Number(it.rate)
-              : Number(it.amount) || 0
-        })),
-        discount: Number(editingInvoice.discount) > 0 ? String(editingInvoice.discount) : '',
+        items: (() => {
+          const linkedEditJob = editingInvoice.jobId ? AppState.getJobById(editingInvoice.jobId) : null;
+          const originalServiceDesc =
+            linkedEditJob && linkedEditJob.complaint ? String(linkedEditJob.complaint).trim() : '';
+          return originalServiceDesc
+            ? [{ description: originalServiceDesc, qty: 1, rate: 0 }]
+            : [];
+        })(),
+        discount: savedDiscountStr,
+        _savedDiscount: savedDiscountStr,
+        _discountModified: false,
         amountReceived: String(existingPaidTotal),
+        _savedAmountReceived: String(existingPaidTotal),
+        _receivedModified: false,
         existingPaidAmount: existingPaidTotal,
         existingPaymentsCount: (editingInvoice.payments || []).length,
         paymentMethod:
@@ -17973,11 +18208,7 @@ function renderCreateBillPage(container, params = {}) {
     const discount = rawDisc === '' ? 0 : Math.max(0, Number(rawDisc) || 0);
     const grandTotal = Math.max(0, subtotal - discount);
     const rawRec = billDraft.amountReceived === '' || billDraft.amountReceived === null || billDraft.amountReceived === undefined ? '' : String(billDraft.amountReceived).trim();
-    const received = isEditMode
-      ? Number(billDraft.existingPaidAmount) || 0
-      : rawRec === ''
-      ? 0
-      : Math.max(0, Number(rawRec) || 0);
+    const received = rawRec === '' ? 0 : Math.max(0, Number(rawRec) || 0);
     const pending = grandTotal - received;
     const exceedsGrandTotal = received > grandTotal;
     return { subtotal, discount, grandTotal, received, pending, exceedsGrandTotal };
@@ -18034,7 +18265,7 @@ function renderCreateBillPage(container, params = {}) {
             <div>
               <div style="font-size:11px; color:var(--color-muted);">Vehicle Number</div>
               ${
-                selectedCustomer.vehicles.length > 1
+                !isEditMode && selectedCustomer.vehicles.length > 1
                   ? `<select id="bill-vehicle-select" class="form-select" style="padding:4px 8px; font-size:var(--text-xs); font-weight:800; margin-top:2px;">
                       ${selectedCustomer.vehicles
                         .map(
@@ -18064,8 +18295,8 @@ function renderCreateBillPage(container, params = {}) {
             <span>Bill Details</span>
           </h2>
 
-          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
-            <div>
+          <div class="bill-details-grid-3">
+            <div class="bill-details-col">
               <label class="form-label" for="bill-inv-no">Invoice Number</label>
               <input
                 type="text"
@@ -18077,7 +18308,7 @@ function renderCreateBillPage(container, params = {}) {
               />
             </div>
 
-            <div>
+            <div class="bill-details-col">
               <label class="form-label" for="bill-inv-date">Invoice Date</label>
               <input
                 type="text"
@@ -18090,7 +18321,7 @@ function renderCreateBillPage(container, params = {}) {
               />
             </div>
 
-            <div>
+            <div class="bill-details-col">
               <label class="form-label" for="bill-job-id">Job ID <span class="optional">(Opt)</span></label>
               <input
                 type="text"
@@ -18156,7 +18387,7 @@ function renderCreateBillPage(container, params = {}) {
                         <td>
                           <input
                             type="number"
-                            class="bill-table-input item-qty-input"
+                            class="bill-table-input item-qty-input ${isEditMode && item._savedQty !== undefined && !item._qtyModified ? 'saved-numeric-value' : ''}"
                             enterkeyhint="next"
                             style="text-align:center;"
                             data-idx="${idx}"
@@ -18169,7 +18400,7 @@ function renderCreateBillPage(container, params = {}) {
                         <td>
                           <input
                             type="number"
-                            class="bill-table-input item-rate-input"
+                            class="bill-table-input item-rate-input ${isEditMode && item._savedRate !== undefined && !item._rateModified ? 'saved-numeric-value' : ''}"
                             enterkeyhint="next"
                             style="text-align:right;"
                             data-idx="${idx}"
@@ -18227,8 +18458,8 @@ function renderCreateBillPage(container, params = {}) {
                 <input
                   type="number"
                   id="bill-discount-input"
-                  enterkeyhint="${isEditMode ? 'done' : 'next'}"
-                  class="form-input"
+                  enterkeyhint="next"
+                  class="form-input ${isEditMode && billDraft._savedDiscount !== undefined && !billDraft._discountModified ? 'saved-numeric-value' : ''}"
                   style="width:76px; padding:3px 6px; font-size:var(--text-xs); text-align:right; font-weight:700;"
                   min="0"
                   value="${billDraft.discount === '' || billDraft.discount === null || billDraft.discount === undefined ? '' : escapeHtml(String(billDraft.discount))}"
@@ -18245,59 +18476,42 @@ function renderCreateBillPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- 5. Payment Details Card (Create Mode: enter payment | Edit Mode: preserve existing payments) -->
+        <!-- 5. Payment Details Card (Shared by Create Bill & Edit Bill) -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:12px;">
             <span style="color:var(--color-primary); display:inline-flex;">${ICONS.wallet}</span>
-            <span>${isEditMode ? 'Existing Payment Information' : 'Payment Details'}</span>
+            <span>Payment Details</span>
           </h2>
 
-          ${
-            isEditMode
-              ? `<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:12px; padding:10px 12px; border-radius:12px; background:var(--color-surface-subtle); border:1px solid var(--color-border-subtle);">
-                  <div>
-                    <div style="font-size:11px; color:var(--color-muted); font-weight:600;">Amount Already Paid</div>
-                    <div id="edit-existing-paid-el" style="font-size:1.05rem; font-weight:800; color:var(--color-success); margin-top:2px;">
-                      ${formatCurrency(summary.received)}
-                    </div>
-                  </div>
-                  <div style="border-left:1px solid var(--color-border-subtle); padding-left:10px;">
-                    <div style="font-size:11px; color:var(--color-muted); font-weight:600;">Recorded Payments</div>
-                    <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text); margin-top:2px;">
-                      ${billDraft.existingPaymentsCount || 0} ${(billDraft.existingPaymentsCount || 0) === 1 ? 'payment' : 'payments'} preserved
-                    </div>
-                  </div>
-                </div>`
-              : `<div class="form-row-2" style="margin-bottom:12px;">
-                  <div>
-                    <label class="form-label" for="bill-received-input">Amount Received (₹)</label>
-                    <div class="input-wrapper">
-                      <span class="input-icon-left" style="font-weight:800; color:var(--color-text);">₹</span>
-                      <input
-                        type="number"
-                        id="bill-received-input"
-                      enterkeyhint="next"
-                        class="form-input with-left-icon"
-                        style="font-weight:800;"
-                        min="0"
-                        max="${summary.grandTotal}"
-                        value="${billDraft.amountReceived === '' || billDraft.amountReceived === null || billDraft.amountReceived === undefined ? '' : escapeHtml(String(billDraft.amountReceived))}"
-                      />
-                    </div>
-                  </div>
+          <div class="form-row-2" style="margin-bottom:12px;">
+            <div>
+              <label class="form-label" for="bill-received-input">Amount Received (₹)</label>
+              <div class="input-wrapper">
+                <span class="input-icon-left" style="font-weight:800; color:var(--color-text);">₹</span>
+                <input
+                  type="number"
+                  id="bill-received-input"
+                  enterkeyhint="next"
+                  class="form-input with-left-icon ${isEditMode && billDraft._savedAmountReceived !== undefined && !billDraft._receivedModified ? 'saved-numeric-value' : ''}"
+                  style="font-weight:800;"
+                  min="0"
+                  max="${summary.grandTotal}"
+                  value="${billDraft.amountReceived === '' || billDraft.amountReceived === null || billDraft.amountReceived === undefined ? '' : escapeHtml(String(billDraft.amountReceived))}"
+                />
+              </div>
+            </div>
 
-                  <div>
-                    <label class="form-label" for="bill-method-select">Payment Method</label>
-                    <select id="bill-method-select" class="form-select" style="font-weight:700;">
-                      ${['Cash', 'UPI', 'Bank Transfer', 'Other']
-                        .map(
-                          (m) => `<option value="${m}" ${billDraft.paymentMethod === m ? 'selected' : ''}>${m}</option>`
-                        )
-                        .join('')}
-                    </select>
-                  </div>
-                </div>`
-          }
+            <div>
+              <label class="form-label" for="bill-method-select">Payment Method</label>
+              <select id="bill-method-select" class="form-select" style="font-weight:700;">
+                ${['Cash', 'UPI', 'Bank Transfer', 'Other']
+                  .map(
+                    (m) => `<option value="${m}" ${billDraft.paymentMethod === m ? 'selected' : ''}>${m}</option>`
+                  )
+                  .join('')}
+              </select>
+            </div>
+          </div>
 
           <div
             id="bill-pending-banner"
@@ -18305,7 +18519,7 @@ function renderCreateBillPage(container, params = {}) {
           >
             <span style="display:inline-flex; align-items:center; gap:6px; font-size:var(--text-xs);">
               ${ICONS.clock}
-              <span>${isEditMode ? 'Updated Balance Due' : 'Pending Amount'}</span>
+              <span>Pending Amount</span>
             </span>
             <span id="summary-pending-el" style="font-size:1.05rem;">${summary.pending < 0 ? '-' + formatCurrency(Math.abs(summary.pending)) : formatCurrency(summary.pending)}</span>
           </div>
@@ -18315,7 +18529,7 @@ function renderCreateBillPage(container, params = {}) {
             style="margin-top:8px;"
             ${summary.exceedsGrandTotal ? '' : 'hidden'}
           >
-            ${summary.exceedsGrandTotal ? (isEditMode ? `Revised bill total cannot be lower than the amount already received (${formatCurrency(summary.received)}).` : 'Amount received cannot exceed the Grand Total. Please correct the received amount before generating the invoice.') : ''}
+            ${summary.exceedsGrandTotal ? 'Amount received cannot exceed the Grand Total. Please correct the received amount before saving.' : ''}
           </div>
         </section>
 
@@ -18368,10 +18582,21 @@ function syncBillDraftFromDOM(container) {
   container.querySelectorAll('[data-item-row]').forEach((row) => {
     const idx = Number(row.getAttribute('data-item-row'));
     if (!billDraft.items[idx]) return;
-    const rawQty = row.querySelector('.item-qty-input').value.trim();
+    const qtyEl = row.querySelector('.item-qty-input');
+    const rawQty = qtyEl.value.trim();
     const rawRate = row.querySelector('.item-rate-input').value.trim();
     billDraft.items[idx].description = row.querySelector('.item-desc-input').value;
-    billDraft.items[idx].qty = rawQty === '' ? '' : Number(rawQty);
+    if (rawQty !== '') {
+      const parsedQty = Math.floor(Number(rawQty));
+      if (isNaN(parsedQty) || parsedQty < 1) {
+        qtyEl.value = '1';
+        billDraft.items[idx].qty = 1;
+      } else {
+        billDraft.items[idx].qty = parsedQty;
+      }
+    } else {
+      billDraft.items[idx].qty = 1;
+    }
     billDraft.items[idx].rate = rawRate === '' ? '' : Number(rawRate);
   });
 }
@@ -18405,12 +18630,8 @@ function updateLiveBillTotalsInDOM(container) {
   const isEditDraft = Boolean(billDraft && billDraft.editInvoiceId);
   const rawRecStr = billDraft.amountReceived === '' || billDraft.amountReceived === null || billDraft.amountReceived === undefined ? '' : String(billDraft.amountReceived).trim();
   const parsedRec = rawRecStr === '' ? 0 : Number(rawRecStr);
-  const isNegativeRec = !isEditDraft && rawRecStr !== '' && !isNaN(parsedRec) && parsedRec < 0;
-  const received = isEditDraft
-    ? Number(billDraft.existingPaidAmount) || 0
-    : isNaN(parsedRec) || parsedRec < 0
-    ? 0
-    : parsedRec;
+  const isNegativeRec = rawRecStr !== '' && !isNaN(parsedRec) && parsedRec < 0;
+  const received = isNaN(parsedRec) || parsedRec < 0 ? 0 : parsedRec;
   const pending = grandTotal - received;
   const exceedsGrandTotal = received > grandTotal;
 
@@ -18450,7 +18671,7 @@ function updateLiveBillTotalsInDOM(container) {
       recErr.hidden = false;
     } else if (exceedsGrandTotal) {
       recErr.textContent = isEditDraft
-        ? `Revised bill total cannot be lower than the amount already received (${formatCurrency(received)}).`
+        ? 'Amount received cannot exceed the Grand Total. Please correct the received amount before saving.'
         : 'Amount received cannot exceed the Grand Total. Please correct the received amount before generating the invoice.';
       recErr.hidden = false;
     } else {
@@ -18468,11 +18689,12 @@ function bindCreateBillEvents(container, params) {
     const editId = billDraft && billDraft.editInvoiceId;
     const retTo = (billDraft && billDraft.returnTo) || 'payments';
     const retCust = billDraft && billDraft.returnCustomerId;
+    if (editId) {
+      SessionManager.clearDraftForRoute('create-bill', { editInvoiceId: editId });
+    }
     billDraft = null;
     if (editId && retTo === 'customer-profile' && retCust) {
       Router.navigate('customer-profile', { customerId: retCust });
-    } else if (editId) {
-      Router.navigate('bill-details', { invoiceId: editId });
     } else {
       Router.navigate('payments');
     }
@@ -18533,26 +18755,57 @@ function bindCreateBillEvents(container, params) {
     });
   }
 
+  // Ensure Quantity can never stay empty or 0 when leaving the field
+  container.querySelectorAll('.item-qty-input').forEach((qtyInp) => {
+    qtyInp.addEventListener('blur', () => {
+      const parsed = Math.floor(Number(qtyInp.value));
+      if (!qtyInp.value.trim() || isNaN(parsed) || parsed < 1) {
+        qtyInp.value = '1';
+        updateLiveBillTotalsInDOM(container);
+      }
+    });
+  });
+
   // Live calculation on item qty/rate, discount, or amount received input
   container.querySelectorAll('.item-desc-input, .item-qty-input, .item-rate-input').forEach((inp) => {
-    inp.addEventListener('input', () => updateLiveBillTotalsInDOM(container));
+    inp.addEventListener('input', () => {
+      const idx = Number(inp.getAttribute('data-idx'));
+      if (billDraft && billDraft.items && billDraft.items[idx]) {
+        if (inp.classList.contains('item-qty-input')) {
+          billDraft.items[idx]._qtyModified = true;
+          inp.classList.remove('saved-numeric-value');
+        } else if (inp.classList.contains('item-rate-input')) {
+          billDraft.items[idx]._rateModified = true;
+          inp.classList.remove('saved-numeric-value');
+        }
+      }
+      updateLiveBillTotalsInDOM(container);
+    });
   });
 
-  container.querySelector('#bill-discount-input').addEventListener('input', () => {
-    updateLiveBillTotalsInDOM(container);
-  });
-
-  const recInputElListener = container.querySelector('#bill-received-input');
-  if (recInputElListener) {
-    recInputElListener.addEventListener('input', () => {
+  const discInputElListener = container.querySelector('#bill-discount-input');
+  if (discInputElListener) {
+    discInputElListener.addEventListener('input', () => {
+      if (billDraft) billDraft._discountModified = true;
+      discInputElListener.classList.remove('saved-numeric-value');
       updateLiveBillTotalsInDOM(container);
     });
   }
 
-  // Part 4 (Item 5): Add Item with Empty Default Values (Description: '', Qty: 1, Rate: '', Amount: '')
+  const recInputElListener = container.querySelector('#bill-received-input');
+  if (recInputElListener) {
+    recInputElListener.addEventListener('input', () => {
+      if (billDraft) billDraft._receivedModified = true;
+      recInputElListener.classList.remove('saved-numeric-value');
+      updateLiveBillTotalsInDOM(container);
+    });
+  }
+
+  // Add Item: empty description, qty defaults to 1 (never 0), rate defaults to 0 in Edit Mode
   container.querySelector('#bill-add-item-btn').addEventListener('click', () => {
     syncBillDraftFromDOM(container);
-    billDraft.items.push({ description: '', qty: 1, rate: '' });
+    const isEdit = Boolean(billDraft && billDraft.editInvoiceId);
+    billDraft.items.push({ description: '', qty: 1, rate: isEdit ? 0 : '' });
     renderCreateBillPage(container, { ...params, _internalRerender: true });
   });
 
@@ -18609,10 +18862,14 @@ function bindCreateBillEvents(container, params) {
 
     if (billDraft && billDraft.editInvoiceId) {
       const editId = billDraft.editInvoiceId;
+      const retTo = billDraft.returnTo || 'payments';
+      const retCust = billDraft.returnCustomerId;
       const result = AppState.updateExistingBill(editId, {
         date: billDraft.date,
         items: billDraft.items,
-        discount: billDraft.discount
+        discount: billDraft.discount,
+        amountReceived: billDraft.amountReceived,
+        paymentMethod: billDraft.paymentMethod
       });
       if (!result.ok) {
         errEl.textContent = result.error;
@@ -18620,8 +18877,12 @@ function bindCreateBillEvents(container, params) {
         return;
       }
       billDraft = null;
-      showToast('Invoice updated successfully');
-      Router.navigate('bill-details', { invoiceId: result.invoice.id });
+      showToast('Bill updated successfully');
+      if (retTo === 'customer-profile' && retCust) {
+        Router.navigate('customer-profile', { customerId: retCust });
+      } else {
+        Router.navigate('payments');
+      }
       return;
     }
 
@@ -19639,7 +19900,7 @@ function renderInvoicePreviewPage(container, params = {}) {
     invoiceResizeCleanup = null;
   }
 
-  const invoice = AppState.getInvoiceById(params.invoiceId);
+  const invoice = AppState.getInvoiceById(params.invoiceId || (AppState.routeParams && AppState.routeParams.invoiceId));
   if (!invoice) {
     container.innerHTML = `
       <div class="page-container">
@@ -19737,15 +19998,6 @@ function renderInvoicePreviewPage(container, params = {}) {
 
       <!-- Explicit User-Initiated Action Buttons (NEVER auto-triggered on generation) -->
       <div class="no-print" style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
-        ${
-          isPending
-            ? `<button type="button" class="btn btn-primary btn-lg btn-block" id="preview-record-payment-btn">
-                ${ICONS.wallet}
-                <span>Record Payment (${escapeHtml(formatCurrency(summary.balance))} Due)</span>
-              </button>`
-            : ''
-        }
-
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <button type="button" class="btn btn-primary btn-block" id="print-invoice-btn">
             ${ICONS.printer}
@@ -19873,15 +20125,6 @@ function bindInvoicePreviewEvents(container, invoice, businessProfile, summary, 
   };
   container.querySelector('#inv-preview-back-btn').addEventListener('click', goBackTarget);
   container.querySelector('#back-to-payments-link').addEventListener('click', goBackTarget);
-
-  const recBtn = container.querySelector('#preview-record-payment-btn');
-  if (recBtn) {
-    recBtn.addEventListener('click', () => {
-      openRecordPaymentModal(invoice.id, () => {
-        renderInvoicePreviewPage(container, { invoiceId: invoice.id });
-      });
-    });
-  }
 
   // Print / Save exact A4 Portrait Invoice directly from the isolated A4 iframe
   const printBtn = container.querySelector('#print-invoice-btn');
@@ -20429,9 +20672,9 @@ function renderInvoiceCard(invoice, summary) {
             type="button"
             class="btn-outline-compact"
             style="flex:1;"
-            data-view-bill="${escapeHtml(invoice.id)}"
+            data-edit-bill="${escapeHtml(invoice.id)}"
           >
-            <span>Bill Details</span>
+            <span>Edit Bill</span>
           </button>
           <button
             type="button"
@@ -20526,12 +20769,12 @@ function bindPaymentsEvents(container) {
     Router.navigate('create-bill');
   });
 
-  // Quick action buttons on each invoice card (Attachment 1 Design Enhancement)
-  container.querySelectorAll('[data-view-bill]').forEach((btn) => {
+  // Quick action buttons on each invoice card: Edit Bill opens Edit Bill directly
+  container.querySelectorAll('[data-edit-bill]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const invoiceId = btn.getAttribute('data-view-bill');
-      Router.navigate('bill-details', { invoiceId });
+      const invoiceId = btn.getAttribute('data-edit-bill');
+      Router.navigate('create-bill', { editInvoiceId: invoiceId, returnTo: 'payments' });
     });
   });
 
@@ -20569,314 +20812,6 @@ function bindPaymentsEvents(container) {
   });
 }
 
-// --- js/pages/bill-details.js ---
-// ==========================================================================
-// GarageFlow — Screen 7: Bill Details (bill-details.js)
-// Refined responsive layout for Customer Info, Charges & Payment History
-// ==========================================================================
-function renderBillDetailsPage(container, params = {}) {
-  const invoice = AppState.getInvoiceById(params.invoiceId);
-  const summary = calculateInvoiceSummary(invoice);
-
-  container.innerHTML = `
-    <div class="page-container">
-      <!-- Top Header -->
-      <header class="subpage-header">
-        <div class="subpage-header-left">
-          <button
-            type="button"
-            class="back-btn no-print"
-            id="bill-back-btn"
-            aria-label="Back to Billing & Payments"
-          >
-            ${ICONS.chevronLeft}
-          </button>
-          <div style="min-width:0;">
-            <div class="eyebrow">BILL DETAILS</div>
-            <h1 class="page-title">${escapeHtml(invoice.id)}</h1>
-            <p class="page-subtitle" style="font-weight:600; color:var(--color-text-secondary);">
-              ${escapeHtml(invoice.customerName)}
-            </p>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-          ${renderStatusBadge(summary.status)}
-        </div>
-      </header>
-
-      <!-- Customer, Vehicle & Invoice Reference Card -->
-      <section class="card">
-        <div class="bill-header-grid">
-          <div style="display:flex; align-items:flex-start; gap:12px; min-width:0;">
-            <div class="vehicle-icon-box" style="width:50px; height:50px; border-radius:14px;">
-              ${getVehicleIcon(invoice.vehicleType)}
-            </div>
-            <div style="flex:1; min-width:0;">
-              <div
-                style="font-size:var(--text-lg); font-weight:800; color:var(--color-text); cursor:pointer;"
-                id="bill-customer-link"
-              >
-                ${escapeHtml(invoice.customerName)}
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; font-size:var(--text-sm); color:var(--color-text-secondary); margin:3px 0 8px;">
-                ${ICONS.phone}
-                <span>${escapeHtml(invoice.customerPhone)}</span>
-              </div>
-              <div style="font-weight:800; font-size:var(--text-sm); color:var(--color-text);">
-                ${escapeHtml(invoice.vehicleNumber)} · <span style="font-weight:600; color:var(--color-muted);">${escapeHtml(invoice.vehicleModel)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bill-meta-row">
-            <button
-              type="button"
-              id="bill-details-edit-date-btn"
-              style="display:flex; align-items:flex-start; gap:8px; text-align:left; cursor:pointer; padding:4px 8px; margin:-4px -8px; border-radius:10px; border:1px dashed transparent; transition:all 150ms ease;"
-              title="Click to edit Invoice Date"
-              aria-label="Edit Invoice Date (${escapeHtml(invoice.date)})"
-            >
-              <span style="color:var(--color-primary); margin-top:2px;">${ICONS.calendar}</span>
-              <div>
-                <div style="font-size:11px; color:var(--color-muted); display:inline-flex; align-items:center; gap:4px;">
-                  <span>Invoice Date</span>
-                  <span style="color:var(--color-primary); display:inline-flex;">${ICONS.edit}</span>
-                </div>
-                <div id="bill-details-date-value" style="font-size:var(--text-sm); font-weight:700; color:var(--color-text);">${escapeHtml(invoice.date)}</div>
-              </div>
-            </button>
-
-            <div
-              style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;"
-              id="bill-job-ref-link"
-            >
-              <span style="color:var(--color-primary); margin-top:2px;">${ICONS.wrench}</span>
-              <div>
-                <div style="font-size:11px; color:var(--color-muted);">Service Ref.</div>
-                <div style="font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">${escapeHtml(invoice.jobId)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Service & Charges Breakdown Card -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:14px;">
-          <span style="color:var(--color-primary); display:inline-flex;">${ICONS.wrench}</span>
-          <span>Service & Charges</span>
-        </h2>
-
-        <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--color-border-subtle);">
-          ${invoice.items
-            .map(
-              (item) => `
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; font-size:var(--text-sm);">
-              <span style="color:var(--color-text-secondary); flex:1;">${escapeHtml(item.description)}</span>
-              <span style="font-weight:700; color:var(--color-text); white-space:nowrap;">${formatCurrency(item.amount)}</span>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:8px; padding:12px 0;">
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:var(--text-sm);">
-            <span style="color:var(--color-text-secondary);">Subtotal</span>
-            <span style="font-weight:700; color:var(--color-text);">${formatCurrency(summary.subtotal)}</span>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:var(--text-sm);">
-            <span style="color:var(--color-text-secondary);">Discount</span>
-            <span style="font-weight:700; color:var(--color-text);">${formatCurrency(summary.discount)}</span>
-          </div>
-        </div>
-
-        <div
-          style="display:flex; align-items:center; justify-content:space-between; background:var(--color-surface-blue); border-radius:12px; padding:12px 14px;"
-        >
-          <span style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">Bill Total</span>
-          <span style="font-size:1.35rem; font-weight:900; color:var(--color-text);">${formatCurrency(summary.total)}</span>
-        </div>
-      </section>
-
-      <!-- Payment Summary Card -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:14px;">
-          <span style="color:var(--color-primary); display:inline-flex;">${ICONS.pieChart}</span>
-          <span>Payment Summary</span>
-        </h2>
-
-        <div class="invoice-card-amounts" style="text-align:center;">
-          <div>
-            <div style="font-size:11px; color:var(--color-muted); margin-bottom:4px;">Bill Total</div>
-            <div style="font-size:1.05rem; font-weight:800; color:var(--color-text);">${formatCurrency(summary.total)}</div>
-          </div>
-
-          <div style="border-left:1px solid var(--color-border); padding-left:6px;">
-            <div style="font-size:11px; color:var(--color-success); font-weight:700; margin-bottom:4px;">
-              Amount Paid
-            </div>
-            <div style="font-size:1.05rem; font-weight:800; color:var(--color-success);">${formatCurrency(summary.paid)}</div>
-          </div>
-
-          <div style="border-left:1px solid var(--color-border); padding-left:6px;">
-            <div
-              style="font-size:11px; color:${summary.balance > 0 ? 'var(--color-warning)' : 'var(--color-success)'}; font-weight:700; margin-bottom:4px;"
-            >
-              Balance Due
-            </div>
-            <div
-              style="font-size:1.05rem; font-weight:800; color:${summary.balance > 0 ? 'var(--color-warning)' : 'var(--color-success)'};"
-            >
-              ${formatCurrency(summary.balance)}
-            </div>
-          </div>
-        </div>
-
-        <div class="progress-track" aria-label="Payment progress ${summary.percentPaid}%">
-          <div class="progress-fill" style="width:${summary.percentPaid}%"></div>
-        </div>
-        <div style="text-align:right; font-size:var(--text-xs); font-weight:700; color:#1e3a8a;">
-          ${summary.percentPaid}% Paid
-        </div>
-      </section>
-
-      <!-- Payment History Card -->
-      <section class="card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <h2 class="section-title">
-            <span style="color:var(--color-primary); display:inline-flex;">${ICONS.fileText}</span>
-            <span>Payment History</span>
-          </h2>
-          <span style="font-size:var(--text-xs); color:var(--color-muted); font-weight:600;">
-            ${invoice.payments.length} ${invoice.payments.length === 1 ? 'payment' : 'payments'} recorded
-          </span>
-        </div>
-
-        ${
-          invoice.payments.length === 0
-            ? `
-          <div style="padding:14px; background:var(--color-surface-subtle); border-radius:12px; text-align:center; font-size:var(--text-sm); color:var(--color-muted);">
-            No payments recorded for this invoice yet. Tap <strong>Record Payment</strong> below to log cash, UPI, card, or bank transfer.
-          </div>
-        `
-            : `
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            ${invoice.payments
-              .map(
-                (pay) => `
-              <div class="payment-history-item">
-                <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-                  <span
-                    style="width:36px; height:36px; border-radius:10px; background:var(--color-success-light); color:var(--color-success); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"
-                  >
-                    ${ICONS.checkCircle}
-                  </span>
-                  <div style="min-width:0;">
-                    <div style="font-weight:700; font-size:var(--text-sm); color:var(--color-text);">${escapeHtml(pay.date)}</div>
-                    <div style="font-size:var(--text-xs); color:var(--color-muted);">
-                      ${escapeHtml(pay.method)}${pay.reference ? ` · ${escapeHtml(pay.reference)}` : ''}
-                    </div>
-                  </div>
-                </div>
-
-                <div style="text-align:right; flex-shrink:0;">
-                  <div style="font-weight:800; font-size:0.9375rem; color:var(--color-success);">${formatCurrency(pay.amount)}</div>
-                  <span class="status-badge badge-paid" style="padding:1px 8px; font-size:10px;">Received</span>
-                </div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        `
-        }
-      </section>
-
-      <!-- Action Buttons -->
-      <div class="invoice-action-buttons no-print" style="margin-top:16px;">
-        <button
-          type="button"
-          class="btn btn-primary btn-lg btn-block"
-          id="open-record-payment-btn"
-          style="margin-bottom:10px;"
-          ${summary.balance <= 0 ? 'disabled' : ''}
-        >
-          <span style="font-weight:800; font-size:1.1rem;">₹+</span>
-          <span>${summary.balance > 0 ? 'Record Payment' : 'Invoice Fully Paid'}</span>
-        </button>
-
-        <button
-          type="button"
-          class="btn btn-outline btn-lg btn-block"
-          id="bill-edit-btn"
-        >
-          ${ICONS.edit}
-          <span>Edit Bill</span>
-        </button>
-      </div>
-    </div>
-  `;
-
-  bindBillDetailsEvents(container, invoice, summary);
-}
-
-function bindBillDetailsEvents(container, invoice, summary) {
-  const backBtn = container.querySelector('#bill-back-btn');
-  if (backBtn) {
-    backBtn.addEventListener('click', () => Router.navigate('payments'));
-  }
-
-  const editDateBtn = container.querySelector('#bill-details-edit-date-btn');
-  if (editDateBtn) {
-    editDateBtn.addEventListener('click', () => {
-      openInvoiceDatePickerModal(invoice.date, (meta) => {
-        invoice.date = meta.formattedShort;
-        AppState.notify();
-        showToast(`Invoice date updated to ${meta.formattedShort}`);
-        renderBillDetailsPage(container, { invoiceId: invoice.id });
-      });
-    });
-  }
-
-  const customerLink = container.querySelector('#bill-customer-link');
-  if (customerLink) {
-    customerLink.addEventListener('click', () => {
-      Router.navigate('customer-profile', { customerId: invoice.customerId });
-    });
-  }
-
-  const jobRefLink = container.querySelector('#bill-job-ref-link');
-  if (jobRefLink) {
-    jobRefLink.addEventListener('click', () => {
-      Router.navigate('customer-profile', { customerId: invoice.customerId });
-    });
-  }
-
-  // Record Payment modal trigger
-  const recordPaymentBtn = container.querySelector('#open-record-payment-btn');
-  if (recordPaymentBtn) {
-    recordPaymentBtn.addEventListener('click', () => {
-      openRecordPaymentModal(invoice.id, () => {
-        renderBillDetailsPage(container, { invoiceId: invoice.id });
-      });
-    });
-  }
-
-  // Edit Bill button -> opens existing Generate Bill interface in Edit Mode
-  const editBillBtn = container.querySelector('#bill-edit-btn');
-  if (editBillBtn) {
-    editBillBtn.addEventListener('click', () => {
-      if (AppState.user && AppState.user.role === 'staff') return;
-      Router.navigate('create-bill', {
-        editInvoiceId: invoice.id,
-        returnTo: 'bill-details'
-      });
-    });
-  }
-}
-
 // --- js/pages/settings.js ---
 // ==========================================================================
 // GarageFlow — IMAGE 8: Admin Settings Screen (js/pages/settings.js)
@@ -20886,7 +20821,6 @@ function bindBillDetailsEvents(container, invoice, summary) {
 // 3. OTHER: Logout (Opens centered Logout Confirmation Popup — Image 11)
 // ==========================================================================
 function renderSettingsPage(container) {
-  const { whatsappIntegration } = AppState.data;
 
   container.innerHTML = `
     <div class="page-container">
@@ -20928,28 +20862,6 @@ function renderSettingsPage(container) {
             </div>
           </div>
           <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-whatsapp-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box green">${ICONS.whatsapp}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                WhatsApp Integration
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Connect your WhatsApp Business account
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-            ${renderStatusBadge(whatsappIntegration.status || 'Not Connected')}
-            <span class="text-muted">${ICONS.chevronRight}</span>
-          </div>
         </button>
 
         <button
@@ -21069,11 +20981,6 @@ function bindSettingsEvents(container) {
   // 1. Business Profile -> Image 9
   container.querySelector('#settings-business-profile-btn').addEventListener('click', () => {
     Router.navigate('business-profile');
-  });
-
-  // 2. WhatsApp Integration -> Image 10
-  container.querySelector('#settings-whatsapp-btn').addEventListener('click', () => {
-    Router.navigate('whatsapp-integration');
   });
 
   // 2B. Invoice & Payment Settings -> Image 5 (1000204008.jpg)
@@ -21440,242 +21347,6 @@ function bindBusinessProfileEvents(container) {
   });
 }
 
-// --- js/pages/whatsapp-integration.js ---
-// ==========================================================================
-// GarageFlow — IMAGE 10: WhatsApp Integration Screen (js/pages/whatsapp-integration.js)
-// Implements Section 13 & Image 10 (Simple Basic Connection Flow - Option A):
-// - Shows real connection status ("Not Connected")
-// - Never fakes a real Meta connection or stores tokens in frontend JS
-// - Connects to backend /api/whatsapp/connect when running with Meta credentials
-// ==========================================================================
-function renderWhatsAppIntegrationPage(container) {
-  const { whatsappIntegration } = AppState.data;
-  const status = whatsappIntegration.status || 'Not Connected';
-
-  container.innerHTML = `
-    <div class="page-container">
-      <!-- Top Header matching Image 10 -->
-      <header class="subpage-header">
-        <div class="subpage-header-left">
-          <button
-            type="button"
-            class="back-btn"
-            id="wa-back-btn"
-            aria-label="Back to Settings"
-          >
-            ${ICONS.chevronLeft}
-          </button>
-          <div>
-            <h1 class="page-title">WhatsApp Integration</h1>
-            <p class="page-subtitle">
-              Connect your WhatsApp Business account to communicate with customers.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <!-- 1. Hero Connection Status Card (Image 10) -->
-      <section class="card" style="text-align:center; padding:22px 16px 16px;">
-        <div
-          style="width:68px; height:68px; border-radius:50%; background:#16a34a; color:#ffffff; display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; box-shadow:0 6px 18px rgba(22, 163, 74, 0.28);"
-        >
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </div>
-
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text); margin-bottom:6px;">
-          WhatsApp Business
-        </h2>
-        <p style="font-size:var(--text-sm); color:var(--color-text-secondary); max-width:340px; margin:0 auto 12px;">
-          Connect your business number to enable WhatsApp integration for your garage.
-        </p>
-
-        <div style="margin-bottom:14px;">
-          ${renderStatusBadge(status)}
-        </div>
-
-        <div
-          style="border-top:1px solid var(--color-border-subtle); padding-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:var(--text-xs); color:var(--color-muted); font-weight:600;"
-        >
-          ${ICONS.metaInfinity}
-          <span>Secure connection powered by Meta.</span>
-        </div>
-      </section>
-
-      <!-- 2. What you'll get Section (Image 10) -->
-      <h2 class="section-title" style="margin-bottom:10px;">What you'll get</h2>
-      <section class="card" style="padding:6px 14px;">
-        <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--color-border-subtle);">
-          <span class="settings-icon-box blue">${ICONS.phone}</span>
-          <div>
-            <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">
-              Business Number Integration
-            </div>
-            <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-              Connect your own WhatsApp Business number.
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--color-border-subtle);">
-          <span class="settings-icon-box blue">${ICONS.shieldCheck}</span>
-          <div>
-            <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">
-              Secure Account Authorization
-            </div>
-            <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-              Authorize access through Meta's official connection process.
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 0;">
-          <span class="settings-icon-box blue">${ICONS.messageDots}</span>
-          <div>
-            <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">
-              Customer Communication
-            </div>
-            <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-              Enable WhatsApp-based communication through your garage system.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Primary Green CTA Button -->
-      <button
-        type="button"
-        class="btn btn-whatsapp btn-lg btn-block"
-        id="connect-whatsapp-business-btn"
-        style="margin-bottom:18px;"
-      >
-        ${ICONS.whatsapp}
-        <span>Connect WhatsApp Business</span>
-      </button>
-
-      <!-- 3. How connection works (Image 10) -->
-      <h2 class="section-title" style="margin-bottom:10px;">How connection works</h2>
-      <section class="card">
-        <div class="wa-steps-list">
-          <div class="wa-step-item">
-            <span class="wa-step-num">1</span>
-            <div>
-              <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">Connect Account</div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Continue securely to Meta.
-              </div>
-            </div>
-          </div>
-
-          <div class="wa-step-item">
-            <span class="wa-step-num">2</span>
-            <div>
-              <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">Authorize Access</div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Select your WhatsApp Business account and authorize the required permissions.
-              </div>
-            </div>
-          </div>
-
-          <div class="wa-step-item">
-            <span class="wa-step-num">3</span>
-            <div>
-              <div style="font-size:var(--text-sm); font-weight:800; color:var(--color-text);">Complete Connection</div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                GarageFlow securely completes the connection and verifies the business number.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Security Callout Banner (Image 10) -->
-      <div
-        style="display:flex; align-items:flex-start; gap:12px; background:#e8f1ff; border:1px solid #dbeafe; border-radius:16px; padding:14px; margin-bottom:16px;"
-      >
-        <span class="settings-icon-box blue" style="background:#ffffff;">${ICONS.shieldLock}</span>
-        <div>
-          <div style="font-size:var(--text-xs); font-weight:800; color:#1e3a8a; margin-bottom:2px;">
-            Your Account, Your Control.
-          </div>
-          <div style="font-size:11px; color:var(--color-text-secondary); line-height:1.45;">
-            Your WhatsApp Business account remains yours. GarageFlow securely manages the connection credentials required for integration.
-          </div>
-        </div>
-      </div>
-
-      <p style="text-align:center; font-size:var(--text-xs); color:var(--color-muted);">
-        Need help connecting your account?
-        <button
-          type="button"
-          id="wa-contact-support-btn"
-          style="font-size:var(--text-xs); font-weight:700; color:var(--color-primary); text-decoration:underline; margin-left:4px;"
-        >
-          Contact Support
-        </button>
-      </p>
-    </div>
-  `;
-
-  bindWhatsAppIntegrationEvents(container);
-}
-
-function bindWhatsAppIntegrationEvents(container) {
-  container.querySelector('#wa-back-btn').addEventListener('click', () => {
-    Router.navigate('settings');
-  });
-
-  container.querySelector('#wa-contact-support-btn').addEventListener('click', () => {
-    openBlankGmailCompose('');
-  });
-
-  // Connect WhatsApp Business button (Section 13: Never fakes a real Meta connection)
-  container.querySelector('#connect-whatsapp-business-btn').addEventListener('click', async () => {
-    let serverStatusMsg =
-      'Meta WhatsApp Business Embedded Signup requires backend server configuration (META_APP_ID, META_APP_SECRET, and META_CONFIG_ID in server/.env).';
-
-    try {
-      const resp = await fetch('/api/whatsapp/connect', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-garage-id': AppState.data.tenant.garageId || 'GAR-001'
-        },
-        body: JSON.stringify({})
-      });
-      const data = await resp.json();
-      if (data && data.message) {
-        serverStatusMsg = data.message;
-      }
-    } catch (err) {
-      // Running in standalone/browser-only mode without the Express server attached
-    }
-
-    Modal.open({
-      title: 'Meta WhatsApp Business Setup',
-      bodyHtml: `
-        <div class="info-banner" style="margin-bottom:14px;">
-          <span style="color:var(--color-primary); display:inline-flex;">${ICONS.shieldLock}</span>
-          <span>${escapeHtml(serverStatusMsg)}</span>
-        </div>
-
-        <div class="card-subtle" style="font-size:var(--text-xs); line-height:1.55; margin-bottom:14px;">
-          <div style="font-weight:800; color:var(--color-text); margin-bottom:6px;">
-            Backend Integration Architecture Ready:
-          </div>
-          <div>• <strong>Tenant Isolation:</strong> Credentials stored per <code>garage_id</code> in <code>whatsapp_connections</code> table.</div>
-          <div>• <strong>Server-Side Token Security:</strong> Access tokens, <code>waba_id</code>, and <code>phone_number_id</code> are exchanged and encrypted strictly on the Express backend (<code>server/server.js</code>) and never exposed in client-side JS or <code>localStorage</code>.</div>
-          <div>• <strong>Connection Status:</strong> Remains <strong>Not Connected</strong> until valid Meta Embedded Signup OAuth credentials are supplied on the server.</div>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-block" data-modal-close>
-          Understood
-        </button>
-      `
-    });
-  });
-}
-
-
 // --- js/pages/invoice-settings.js ---
 // ==========================================================================
 // GarageFlow — Invoice & Payment Settings Screen (1000204008.jpg / dc99c567.jpeg)
@@ -22014,36 +21685,33 @@ function renderInvoiceSettingsPage(container) {
 
       <!-- E. INVOICE APPEARANCE -->
       <div class="settings-section-label">INVOICE APPEARANCE</div>
-      <section class="card">
-        <p style="font-size:11px; color:var(--color-muted); margin-bottom:10px;">
-          GarageFlow automatically selects the matching invoice layout based on whether the bill has a remaining balance or is paid in full. Tap either template to preview:
-        </p>
-        <div class="form-row-2">
+      <section class="card" style="padding:14px;">
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;">
           <button
             type="button"
             id="preview-pending-template-btn"
-            style="text-align:left; padding:12px; border-radius:14px; border:2px solid #f59e0b; background:#fffbeb; cursor:pointer;"
+            style="display:flex; flex-direction:column; justify-content:space-between; text-align:left; padding:12px; border-radius:14px; border:1.5px solid #f59e0b; background:#fffbeb; cursor:pointer; min-height:96px;"
           >
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span style="font-size:12px; font-weight:900; color:#b45309;">Payment Pending</span>
-              <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; background:#fef3c7; color:#b45309;">Auto: Balance &gt; ₹0</span>
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#b45309; line-height:1.3; margin-bottom:5px;">Payment Pending</div>
+              <span style="display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:999px; background:#fef3c7; color:#92400e;">Auto: Balance &gt; ₹0</span>
             </div>
-            <div style="font-size:11px; color:#475569; line-height:1.4;">
-              Displays UPI QR Code, Outstanding Balance bar, and Amber Payment Pending status.
+            <div style="font-size:11px; font-weight:400; color:#57534e; line-height:1.4; margin-top:8px;">
+              Displays UPI QR code and outstanding balance.
             </div>
           </button>
 
           <button
             type="button"
             id="preview-completed-template-btn"
-            style="text-align:left; padding:12px; border-radius:14px; border:2px solid #10b981; background:#ecfdf5; cursor:pointer;"
+            style="display:flex; flex-direction:column; justify-content:space-between; text-align:left; padding:12px; border-radius:14px; border:1.5px solid #10b981; background:#ecfdf5; cursor:pointer; min-height:96px;"
           >
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span style="font-size:12px; font-weight:900; color:#047857;">Payment Completed</span>
-              <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; background:#d1fae5; color:#047857;">Auto: Paid in Full</span>
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#047857; line-height:1.3; margin-bottom:5px;">Payment Completed</div>
+              <span style="display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:999px; background:#d1fae5; color:#065f46;">Auto: Paid in Full</span>
             </div>
-            <div style="font-size:11px; color:#475569; line-height:1.4;">
-              Hides QR Code and balance bar; displays green Payment Completed confirmation.
+            <div style="font-size:11px; font-weight:400; color:#475569; line-height:1.4; margin-top:8px;">
+              Hides QR code and displays payment confirmation.
             </div>
           </button>
         </div>
@@ -22072,15 +21740,10 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- G. PREVIEW & SAVE ACTIONS -->
-      <div class="form-row-2" style="margin-bottom:16px;">
-        <button type="button" class="btn btn-outline btn-pill btn-block" id="inv-settings-preview-btn">
-          ${ICONS.fileText}
-          <span>Preview Invoice (${escapeHtml(formattedPreviewNo)})</span>
-        </button>
+      <!-- G. SAVE ACTION -->
+      <div style="margin-bottom:16px;">
         <button type="button" class="btn btn-primary btn-pill btn-block" id="inv-settings-save-btn">
-          ${ICONS.checkCircle}
-          <span>Save Settings</span>
+          Save Settings
         </button>
       </div>
     </div>
@@ -22358,15 +22021,6 @@ function bindInvoiceSettingsEvents(container) {
       currentInvoiceSeq: seq ? Math.max(1, Number(seq.value) || 1) : 4
     });
   }
-
-  container.querySelector('#inv-settings-preview-btn').addEventListener('click', () => {
-    syncFooterFields(container);
-    Router.navigate('invoice-preview', {
-      invoiceId: 'INV-01',
-      previewMode: null,
-      returnTo: 'invoice-settings'
-    });
-  });
 
   container.querySelector('#inv-settings-save-btn').addEventListener('click', () => {
     syncFooterFields(container);
@@ -23844,10 +23498,8 @@ Router.register('staff-profile', (params) => mountShell(renderStaffProfilePage, 
 Router.register('payments', (params) => mountShell(renderPaymentsPage, params));
 Router.register('create-bill', (params) => mountShell(renderCreateBillPage, params));
 Router.register('invoice-preview', (params) => mountShell(renderInvoicePreviewPage, params));
-Router.register('bill-details', (params) => mountShell(renderBillDetailsPage, params));
 Router.register('settings', (params) => mountShell(renderSettingsPage, params));
 Router.register('business-profile', (params) => mountShell(renderBusinessProfilePage, params));
-Router.register('whatsapp-integration', (params) => mountShell(renderWhatsAppIntegrationPage, params));
 Router.register('invoice-settings', (params) => mountShell(renderInvoiceSettingsPage, params));
 Router.register('notification-settings', (params) => mountShell(renderNotificationSettingsPage, params));
 Router.register('staff-account-setup', (params) => mountShell(renderStaffAccountSetupPage, params));
