@@ -375,6 +375,614 @@ small {
   }
 }
 
+
+/* WhatsApp Service Updates Screen & Reusable Optional Details Modal */
+.wa-updates-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.wa-updates-summary-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1769ee;
+  flex-shrink: 0;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 14px;
+}
+.wa-updates-summary-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.wa-updates-summary-info {
+  flex: 1;
+  min-width: 0;
+}
+.wa-updates-summary-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wa-updates-customer-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.wa-updates-meta-line {
+  font-size: 0.8125rem;
+  color: #475569;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.wa-updates-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.wa-updates-status-pill.status-inprogress {
+  background: #e0edff;
+  color: #1769ee;
+}
+.wa-updates-status-pill.status-received {
+  background: #fef3c7;
+  color: #b45309;
+}
+.wa-updates-status-pill.status-ready {
+  background: #dcfce7;
+  color: #15803d;
+}
+.wa-updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wa-update-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
+  border-radius: 16px;
+  padding: 14px 14px;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+.wa-update-card:not(:disabled):active {
+  transform: scale(0.99);
+}
+.wa-update-card:not(:disabled):hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 16px rgba(23, 105, 238, 0.09);
+}
+.wa-update-card:disabled,
+.wa-update-card.is-disabled {
+  opacity: 0.46;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.35);
+}
+.wa-update-card-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1769ee;
+  flex-shrink: 0;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 10px;
+}
+.wa-update-card-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.wa-update-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.wa-update-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.wa-update-card-desc {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.4;
+}
+.wa-update-card-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: #475569;
+}
+.wa-updates-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #eef5ff;
+  border: 1px solid #cfe0fc;
+  border-radius: 16px;
+  padding: 13px 14px;
+}
+.wa-updates-info-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1769ee;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wa-updates-info-text {
+  border-left: 1.5px solid #93c5fd;
+  padding-left: 12px;
+  min-width: 0;
+}
+.wa-updates-info-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.wa-updates-info-sub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Reusable Optional Details Modal (z-index 90 so existing Modal.open at z-index 100 stacks cleanly on top) */
+.wa-opt-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.wa-opt-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+}
+.wa-opt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.wa-opt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wa-opt-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+.wa-opt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e0edff;
+  color: #1769ee;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.wa-opt-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  flex-shrink: 0;
+}
+.wa-opt-close-btn:hover {
+  background: #f1f5f9;
+}
+.wa-opt-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #475569;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.wa-opt-field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.wa-opt-inputs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wa-opt-input-row {
+  display: flex;
+  align-items: center;
+  border: 1.25px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 2px 6px 2px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wa-opt-input-row:focus-within {
+  border-color: #1769ee;
+  box-shadow: 0 0 0 3px rgba(23, 105, 238, 0.12);
+}
+.wa-opt-input-row input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 9px 4px 9px 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+}
+.wa-opt-input-row input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+.wa-opt-row-clear {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.wa-opt-row-clear:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.wa-opt-sugg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wa-opt-sugg-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+.wa-opt-manage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1769ee;
+}
+.wa-opt-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.wa-opt-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.25px solid #93c5fd;
+  background: #ffffff;
+  color: #1769ee;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.wa-opt-chip:hover {
+  background: #eff6ff;
+  border-color: #1769ee;
+}
+.wa-opt-delivery-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1.25px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.wa-opt-delivery-row:hover {
+  border-color: #1769ee;
+}
+.wa-opt-delivery-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wa-opt-footer-note {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #64748b;
+  margin-top: 10px;
+}
+
+
+/* Payment Reminders Screen */
+.pr-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.pr-summary-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1769ee;
+  flex-shrink: 0;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 14px;
+}
+.pr-summary-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.pr-summary-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+.pr-summary-amount {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.2;
+  margin: 2px 0 4px;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.pr-summary-count {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #475569;
+}
+.pr-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.pr-search-box:focus-within {
+  border-color: #1769ee;
+  box-shadow: 0 0 0 3px rgba(23, 105, 238, 0.12);
+}
+.pr-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: #0f172a;
+}
+.pr-search-box input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+.pr-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.pr-pill-btn {
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1.25px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pr-pill-btn.active {
+  background: #0b65f8;
+  border-color: #0b65f8;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(11, 101, 248, 0.25);
+}
+.pr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pr-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
+  border-radius: 16px;
+  padding: 13px 12px;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+.pr-card:active {
+  transform: scale(0.99);
+}
+.pr-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 16px rgba(23, 105, 238, 0.09);
+}
+.pr-card-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1769ee;
+  flex-shrink: 0;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 8px;
+}
+.pr-card-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.pr-card-customer {
+  flex: 1.15;
+  min-width: 0;
+}
+.pr-card-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-card-veh {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-card-amount-col {
+  flex: 0.9;
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  padding: 0 8px;
+  text-align: center;
+}
+.pr-card-amount {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.pr-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fde6be;
+  color: #9a3412;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: #475569;
+}
+.pr-choice-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #dbe6f7;
+  background: #ffffff;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.pr-choice-card:hover {
+  border-color: #1769ee;
+  background: #f8fbff;
+}
+
 /* Print Styles for Bill Details */
 @media print {
   .invoice-paper-card,
@@ -11172,6 +11780,7 @@ const STAFF_PERMITTED_ROUTES = [
   'dashboard',
   'services',
   'new-service',
+  'whatsapp-service-updates',
   'customers',
   'add-customer',
   'customer-profile'
@@ -13319,9 +13928,9 @@ function renderBottomNav(activeRoute) {
   `;
 }
 function getActiveTabKey(route) {
-  if (['services', 'new-service'].includes(route)) return 'services';
+  if (['services', 'new-service', 'whatsapp-service-updates'].includes(route)) return 'services';
   if (['customers', 'add-customer', 'customer-profile'].includes(route)) return 'customers';
-  if (['payments', 'create-bill', 'invoice-preview'].includes(route)) return 'payments';
+  if (['payments', 'create-bill', 'invoice-preview', 'payment-reminders'].includes(route)) return 'payments';
   return 'dashboard';
 }
 
@@ -15484,21 +16093,35 @@ function renderCustomerProfilePage(container, params = {}) {
           : ''
       }
 
-      <!-- Action CTA Row: New Service Visit (+ Create Bill for Admin only when currentJob.status === 'Ready') -->
-      <div class="profile-actions-grid" style="margin-bottom:18px; ${!canShowCreateBill ? 'grid-template-columns:1fr;' : ''}">
+      <!-- Action CTA Stack: 1. New Service Visit | 2. WhatsApp Service Updates | 3. Create/Edit Bill (Ready + Admin only) -->
+      <div class="profile-actions-grid" style="margin-bottom:18px; grid-template-columns:1fr; gap:10px;">
         <button
           type="button"
           class="btn btn-primary"
           id="profile-new-visit-btn"
           style="flex-direction:column; gap:2px; padding:0.75rem 1rem;"
         >
-          <span style="display:inline-flex; align-items:center; gap:6px; font-size:var(--text-base); font-weight:700;">
-            ${ICONS.plus} New Service Visit
+          <span style="display:inline-flex; align-items:center; gap:6px; font-size:var(--text-base); font-weight:600;">
+            ${ICONS.plus} New Service Entry
           </span>
           <span style="font-size:11px; font-weight:400; opacity:0.92;">
             Create a new visit and track its progress
           </span>
         </button>
+
+        ${
+          currentJob
+            ? `<button
+                type="button"
+                class="btn btn-outline"
+                id="profile-wa-updates-btn"
+                style="border-color:#86efac; background:#f0fdf4; color:#15803d; font-weight:600;"
+              >
+                <span style="display:inline-flex; color:#16a34a;">${ICONS.whatsapp}</span>
+                <span>WhatsApp Service Updates</span>
+              </button>`
+            : ''
+        }
 
         ${
           canShowCreateBill
@@ -15714,10 +16337,21 @@ function bindCustomerProfileEvents(container, customer, currentJob) {
     });
   });
 
-  // New Service Visit for this customer
+  // 1. New Service Entry for this customer
   container.querySelector('#profile-new-visit-btn').addEventListener('click', () => {
     Router.navigate('new-service', { customerId: customer.id });
   });
+
+  // 2. WhatsApp Service Updates for the active job
+  const waUpdatesBtn = container.querySelector('#profile-wa-updates-btn');
+  if (waUpdatesBtn && currentJob) {
+    waUpdatesBtn.addEventListener('click', () => {
+      Router.navigate('whatsapp-service-updates', {
+        jobId: currentJob.id,
+        customerId: customer.id
+      });
+    });
+  }
 
   // Create or Edit Bill for this customer (Admin only; Ready services only)
   const createBillBtn = container.querySelector('#profile-create-bill-btn');
@@ -20529,15 +21163,25 @@ function renderPaymentsPage(container) {
         </div>
       </div>
 
-      <!-- Create Bill Primary CTA -->
+      <!-- Create Bill & Payment Reminders CTAs -->
       <button
         type="button"
         class="btn btn-primary btn-lg btn-block"
         id="create-bill-btn"
-        style="margin-bottom:16px;"
+        style="margin-bottom:10px;"
       >
         ${ICONS.plus}
         <span>Create Bill</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline btn-block"
+        id="open-payment-reminders-btn"
+        style="margin-bottom:16px; border-color:#86efac; background:#f0fdf4; color:#15803d; font-weight:600; justify-content:center;"
+      >
+        <span style="display:inline-flex; color:#16a34a;">${ICONS.whatsapp}</span>
+        <span>Payment Reminders${totalPending > 0 ? ` (${formatCurrency(totalPending)})` : ''}</span>
       </button>
 
       <!-- Bills & Payment History Section -->
@@ -20769,6 +21413,13 @@ function bindPaymentsEvents(container) {
     Router.navigate('create-bill');
   });
 
+  const prBtn = container.querySelector('#open-payment-reminders-btn');
+  if (prBtn) {
+    prBtn.addEventListener('click', () => {
+      Router.navigate('payment-reminders');
+    });
+  }
+
   // Quick action buttons on each invoice card: Edit Bill opens Edit Bill directly
   container.querySelectorAll('[data-edit-bill]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -20808,6 +21459,284 @@ function bindPaymentsEvents(container) {
         e.preventDefault();
         openBill();
       }
+    });
+  });
+}
+
+// --- js/pages/payment-reminders.js ---
+// ==========================================================================
+// GarageFlow — Payment Reminders Screen (WhatsApp Pending Payment Follow-Ups)
+// ==========================================================================
+let paymentRemindersFilter = 'all'; // 'all' | 'partial'
+let paymentRemindersQuery = '';
+
+function computePendingReminderRows(invoices, customers) {
+  const rows = [];
+  (invoices || []).forEach((inv) => {
+    if (!inv || inv.deleted || String(inv.status || '').toLowerCase() === 'cancelled') return;
+    const sum = calculateInvoiceSummary(inv);
+    const totalBillAmount = Math.max(0, Number(sum.total) || 0);
+    const amountPaid = Math.max(0, Number(sum.paid) || 0);
+    const pendingAmount = Math.max(0, totalBillAmount - amountPaid);
+    if (pendingAmount <= 0) return;
+
+    const cust = inv.customerId ? (customers || []).find((c) => c.id === inv.customerId) : null;
+    const customerName = (cust && cust.name) || inv.customerName || 'Customer';
+    const customerPhone = (cust && cust.phone) || inv.customerPhone || '';
+    const vehicleNumber = inv.vehicleNumber || '';
+
+    let vehicleBrandModel = '';
+    const brand = String(inv.vehicleBrand || '').trim();
+    const model = String(inv.vehicleModel || '').trim();
+    if (brand && model) {
+      vehicleBrandModel = model.toLowerCase().startsWith(brand.toLowerCase()) ? model : `${brand} ${model}`;
+    } else if (model && model.toLowerCase() !== 'vehicle') {
+      vehicleBrandModel = model;
+    } else if (brand) {
+      vehicleBrandModel = brand;
+    }
+
+    const isPartiallyPaid = amountPaid > 0 && pendingAmount > 0;
+    rows.push({
+      invoice: inv,
+      invoiceId: inv.id || '',
+      customerId: inv.customerId || '',
+      customerName,
+      customerPhone,
+      vehicleNumber,
+      vehicleBrandModel,
+      totalBillAmount,
+      amountPaid,
+      pendingAmount,
+      isPartiallyPaid,
+      statusLabel: isPartiallyPaid ? 'Partially Paid' : 'Payment Pending'
+    });
+  });
+  return rows;
+}
+
+function openPaymentReminderChoiceModal(row) {
+  const bp = AppState.data.businessProfile || {};
+  const garageName = bp.displayName || bp.garageName || 'GarageFlow';
+
+  Modal.open({
+    title: 'Send Payment Reminder',
+    centered: true,
+    bodyHtml: `
+      <div style="margin-bottom:14px; padding:10px 12px; border-radius:12px; background:#f8fafc; border:1px solid var(--color-border);">
+        <div style="font-size:0.9rem; font-weight:600; color:#0f172a;">${escapeHtml(row.customerName)}</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:2px;">
+          ${row.vehicleNumber ? `${escapeHtml(row.vehicleNumber)} &middot; ` : ''}
+          Pending: <strong style="color:#0f172a; font-variant-numeric:tabular-nums;">${escapeHtml(formatCurrency(row.pendingAmount))}</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="pr-choice-card" id="pr-send-text-reminder-btn">
+          <span style="width:38px; height:38px; border-radius:10px; background:#eff6ff; color:#1769ee; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            ${ICONS.messageDots || ICONS.whatsapp}
+          </span>
+          <span style="flex:1; min-width:0;">
+            <div style="font-size:0.875rem; font-weight:600; color:#0f172a;">Text-Only Follow-Up Reminder</div>
+            <div style="font-size:0.75rem; font-weight:400; color:#475569; margin-top:2px;">Polite WhatsApp reminder with pending balance.</div>
+          </span>
+          <span style="color:#16a34a; flex-shrink:0;">${ICONS.whatsapp}</span>
+        </button>
+
+        <button type="button" class="pr-choice-card" id="pr-send-invoice-qr-btn">
+          <span style="width:38px; height:38px; border-radius:10px; background:#f0fdf4; color:#15803d; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            ${ICONS.fileText}
+          </span>
+          <span style="flex:1; min-width:0;">
+            <div style="font-size:0.875rem; font-weight:600; color:#0f172a;">Pending Invoice &amp; QR Breakdown</div>
+            <div style="font-size:0.75rem; font-weight:400; color:#475569; margin-top:2px;">Sends Total, Paid, Pending &amp; UPI QR instructions.</div>
+          </span>
+          <span style="color:#16a34a; flex-shrink:0;">${ICONS.whatsapp}</span>
+        </button>
+      </div>
+    `,
+    onMount(modalEl) {
+      modalEl.querySelector('#pr-send-text-reminder-btn').addEventListener('click', () => {
+        const msg = WhatsAppServiceMessageGenerator.buildPaymentFollowUpReminder({
+          customerName: row.customerName,
+          pendingAmount: row.pendingAmount,
+          vehicleNumber: row.vehicleNumber,
+          garageName
+        });
+        Modal.close();
+        sendWhatsAppServiceMessage(row.customerPhone, msg);
+      });
+
+      modalEl.querySelector('#pr-send-invoice-qr-btn').addEventListener('click', () => {
+        const msg = WhatsAppServiceMessageGenerator.buildPendingInvoiceQrReminder({
+          customerName: row.customerName,
+          invoiceNumber: row.invoiceId,
+          vehicleNumber: row.vehicleNumber,
+          garageName,
+          totalBillAmount: row.totalBillAmount,
+          amountReceived: row.amountPaid,
+          pendingAmount: row.pendingAmount
+        });
+        Modal.close();
+        sendWhatsAppServiceMessage(row.customerPhone, msg);
+      });
+    }
+  });
+}
+
+function renderPaymentRemindersPage(container) {
+  const { invoices, customers } = AppState.data;
+  const allPendingRows = computePendingReminderRows(invoices, customers);
+
+  const totalPendingAmount = allPendingRows.reduce((acc, r) => acc + r.pendingAmount, 0);
+  const distinctCustomerCount = new Set(
+    allPendingRows.map((r) => r.customerId || `${r.customerName}:${r.customerPhone}`)
+  ).size;
+
+  const q = String(paymentRemindersQuery || '').trim().toLowerCase();
+  const filteredRows = allPendingRows.filter((row) => {
+    const matchesFilter = paymentRemindersFilter === 'all' || row.isPartiallyPaid;
+    const matchesQuery =
+      !q ||
+      row.customerName.toLowerCase().includes(q) ||
+      row.vehicleNumber.toLowerCase().includes(q) ||
+      row.vehicleBrandModel.toLowerCase().includes(q) ||
+      row.invoiceId.toLowerCase().includes(q);
+    return matchesFilter && matchesQuery;
+  });
+
+  const waGreenSvg = `
+    <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M18.02 4C10.29 4 4 10.28 4 18C4 20.66 4.74 23.16 6.05 25.29L3.9 32L10.82 29.89C12.92 31.1 15.38 31.8 18.02 31.8C25.75 31.8 32.04 25.52 32.04 17.8C32.04 10.08 25.75 4 18.02 4ZM18.02 29.2C15.7 29.2 13.54 28.54 11.71 27.38L11.26 27.1L7.15 28.35L8.42 24.36L8.11 23.88C6.84 21.98 6.12 19.74 6.12 17.32C6.12 10.84 11.4 5.56 17.88 5.56C24.36 5.56 29.64 10.84 29.64 17.32C29.64 23.8 24.5 29.2 18.02 29.2ZM24.48 20.48C24.14 20.3 22.4 19.45 22.08 19.33C21.76 19.21 21.52 19.16 21.28 19.51C21.04 19.87 20.36 20.67 20.16 20.91C19.95 21.15 19.75 21.18 19.4 21C19.04 20.83 17.89 20.44 16.53 19.23C15.46 18.28 14.75 17.12 14.54 16.76C14.34 16.4 14.52 16.21 14.7 16.04C14.86 15.88 15.06 15.63 15.24 15.41C15.41 15.2 15.48 15.05 15.6 14.81C15.72 14.57 15.66 14.36 15.58 14.18C15.48 14.01 14.77 12.26 14.48 11.55C14.2 10.86 13.9 10.95 13.69 10.94H13.01C12.77 10.94 12.38 11.03 12.06 11.38C11.74 11.74 10.82 12.6 10.82 14.33C10.82 16.07 12.09 17.75 12.26 17.99C12.44 18.23 14.76 21.8 18.32 23.33C19.17 23.69 19.84 23.92 20.35 24.08C21.2 24.35 21.97 24.31 22.59 24.22C23.27 24.12 24.7 23.36 24.99 22.52C25.28 21.69 25.28 20.99 25.19 20.84C25.11 20.68 24.84 20.6 24.48 20.48Z" fill="#22C55E"/>
+    </svg>
+  `;
+
+  container.innerHTML = `
+    <div class="page-container" id="payment-reminders-screen">
+      <!-- Header -->
+      <header class="subpage-header">
+        <div class="subpage-header-left">
+          <button type="button" class="back-btn" id="pr-back-btn" aria-label="Back to Payments">
+            ${ICONS.chevronLeft}
+          </button>
+          <div>
+            <h1 class="page-title">Payment Reminders</h1>
+            <p class="page-subtitle">Follow up on pending payments</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary Card -->
+      <section class="pr-summary-card">
+        <div class="pr-summary-icon">${ICONS.wallet}</div>
+        <div style="min-width:0; flex:1;">
+          <div class="pr-summary-label">Total Pending Amount</div>
+          <div class="pr-summary-amount" id="pr-total-pending">${escapeHtml(formatCurrency(totalPendingAmount))}</div>
+          <div class="pr-summary-count" id="pr-pending-count">
+            ${distinctCustomerCount} ${distinctCustomerCount === 1 ? 'Customer' : 'Customers'} with pending payments
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Search -->
+      <div class="pr-search-box">
+        <span style="color:#64748b; display:inline-flex;">${ICONS.search}</span>
+        <input
+          type="search"
+          id="pr-search-input"
+          value="${escapeHtml(paymentRemindersQuery)}"
+          placeholder="Search customer or vehicle number"
+          aria-label="Search customer or vehicle number"
+        />
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="pr-filter-pills" role="tablist" aria-label="Pending payment filters">
+        <button
+          type="button"
+          class="pr-pill-btn ${paymentRemindersFilter === 'all' ? 'active' : ''}"
+          data-pr-filter="all"
+        >
+          All Pending
+        </button>
+        <button
+          type="button"
+          class="pr-pill-btn ${paymentRemindersFilter === 'partial' ? 'active' : ''}"
+          data-pr-filter="partial"
+        >
+          Partially Paid
+        </button>
+      </div>
+
+      <!-- Customer List Section -->
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:1.35rem; font-weight:600; color:#0f172a; line-height:1.25; margin-bottom:4px;">Pending Payments</h2>
+        <p style="font-size:0.8125rem; color:#475569; font-weight:400;">Select a customer to send a WhatsApp reminder.</p>
+      </div>
+
+      <div class="pr-list" id="pr-list-container">
+        ${
+          filteredRows.length === 0
+            ? `<section class="card" style="text-align:center; padding:26px 16px;">
+                <p style="font-size:0.875rem; color:#64748b;">
+                  ${allPendingRows.length === 0 ? 'All bills are paid in full! No pending payments.' : 'No matching pending payments found.'}
+                </p>
+              </section>`
+            : filteredRows
+                .map(
+                  (row, idx) => `
+                <button type="button" class="pr-card" data-pr-row-idx="${idx}">
+                  <span class="pr-card-icon">${ICONS.user}</span>
+                  <span class="pr-card-customer">
+                    <div class="pr-card-name">${escapeHtml(row.customerName)}</div>
+                    ${row.vehicleNumber ? `<div class="pr-card-veh">${escapeHtml(row.vehicleNumber)}</div>` : ''}
+                    ${row.vehicleBrandModel ? `<div class="pr-card-veh">${escapeHtml(row.vehicleBrandModel)}</div>` : ''}
+                  </span>
+                  <span class="pr-card-amount-col">
+                    <span class="pr-card-amount">${escapeHtml(formatCurrency(row.pendingAmount))}</span>
+                    <span class="pr-status-pill">${escapeHtml(row.statusLabel)}</span>
+                  </span>
+                  <span class="pr-card-actions">
+                    ${waGreenSvg}
+                    ${ICONS.chevronRight}
+                  </span>
+                </button>
+              `
+                )
+                .join('')
+        }
+      </div>
+    </div>
+  `;
+
+  container.querySelector('#pr-back-btn').addEventListener('click', () => {
+    Router.navigate('payments');
+  });
+
+  const searchEl = container.querySelector('#pr-search-input');
+  if (searchEl) {
+    searchEl.addEventListener('input', (e) => {
+      paymentRemindersQuery = e.target.value;
+      renderPaymentRemindersPage(container);
+      const refocused = container.querySelector('#pr-search-input');
+      if (refocused) {
+        refocused.focus();
+        refocused.setSelectionRange(refocused.value.length, refocused.value.length);
+      }
+    });
+  }
+
+  container.querySelectorAll('[data-pr-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      paymentRemindersFilter = btn.getAttribute('data-pr-filter');
+      renderPaymentRemindersPage(container);
+    });
+  });
+
+  container.querySelectorAll('[data-pr-row-idx]').forEach((cardBtn) => {
+    cardBtn.addEventListener('click', () => {
+      const row = filteredRows[Number(cardBtn.getAttribute('data-pr-row-idx'))];
+      if (row) openPaymentReminderChoiceModal(row);
     });
   });
 }
@@ -21344,6 +22273,880 @@ function bindBusinessProfileEvents(container) {
     });
 
     showToast('Business profile saved. Changes will appear on all generated invoices.');
+  });
+}
+
+// --- js/pages/whatsapp-service-updates.js ---
+// ==========================================================================
+// GarageFlow — Separate WhatsApp Service Message Generator Module
+// ==========================================================================
+const WhatsAppServiceMessageGenerator = {
+  _clean(val) {
+    if (val === undefined || val === null) return '';
+    const s = String(val).trim();
+    if (!s || s.toLowerCase() === 'undefined' || s.toLowerCase() === 'null') return '';
+    return s;
+  },
+
+  _cleanList(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map((x) => this._clean(x)).filter(Boolean);
+  },
+
+  _formatVehicleInline(vehicleNumber, vehicleBrandModel) {
+    const num = this._clean(vehicleNumber);
+    const model = this._clean(vehicleBrandModel);
+    if (num && model) return `*${num}* (*${model}*)`;
+    if (num) return `*${num}*`;
+    if (model) return `*${model}*`;
+    return 'your vehicle';
+  },
+
+  _finalize(sections) {
+    return sections
+      .map((s) => String(s || '').trim())
+      .filter(Boolean)
+      .join('\n\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  },
+
+  // Template #1: Vehicle Service Started
+  buildServiceStarted({ customerName, vehicleNumber, vehicleBrandModel, garageName }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const vText = this._formatVehicleInline(vehicleNumber, vehicleBrandModel);
+    return this._finalize([
+      `Hello *${cName}*,`,
+      `Your vehicle ${vText} has been received at *${gName}* and service work has started.`,
+      'We will keep you updated on the progress. Thank you for choosing us! 😊'
+    ]);
+  },
+
+  // Template #2: Additional Services Required
+  buildAdditionalServices({ customerName, vehicleNumber, additionalWorkItems, garageContact, garageName }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const vNum = this._clean(vehicleNumber);
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const gPhone = this._clean(garageContact);
+    const items = this._cleanList(additionalWorkItems);
+
+    const sections = [
+      `Hello *${cName}*,`,
+      `During the inspection of your vehicle${vNum ? ` *${vNum}*` : ''}, we noticed some additional work that needs your attention.`
+    ];
+
+    if (items.length > 0) {
+      const bullets = items.map((it) => `• ${it}`).join('\n');
+      sections.push(`*Additional Work:*\n${bullets}`);
+    }
+
+    sections.push(
+      gPhone
+        ? `Please call or message us at *${gPhone}* so we can discuss this and get your approval before proceeding.`
+        : 'Please call or message us so we can discuss this and get your approval before proceeding.'
+    );
+    sections.push(`Thank you,\n*${gName}*`);
+
+    return this._finalize(sections);
+  },
+
+  // Template #3: Service Delay
+  buildServiceDelay({ customerName, vehicleNumber, delayReasons, updatedExpectedDelivery, garageName }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const vNum = this._clean(vehicleNumber);
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const reasons = this._cleanList(delayReasons);
+    const delivery = this._clean(updatedExpectedDelivery);
+
+    const sections = [
+      `Hello *${cName}*,`,
+      `Apologies for the slight delay in completing the service of your vehicle${vNum ? ` *${vNum}*` : ''}.`
+    ];
+
+    if (reasons.length > 0) {
+      const bullets = reasons.map((r) => `• ${r}`).join('\n');
+      sections.push(`*Reason:*\n${bullets}`);
+    }
+
+    if (delivery) {
+      sections.push(`*Updated Expected Delivery:* ${delivery}`);
+    }
+
+    sections.push('Our team is actively working on it, and we appreciate your patience!');
+    sections.push(`— *${gName}*`);
+
+    return this._finalize(sections);
+  },
+
+  // Template #4: Service Completed
+  buildServiceCompleted({ customerName, vehicleNumber, vehicleBrandModel, garageName }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const vText = this._formatVehicleInline(vehicleNumber, vehicleBrandModel);
+    return this._finalize([
+      `Hello *${cName}*,`,
+      `Good news! Your vehicle ${vText} is serviced, checked, and ready for pickup at *${gName}*.`,
+      'You can collect it at your convenience. Thank you for trusting us with your vehicle! 😊'
+    ]);
+  },
+
+  _formatInrNum(val) {
+    const n = Math.max(0, Math.round(Number(val) || 0));
+    return n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  },
+
+  // Template #7: Text-Only Follow-Up Reminder
+  buildPaymentFollowUpReminder({ customerName, pendingAmount, vehicleNumber, garageName }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const vNum = this._clean(vehicleNumber);
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const pendingStr = this._formatInrNum(pendingAmount);
+
+    return this._finalize([
+      `Hello *${cName}*,`,
+      `Just a polite reminder that a balance of *₹${pendingStr}* is pending for your vehicle${vNum ? ` *${vNum}*` : ''} service at *${gName}*.`,
+      'Kindly clear it at your convenience. Please ignore this message if already paid. Thank you!'
+    ]);
+  },
+
+  // Template #6: Pending Invoice & QR Breakdown
+  buildPendingInvoiceQrReminder({
+    customerName,
+    invoiceNumber,
+    vehicleNumber,
+    garageName,
+    totalBillAmount,
+    amountReceived,
+    pendingAmount
+  }) {
+    const cName = this._clean(customerName) || 'Customer';
+    const invNo = this._clean(invoiceNumber);
+    const vNum = this._clean(vehicleNumber);
+    const gName = this._clean(garageName) || 'GarageFlow';
+    const totalStr = this._formatInrNum(totalBillAmount);
+    const paidStr = this._formatInrNum(amountReceived);
+    const pendingStr = this._formatInrNum(pendingAmount);
+
+    const introLine = invNo
+      ? `Here is the service invoice *${invNo}* for your vehicle${vNum ? ` *${vNum}*` : ''} at *${gName}*.`
+      : `Here is the service invoice for your vehicle${vNum ? ` *${vNum}*` : ''} at *${gName}*.`;
+
+    const breakdownBlock = [
+      `*Total Bill:* ₹${totalStr}`,
+      `*Paid:* ₹${paidStr}`,
+      `*Balance Pending:* ₹${pendingStr}`
+    ].join('
+');
+
+    return this._finalize([
+      `Hello *${cName}*,`,
+      introLine,
+      breakdownBlock,
+      'You can pay the pending balance easily using the attached QR / UPI details. Please share a screenshot once done. Thank you!'
+    ]);
+  }
+};
+
+// ==========================================================================
+// Owner-Managed Quick Suggestions Store (Persistent, Per-Category)
+// Categories: 'additional_work' | 'delay_reason' | 'expected_delivery'
+// ==========================================================================
+const QuickSuggestionsStore = {
+  CATEGORIES: Object.freeze(['additional_work', 'delay_reason', 'expected_delivery']),
+
+  _storageKey() {
+    const scope =
+      (AppState.user && (AppState.user.garageId || AppState.user.authUserId || AppState.user.email)) ||
+      'default';
+    return `gf_wa_quick_suggestions_v1:${String(scope).toLowerCase()}`;
+  },
+
+  _loadAll() {
+    const empty = { additional_work: [], delay_reason: [], expected_delivery: [] };
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(this._storageKey()) : null;
+      if (!raw) return empty;
+      const parsed = JSON.parse(raw);
+      return {
+        additional_work: Array.isArray(parsed.additional_work) ? parsed.additional_work : [],
+        delay_reason: Array.isArray(parsed.delay_reason) ? parsed.delay_reason : [],
+        expected_delivery: Array.isArray(parsed.expected_delivery) ? parsed.expected_delivery : []
+      };
+    } catch (e) {
+      return empty;
+    }
+  },
+
+  _saveAll(data) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(this._storageKey(), JSON.stringify(data));
+      }
+    } catch (e) {}
+  },
+
+  list(category) {
+    if (!this.CATEGORIES.includes(category)) return [];
+    return [...this._loadAll()[category]];
+  },
+
+  add(category, text) {
+    if (!this.CATEGORIES.includes(category)) return false;
+    const clean = String(text || '').trim();
+    if (!clean) return false;
+    const all = this._loadAll();
+    if (!all[category].some((x) => x.toLowerCase() === clean.toLowerCase())) {
+      all[category].push(clean);
+      this._saveAll(all);
+    }
+    return true;
+  },
+
+  update(category, index, newText) {
+    if (!this.CATEGORIES.includes(category)) return false;
+    const clean = String(newText || '').trim();
+    if (!clean) return false;
+    const all = this._loadAll();
+    if (index < 0 || index >= all[category].length) return false;
+    all[category][index] = clean;
+    this._saveAll(all);
+    return true;
+  },
+
+  remove(category, index) {
+    if (!this.CATEGORIES.includes(category)) return false;
+    const all = this._loadAll();
+    if (index < 0 || index >= all[category].length) return false;
+    all[category].splice(index, 1);
+    this._saveAll(all);
+    return true;
+  }
+};
+
+function normalizeServiceUpdatePhone(rawPhone) {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (!digits || digits.length < 10) return null;
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.length === 11 && digits.startsWith('0')) return `91${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith('91')) return digits;
+  if (digits.length >= 11 && digits.length <= 15) return digits;
+  return null;
+}
+
+function sendWhatsAppServiceMessage(rawPhone, messageText) {
+  const normalizedPhone = normalizeServiceUpdatePhone(rawPhone);
+  if (!normalizedPhone) {
+    showToast('Customer phone number is missing or invalid for WhatsApp.', 'warning');
+    return false;
+  }
+  const waUrl = `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(messageText)}`;
+  const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    window.location.href = waUrl;
+  }
+  return true;
+}
+
+function getServiceUpdateCardAvailability(jobStatus) {
+  const normalized = String(jobStatus || '').trim().toLowerCase();
+  const isReady = normalized === 'ready' || normalized === 'completed';
+  return {
+    started: !isReady,
+    additional: !isReady,
+    delay: !isReady,
+    completed: isReady
+  };
+}
+
+function resolveCleanVehicleBrandModel(job, customer) {
+  const rawModel = String((job && job.vehicleModel) || '').trim();
+  if (rawModel && rawModel.toLowerCase() !== 'vehicle' && rawModel.toLowerCase() !== 'undefined' && rawModel.toLowerCase() !== 'null') {
+    return rawModel;
+  }
+  if (customer && Array.isArray(customer.vehicles) && job) {
+    const matched = customer.vehicles.find(
+      (v) => (job.vehicleId && v.id === job.vehicleId) || (job.vehicleNumber && v.regNumber === job.vehicleNumber)
+    );
+    if (matched) {
+      const parts = [matched.brand, matched.model]
+        .map((p) => String(p || '').trim())
+        .filter((p) => p && p.toLowerCase() !== 'vehicle' && p.toLowerCase() !== 'undefined' && p.toLowerCase() !== 'null');
+      return parts.join(' ');
+    }
+  }
+  return '';
+}
+
+function openManageSuggestionsModal(category, categoryLabel, onChanged) {
+  let editingIdx = -1;
+
+  Modal.open({
+    title: `Manage ${categoryLabel}`,
+    centered: true,
+    bodyHtml: `<div id="wa-manage-sugg-root"></div>`,
+    onMount(modalEl) {
+      const root = modalEl.querySelector('#wa-manage-sugg-root');
+
+      function renderManager() {
+        const items = QuickSuggestionsStore.list(category);
+        root.innerHTML = `
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input
+              type="text"
+              id="wa-manage-new-input"
+              class="form-input"
+              placeholder="Add new suggestion..."
+              style="flex:1;"
+            />
+            <button type="button" class="btn btn-primary" id="wa-manage-add-btn" style="padding:0 16px;">Add</button>
+          </div>
+          ${
+            items.length === 0
+              ? `<p style="font-size:0.8125rem; color:var(--color-muted); text-align:center; padding:14px 4px;">No saved suggestions yet. Add your frequently used items above.</p>`
+              : `<div style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;">
+                  ${items
+                    .map((item, idx) =>
+                      editingIdx === idx
+                        ? `<div style="display:flex; gap:6px; align-items:center;">
+                            <input type="text" class="form-input" data-edit-sugg-input="${idx}" value="${escapeHtml(item)}" style="flex:1; padding:7px 10px; font-size:0.85rem;" />
+                            <button type="button" class="btn btn-primary" data-save-sugg="${idx}" style="padding:7px 12px; font-size:0.78rem;">Save</button>
+                          </div>`
+                        : `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border:1px solid var(--color-border); border-radius:10px; background:#f8fafc;">
+                            <span style="font-size:0.85rem; color:var(--color-text); flex:1; min-width:0; word-break:break-word;">${escapeHtml(item)}</span>
+                            <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+                              <button type="button" class="icon-btn-sm" data-start-edit-sugg="${idx}" aria-label="Edit suggestion" style="width:28px; height:28px; color:var(--color-primary);">${ICONS.edit}</button>
+                              <button type="button" class="icon-btn-sm" data-del-sugg="${idx}" aria-label="Delete suggestion" style="width:28px; height:28px; color:var(--color-danger);">${ICONS.trash}</button>
+                            </div>
+                          </div>`
+                    )
+                    .join('')}
+                </div>`
+          }
+        `;
+
+        const addInp = root.querySelector('#wa-manage-new-input');
+        const addBtn = root.querySelector('#wa-manage-add-btn');
+        const doAdd = () => {
+          const val = String(addInp.value || '').trim();
+          if (!val) return;
+          QuickSuggestionsStore.add(category, val);
+          if (typeof onChanged === 'function') onChanged();
+          renderManager();
+        };
+        addBtn.addEventListener('click', doAdd);
+        addInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            doAdd();
+          }
+        });
+
+        root.querySelectorAll('[data-start-edit-sugg]').forEach((b) => {
+          b.addEventListener('click', () => {
+            editingIdx = Number(b.getAttribute('data-start-edit-sugg'));
+            renderManager();
+          });
+        });
+
+        root.querySelectorAll('[data-save-sugg]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.getAttribute('data-save-sugg'));
+            const inp = root.querySelector(`[data-edit-sugg-input="${idx}"]`);
+            if (inp && inp.value.trim()) {
+              QuickSuggestionsStore.update(category, idx, inp.value.trim());
+              editingIdx = -1;
+              if (typeof onChanged === 'function') onChanged();
+              renderManager();
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-del-sugg]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.getAttribute('data-del-sugg'));
+            QuickSuggestionsStore.remove(category, idx);
+            if (editingIdx === idx) editingIdx = -1;
+            if (typeof onChanged === 'function') onChanged();
+            renderManager();
+          });
+        });
+      }
+
+      renderManager();
+    }
+  });
+}
+
+// Reusable "Optional Details" Modal (State A: Additional Work | State B: Service Delay)
+function openOptionalDetailsModal({ mode, onSend }) {
+  const existing = document.getElementById('wa-opt-details-overlay');
+  if (existing) existing.remove();
+
+  const isDelay = mode === 'delay';
+  const fieldLabel = isDelay ? 'Reason for Delay' : 'Additional Work';
+  const placeholder = isDelay ? 'Enter reason...' : 'Enter additional work...';
+  const category = isDelay ? 'delay_reason' : 'additional_work';
+
+  // Always start with 1 empty text input
+  let rows = [''];
+  let selectedDelivery = '';
+
+  const overlay = document.createElement('div');
+  overlay.id = 'wa-opt-details-overlay';
+  overlay.className = 'wa-opt-backdrop';
+  overlay.innerHTML = `<div class="wa-opt-card" role="dialog" aria-modal="true" aria-label="Additional Details"></div>`;
+  document.body.appendChild(overlay);
+
+  const card = overlay.querySelector('.wa-opt-card');
+
+  function closeModal() {
+    overlay.remove();
+  }
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal();
+  });
+
+  function ensureTrailingEmptyRow() {
+    if (rows.length === 0 || String(rows[rows.length - 1] || '').trim() !== '') {
+      rows.push('');
+    }
+  }
+
+  function renderModal(focusIndex = -1, cursorPos = null) {
+    ensureTrailingEmptyRow();
+    const suggestions = QuickSuggestionsStore.list(category);
+    const deliveryPresets = isDelay ? QuickSuggestionsStore.list('expected_delivery') : [];
+
+    card.innerHTML = `
+      <div class="wa-opt-header">
+        <div class="wa-opt-title-wrap">
+          <h2 class="wa-opt-title">Additional Details</h2>
+          <span class="wa-opt-badge">OPTIONAL</span>
+        </div>
+        <button type="button" class="wa-opt-close-btn" id="wa-opt-close-btn" aria-label="Close">
+          ${ICONS.close}
+        </button>
+      </div>
+      <p class="wa-opt-subtitle">Add extra details to personalize the customer message.</p>
+
+      <label class="wa-opt-field-label">${escapeHtml(fieldLabel)}</label>
+      <div class="wa-opt-inputs-list" id="wa-opt-inputs-list">
+        ${rows
+          .map(
+            (val, idx) => `
+          <div class="wa-opt-input-row">
+            <input
+              type="text"
+              data-opt-row-idx="${idx}"
+              value="${escapeHtml(val)}"
+              placeholder="${escapeHtml(placeholder)}"
+            />
+            <button
+              type="button"
+              class="wa-opt-row-clear"
+              data-opt-row-remove="${idx}"
+              aria-label="Clear or remove item"
+            >
+              ${ICONS.close}
+            </button>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="wa-opt-sugg-header">
+        <span class="wa-opt-sugg-title">Quick Suggestions</span>
+        <button type="button" class="wa-opt-manage-btn" id="wa-opt-manage-sugg-btn">
+          <span>Manage</span>
+          ${ICONS.edit}
+        </button>
+      </div>
+
+      <div class="wa-opt-chips-wrap" id="wa-opt-chips-wrap">
+        ${
+          suggestions.length === 0
+            ? `<span style="font-size:0.75rem; color:#94a3b8; font-weight:400;">Tap Manage to add your own quick suggestions.</span>`
+            : suggestions
+                .map(
+                  (chip) => `<button type="button" class="wa-opt-chip" data-opt-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`
+                )
+                .join('')
+        }
+      </div>
+
+      ${
+        isDelay
+          ? `
+        <button type="button" class="wa-opt-delivery-row" id="wa-opt-delivery-btn">
+          <span class="wa-opt-delivery-text" style="${selectedDelivery ? 'color:#0f172a; font-weight:600;' : 'color:#334155;'}">
+            ${selectedDelivery ? escapeHtml(selectedDelivery) : 'Updated Expected Delivery'}
+          </span>
+          <span style="display:inline-flex; align-items:center; gap:6px; color:#1769ee; flex-shrink:0;">
+            ${
+              selectedDelivery
+                ? `<span id="wa-opt-clear-delivery" role="button" tabindex="0" aria-label="Clear delivery" style="color:#64748b; display:inline-flex; padding:2px;">${ICONS.close}</span>`
+                : ''
+            }
+            ${ICONS.calendar}
+          </span>
+        </button>
+        ${
+          deliveryPresets.length > 0
+            ? `<div class="wa-opt-chips-wrap" style="margin-top:-6px;">
+                ${deliveryPresets
+                  .map(
+                    (preset) => `<button type="button" class="wa-opt-chip" data-opt-delivery-chip="${escapeHtml(preset)}">${escapeHtml(preset)}</button>`
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+        <div style="display:flex; justify-content:flex-end; margin-top:-8px; margin-bottom:12px;">
+          <button type="button" class="wa-opt-manage-btn" id="wa-opt-manage-delivery-btn" style="font-size:0.72rem;">
+            <span>Manage Delivery Presets</span>
+          </button>
+        </div>
+      `
+          : ''
+      }
+
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="wa-opt-send-btn">
+        Send Message
+      </button>
+      <div class="wa-opt-footer-note">All details are optional</div>
+    `;
+
+    card.querySelector('#wa-opt-close-btn').addEventListener('click', closeModal);
+
+    // Dynamic auto-growing inputs
+    card.querySelectorAll('[data-opt-row-idx]').forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const idx = Number(inp.getAttribute('data-opt-row-idx'));
+        rows[idx] = e.target.value;
+        // When typing into the last empty input, immediately append a fresh empty row below it
+        if (idx === rows.length - 1 && String(rows[idx]).trim() !== '') {
+          const pos = inp.selectionStart;
+          rows.push('');
+          renderModal(idx, pos);
+        }
+      });
+    });
+
+    // Per-row X remove/clear button (always keep at least 1 empty input at bottom)
+    card.querySelectorAll('[data-opt-row-remove]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-opt-row-remove'));
+        if (rows.length <= 1) {
+          rows[0] = '';
+        } else {
+          rows.splice(idx, 1);
+        }
+        ensureTrailingEmptyRow();
+        renderModal();
+      });
+    });
+
+    // Suggestion chip tap -> populate current empty input & auto-append a new empty input
+    card.querySelectorAll('[data-opt-chip]').forEach((chipBtn) => {
+      chipBtn.addEventListener('click', () => {
+        const text = chipBtn.getAttribute('data-opt-chip') || '';
+        const emptyIdx = rows.findIndex((r) => String(r || '').trim() === '');
+        if (emptyIdx >= 0) {
+          rows[emptyIdx] = text;
+        } else {
+          rows.push(text);
+        }
+        ensureTrailingEmptyRow();
+        renderModal();
+      });
+    });
+
+    // Manage Quick Suggestions for active category
+    card.querySelector('#wa-opt-manage-sugg-btn').addEventListener('click', () => {
+      openManageSuggestionsModal(category, fieldLabel, () => renderModal());
+    });
+
+    if (isDelay) {
+      // Reuse the EXACT existing Expected Delivery picker from New Service Entry
+      const delivBtn = card.querySelector('#wa-opt-delivery-btn');
+      if (delivBtn) {
+        delivBtn.addEventListener('click', (e) => {
+          if (e.target.closest('#wa-opt-clear-delivery')) {
+            e.stopPropagation();
+            selectedDelivery = '';
+            renderModal();
+            return;
+          }
+          openExpectedDeliveryModal(selectedDelivery, (pickedValue) => {
+            selectedDelivery = pickedValue || '';
+            renderModal();
+          });
+        });
+      }
+
+      card.querySelectorAll('[data-opt-delivery-chip]').forEach((chipBtn) => {
+        chipBtn.addEventListener('click', () => {
+          selectedDelivery = chipBtn.getAttribute('data-opt-delivery-chip') || '';
+          renderModal();
+        });
+      });
+
+      const manageDelivBtn = card.querySelector('#wa-opt-manage-delivery-btn');
+      if (manageDelivBtn) {
+        manageDelivBtn.addEventListener('click', () => {
+          openManageSuggestionsModal('expected_delivery', 'Expected Delivery Presets', () => renderModal());
+        });
+      }
+    }
+
+    // Always-enabled Send Message button
+    card.querySelector('#wa-opt-send-btn').addEventListener('click', () => {
+      const cleanedItems = rows.map((r) => String(r || '').trim()).filter(Boolean);
+      const cleanedDelivery = String(selectedDelivery || '').trim();
+      closeModal();
+      if (typeof onSend === 'function') {
+        onSend({ items: cleanedItems, updatedExpectedDelivery: cleanedDelivery });
+      }
+    });
+
+    if (focusIndex >= 0) {
+      const target = card.querySelector(`[data-opt-row-idx="${focusIndex}"]`);
+      if (target) {
+        target.focus();
+        if (cursorPos !== null && typeof target.setSelectionRange === 'function') {
+          try { target.setSelectionRange(cursorPos, cursorPos); } catch (e) {}
+        }
+      }
+    }
+  }
+
+  renderModal();
+}
+
+function renderWhatsAppServiceUpdatesPage(container, params = {}) {
+  const jobId = params.jobId || (AppState.routeParams && AppState.routeParams.jobId);
+  const customerId = params.customerId || (AppState.routeParams && AppState.routeParams.customerId);
+  const job = jobId ? AppState.getJobById(jobId) : null;
+  const customer = customerId
+    ? AppState.getCustomerById(customerId)
+    : job && job.customerId
+    ? AppState.getCustomerById(job.customerId)
+    : null;
+
+  if (!job) {
+    container.innerHTML = `
+      <div class="page-container">
+        <header class="subpage-header">
+          <div class="subpage-header-left">
+            <button type="button" class="back-btn" id="wa-updates-missing-back">${ICONS.chevronLeft}</button>
+            <div>
+              <h1 class="page-title">WhatsApp Service Updates</h1>
+              <p class="page-subtitle">Keep your customers informed</p>
+            </div>
+          </div>
+        </header>
+        <section class="card" style="text-align:center; padding:24px;">
+          <p style="font-size:var(--text-sm); color:var(--color-muted);">Active service job not found.</p>
+        </section>
+      </div>
+    `;
+    container.querySelector('#wa-updates-missing-back').addEventListener('click', () => {
+      if (customer) Router.navigate('customer-profile', { customerId: customer.id });
+      else Router.navigate('services');
+    });
+    return;
+  }
+
+  const bp = AppState.data.businessProfile || {};
+  const garageName = bp.displayName || bp.garageName || 'GarageFlow';
+  const garageContact = bp.phone || '';
+  const customerName = (customer && customer.name) || job.customerName || 'Customer';
+  const customerPhone = (customer && customer.phone) || job.customerPhone || '';
+  const vehicleNumber = job.vehicleNumber || '';
+  const vehicleBrandModel = resolveCleanVehicleBrandModel(job, customer);
+  const availability = getServiceUpdateCardAvailability(job.status);
+
+  const statusNorm = String(job.status || 'Received').trim().toLowerCase();
+  const statusPillClass =
+    statusNorm === 'ready'
+      ? 'status-ready'
+      : statusNorm === 'in-progress' || statusNorm === 'in progress'
+      ? 'status-inprogress'
+      : 'status-received';
+
+  const waGreenIconSvg = `
+    <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M18.02 4C10.29 4 4 10.28 4 18C4 20.66 4.74 23.16 6.05 25.29L3.9 32L10.82 29.89C12.92 31.1 15.38 31.8 18.02 31.8C25.75 31.8 32.04 25.52 32.04 17.8C32.04 10.08 25.75 4 18.02 4ZM18.02 29.2C15.7 29.2 13.54 28.54 11.71 27.38L11.26 27.1L7.15 28.35L8.42 24.36L8.11 23.88C6.84 21.98 6.12 19.74 6.12 17.32C6.12 10.84 11.4 5.56 17.88 5.56C24.36 5.56 29.64 10.84 29.64 17.32C29.64 23.8 24.5 29.2 18.02 29.2ZM24.48 20.48C24.14 20.3 22.4 19.45 22.08 19.33C21.76 19.21 21.52 19.16 21.28 19.51C21.04 19.87 20.36 20.67 20.16 20.91C19.95 21.15 19.75 21.18 19.4 21C19.04 20.83 17.89 20.44 16.53 19.23C15.46 18.28 14.75 17.12 14.54 16.76C14.34 16.4 14.52 16.21 14.7 16.04C14.86 15.88 15.06 15.63 15.24 15.41C15.41 15.2 15.48 15.05 15.6 14.81C15.72 14.57 15.66 14.36 15.58 14.18C15.48 14.01 14.77 12.26 14.48 11.55C14.2 10.86 13.9 10.95 13.69 10.94H13.01C12.77 10.94 12.38 11.03 12.06 11.38C11.74 11.74 10.82 12.6 10.82 14.33C10.82 16.07 12.09 17.75 12.26 17.99C12.44 18.23 14.76 21.8 18.32 23.33C19.17 23.69 19.84 23.92 20.35 24.08C21.2 24.35 21.97 24.31 22.59 24.22C23.27 24.12 24.7 23.36 24.99 22.52C25.28 21.69 25.28 20.99 25.19 20.84C25.11 20.68 24.84 20.6 24.48 20.48Z" fill="#22C55E"/>
+    </svg>
+  `;
+
+  const carCheckIconSvg = `
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 16l2-6a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 10l2 6"/>
+      <path d="M3 16h14v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4Z"/>
+      <circle cx="21" cy="20" r="5" fill="#ffffff" stroke="currentColor" stroke-width="2"/>
+      <path d="M18.8 20l1.5 1.5 3-3"/>
+    </svg>
+  `;
+
+  const cards = [
+    {
+      id: 'started',
+      title: 'Vehicle Service Started',
+      desc: 'Let your customer know their vehicle has been received and work has started.',
+      icon: ICONS.car || getVehicleIcon('Car'),
+      enabled: availability.started
+    },
+    {
+      id: 'additional',
+      title: 'Additional Services Required',
+      desc: 'Inform the customer about additional work that needs attention.',
+      icon: ICONS.wrench,
+      enabled: availability.additional
+    },
+    {
+      id: 'delay',
+      title: 'Service Delay',
+      desc: 'Apologize and inform your customer about a delay in delivery.',
+      icon: ICONS.clock,
+      enabled: availability.delay
+    },
+    {
+      id: 'completed',
+      title: 'Service Completed',
+      desc: 'Notify your customer that their vehicle is ready for pickup.',
+      icon: carCheckIconSvg,
+      enabled: availability.completed
+    }
+  ];
+
+  container.innerHTML = `
+    <div class="page-container" id="wa-service-updates-screen">
+      <header class="subpage-header">
+        <div class="subpage-header-left">
+          <button type="button" class="back-btn" id="wa-updates-back-btn" aria-label="Back to Service Profile">
+            ${ICONS.chevronLeft}
+          </button>
+          <div>
+            <h1 class="page-title">WhatsApp Service Updates</h1>
+            <p class="page-subtitle">Keep your customers informed</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Customer & Vehicle Summary Card -->
+      <section class="wa-updates-summary-card">
+        <div class="wa-updates-summary-icon">
+          ${getVehicleIcon(job.vehicleType || 'Bike')}
+        </div>
+        <div class="wa-updates-summary-info">
+          <div class="wa-updates-summary-top">
+            <div class="wa-updates-customer-name">${escapeHtml(customerName)}</div>
+            <span class="wa-updates-status-pill ${statusPillClass}">${escapeHtml(job.status)}</span>
+          </div>
+          ${vehicleNumber ? `<div class="wa-updates-meta-line">${escapeHtml(vehicleNumber)}</div>` : ''}
+          ${vehicleBrandModel ? `<div class="wa-updates-meta-line">${escapeHtml(vehicleBrandModel)}</div>` : ''}
+          <div class="wa-updates-meta-line">Job ID: ${escapeHtml(job.id)}</div>
+        </div>
+      </section>
+
+      <!-- Section Heading -->
+      <div style="margin-bottom:14px;">
+        <h2 style="font-size:1.35rem; font-weight:600; color:#0f172a; line-height:1.25; margin-bottom:4px;">Service Updates</h2>
+        <p style="font-size:0.8125rem; color:#475569; font-weight:400;">Choose an update to share with your customer on WhatsApp.</p>
+      </div>
+
+      <!-- 4 Communication Cards -->
+      <div class="wa-updates-list">
+        ${cards
+          .map(
+            (card) => `
+          <button
+            type="button"
+            class="wa-update-card ${card.enabled ? '' : 'is-disabled'}"
+            data-wa-update-type="${card.id}"
+            ${card.enabled ? '' : 'disabled aria-disabled="true"'}
+          >
+            <span class="wa-update-card-icon">${card.icon}</span>
+            <span class="wa-update-card-body">
+              <div class="wa-update-card-title">${escapeHtml(card.title)}</div>
+              <div class="wa-update-card-desc">${escapeHtml(card.desc)}</div>
+            </span>
+            <span class="wa-update-card-right">
+              ${waGreenIconSvg}
+              ${ICONS.chevronRight}
+            </span>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+
+      <!-- Bottom Info Banner -->
+      <div class="wa-updates-info-banner">
+        <span class="wa-updates-info-icon" aria-hidden="true">i</span>
+        <div class="wa-updates-info-text">
+          <div class="wa-updates-info-title">Updates available for your current service.</div>
+          <div class="wa-updates-info-sub">Only relevant service updates are available according to the current service status.</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('#wa-updates-back-btn').addEventListener('click', () => {
+    if (customer) {
+      Router.navigate('customer-profile', { customerId: customer.id });
+    } else {
+      Router.navigate('services');
+    }
+  });
+
+  container.querySelectorAll('[data-wa-update-type]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const type = btn.getAttribute('data-wa-update-type');
+      const basePayload = {
+        customerName,
+        vehicleNumber,
+        vehicleBrandModel,
+        garageName,
+        garageContact
+      };
+
+      if (type === 'started') {
+        const msg = WhatsAppServiceMessageGenerator.buildServiceStarted(basePayload);
+        sendWhatsAppServiceMessage(customerPhone, msg);
+      } else if (type === 'completed') {
+        const msg = WhatsAppServiceMessageGenerator.buildServiceCompleted(basePayload);
+        sendWhatsAppServiceMessage(customerPhone, msg);
+      } else if (type === 'additional') {
+        openOptionalDetailsModal({
+          mode: 'additional',
+          onSend({ items }) {
+            const msg = WhatsAppServiceMessageGenerator.buildAdditionalServices({
+              ...basePayload,
+              additionalWorkItems: items
+            });
+            sendWhatsAppServiceMessage(customerPhone, msg);
+          }
+        });
+      } else if (type === 'delay') {
+        openOptionalDetailsModal({
+          mode: 'delay',
+          onSend({ items, updatedExpectedDelivery }) {
+            const msg = WhatsAppServiceMessageGenerator.buildServiceDelay({
+              ...basePayload,
+              delayReasons: items,
+              updatedExpectedDelivery
+            });
+            sendWhatsAppServiceMessage(customerPhone, msg);
+          }
+        });
+      }
+    });
   });
 }
 
@@ -23489,6 +25292,7 @@ Router.register('login', (params) => mountShell(renderLoginPage, params));
 Router.register('dashboard', (params) => mountShell(renderDashboardPage, params));
 Router.register('services', (params) => mountShell(renderServicesPage, params));
 Router.register('new-service', (params) => mountShell(renderNewServiceVisitPage, params));
+Router.register('whatsapp-service-updates', (params) => mountShell(renderWhatsAppServiceUpdatesPage, params));
 Router.register('customers', (params) => mountShell(renderCustomersPage, params));
 Router.register('add-customer', (params) => mountShell(renderAddCustomerPage, params));
 Router.register('customer-profile', (params) => mountShell(renderCustomerProfilePage, params));
@@ -23496,6 +25300,7 @@ Router.register('staff-list', (params) => mountShell(renderStaffListPage, params
 Router.register('add-staff', (params) => mountShell(renderAddStaffPage, params));
 Router.register('staff-profile', (params) => mountShell(renderStaffProfilePage, params));
 Router.register('payments', (params) => mountShell(renderPaymentsPage, params));
+Router.register('payment-reminders', (params) => mountShell(renderPaymentRemindersPage, params));
 Router.register('create-bill', (params) => mountShell(renderCreateBillPage, params));
 Router.register('invoice-preview', (params) => mountShell(renderInvoicePreviewPage, params));
 Router.register('settings', (params) => mountShell(renderSettingsPage, params));
