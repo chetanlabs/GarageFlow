@@ -983,6 +983,202 @@ small {
   background: #f8fbff;
 }
 
+
+/* 75%-Width Left Navigation Drawer (25% existing screen remains visible behind) */
+.gf-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.gf-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gf-drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 75vw;
+  max-width: 320px;
+  background: #ffffff;
+  box-shadow: 10px 0 34px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 96;
+  overflow-y: auto;
+}
+.gf-drawer-backdrop.open .gf-drawer-panel {
+  transform: translateX(0);
+}
+.gf-drawer-header {
+  background: linear-gradient(135deg, #1769ee 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 22px 18px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gf-drawer-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gf-drawer-body {
+  padding: 14px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.gf-drawer-section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 10px 4px;
+}
+.gf-drawer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  text-align: left;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.14s ease;
+}
+.gf-drawer-item:hover {
+  background: #eff6ff;
+}
+.gf-drawer-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1769ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gf-drawer-item.danger {
+  color: #dc2626;
+}
+.gf-drawer-item.danger .gf-drawer-item-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Redesigned Minimal Rectangular Customer Card (matches reference 1000212423.png) */
+.cust-card-v2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e2ebf8;
+  border-radius: 18px;
+  padding: 14px 14px;
+  margin-bottom: var(--space-4);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.cust-card-v2:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(23, 105, 238, 0.09);
+}
+.cust-card-v2:active {
+  transform: scale(0.99);
+}
+.cust-card-v2-left {
+  display: flex;
+  align-items: center;
+  padding-right: 14px;
+  border-right: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+.cust-card-v2-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #1769ee;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+.cust-card-v2-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cust-card-v2-row1 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cust-card-v2-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.cust-card-v2-id {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+}
+.cust-card-v2-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.35;
+  flex-wrap: wrap;
+}
+.cust-card-v2-meta svg {
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.cust-card-v2-sep {
+  color: #cbd5e1;
+  margin: 0 2px;
+}
+.cust-card-v2-right {
+  color: #64748b;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Print Styles for Bill Details */
 @media print {
   .invoice-paper-card,
@@ -11033,17 +11229,31 @@ const AppState = {
       job.expectedDelivery = 'Today, 5:30 PM';
     }
 
-    const customer = this.data.customers.find((c) => c.id === job.customerId);
-    if (customer && Array.isArray(customer.serviceHistory)) {
-      const visit = customer.serviceHistory.find((v) => v.jobId === jobId);
-      if (visit) {
-        visit.status = normalized;
+    // Single Source of Truth: sync EVERY matching serviceHistory entry across all customers
+    (this.data.customers || []).forEach((cust) => {
+      if (cust && Array.isArray(cust.serviceHistory)) {
+        cust.serviceHistory.forEach((visit) => {
+          if (visit && visit.jobId === job.id) {
+            visit.status = normalized;
+          }
+        });
       }
-    }
+      if (cust && cust.id === job.customerId && !cust.currentJobId) {
+        cust.currentJobId = job.id;
+      }
+    });
 
     this.notify();
     TenantDataService.syncJobStatus(job);
     return true;
+  },
+
+  getAuthoritativeJobStatus(jobId, fallbackStatus = 'Received') {
+    const job = jobId ? this.getJobById(jobId) : null;
+    const raw = job ? job.status : fallbackStatus;
+    if (raw === 'In Progress' || raw === 'In-progress') return 'In-progress';
+    if (raw === 'Ready' || raw === 'Completed') return 'Ready';
+    return 'Received';
   },
 
   /**
@@ -12837,10 +13047,126 @@ function parseSelectedDateMeta(dateIso = getLocalTodayIso()) {
   };
 }
 
-function renderTopHeader({ eyebrow, greeting, title, subtitle, isDashboardHeader = false }) {
-  const isAdmin = !AppState.user || AppState.user.role === 'admin';
+function openHamburgerDrawer() {
+  const existing = document.getElementById('gf-nav-drawer-backdrop');
+  if (existing) existing.remove();
+
+  const user = AppState.user || { name: 'Garage Owner', role: 'admin', email: '' };
+  const isAdmin = user.role === 'admin';
   const bp = AppState.data.businessProfile || {};
-  const dateMeta = parseSelectedDateMeta(bp.selectedDateIso || getLocalTodayIso());
+  const garageTitle = bp.displayName || bp.garageName || 'GarageFlow';
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'gf-nav-drawer-backdrop';
+  backdrop.className = 'gf-drawer-backdrop';
+  backdrop.innerHTML = `
+    <aside class="gf-drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div class="gf-drawer-header">
+        <div style="min-width:0;">
+          <div style="font-size:1.15rem; font-weight:600; letter-spacing:-0.015em; line-height:1.2;">${escapeHtml(garageTitle)}</div>
+          <div style="font-size:0.78rem; opacity:0.88; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(user.name || 'GarageFlow User')} &middot; ${isAdmin ? 'Owner' : 'Staff'}</div>
+        </div>
+        <button type="button" class="gf-drawer-close-btn" id="gf-drawer-close-btn" aria-label="Close menu">
+          ${ICONS.close}
+        </button>
+      </div>
+
+      <div class="gf-drawer-body">
+        ${
+          isAdmin
+            ? `
+          <div class="gf-drawer-section-label">Business Configuration</div>
+          <button type="button" class="gf-drawer-item" data-drawer-nav="business-profile">
+            <span class="gf-drawer-item-icon">${ICONS.storefront}</span>
+            <span>Business Profile</span>
+          </button>
+          <button type="button" class="gf-drawer-item" data-drawer-nav="invoice-settings">
+            <span class="gf-drawer-item-icon">${ICONS.fileText}</span>
+            <span>Invoice &amp; Payment Settings</span>
+          </button>
+          <button type="button" class="gf-drawer-item" data-drawer-nav="notification-settings">
+            <span class="gf-drawer-item-icon">${ICONS.bell}</span>
+            <span>Notifications</span>
+          </button>
+          <button type="button" class="gf-drawer-item" data-drawer-nav="staff-list">
+            <span class="gf-drawer-item-icon">${ICONS.users}</span>
+            <span>Staff Management</span>
+          </button>
+
+          <div class="gf-drawer-section-label">Help &amp; Support</div>
+          <button type="button" class="gf-drawer-item" data-drawer-action="contact-support">
+            <span class="gf-drawer-item-icon">${ICONS.headset}</span>
+            <span>Contact Super Admin</span>
+          </button>
+          <button type="button" class="gf-drawer-item" data-drawer-action="send-feedback">
+            <span class="gf-drawer-item-icon">${ICONS.messageDots}</span>
+            <span>Send Feedback</span>
+          </button>
+        `
+            : ''
+        }
+
+        <div class="gf-drawer-section-label">Account</div>
+        <button type="button" class="gf-drawer-item danger" data-drawer-action="logout">
+          <span class="gf-drawer-item-icon">${ICONS.logout}</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+  `;
+
+  document.body.appendChild(backdrop);
+  requestAnimationFrame(() => backdrop.classList.add('open'));
+
+  const closeDrawer = () => {
+    backdrop.classList.remove('open');
+    setTimeout(() => {
+      if (backdrop.parentNode) backdrop.remove();
+    }, 240);
+  };
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeDrawer();
+  });
+  backdrop.querySelector('#gf-drawer-close-btn').addEventListener('click', closeDrawer);
+
+  backdrop.querySelectorAll('[data-drawer-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetRoute = btn.getAttribute('data-drawer-nav');
+      closeDrawer();
+      Router.navigate(targetRoute);
+    });
+  });
+
+  backdrop.querySelectorAll('[data-drawer-action]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const act = btn.getAttribute('data-drawer-action');
+      closeDrawer();
+      if (act === 'contact-support' || act === 'send-feedback') {
+        openBlankGmailCompose('');
+      } else if (act === 'logout') {
+        Modal.openLogoutConfirmation(() => {
+          AppState.logout();
+          showToast('Signed out successfully.');
+          Router.navigate('login');
+        });
+      }
+    });
+  });
+}
+
+function renderTopHeader({ eyebrow, greeting, title, subtitle, isDashboardHeader = false }) {
+  const localTodayIso = getLocalTodayIso();
+  const dateMeta = parseSelectedDateMeta(localTodayIso);
+  const paddedDay = String(dateMeta.day).padStart(2, '0');
+
+  const hamburgerSvg = `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  `;
 
   return `
     <header class="top-header ${isDashboardHeader ? 'dashboard-normal-header' : ''}">
@@ -12861,16 +13187,16 @@ function renderTopHeader({ eyebrow, greeting, title, subtitle, isDashboardHeader
             title="${escapeHtml(dateMeta.fullLabel)}"
           >
             <span class="calendar-widget-top cal-widget-top" id="calendar-widget-weekday">${escapeHtml(dateMeta.weekday3)}</span>
-            <span class="calendar-widget-bottom cal-widget-num" id="calendar-widget-day">${dateMeta.day}</span>
+            <span class="calendar-widget-bottom cal-widget-num" id="calendar-widget-day">${escapeHtml(paddedDay)}</span>
           </button>
           <button
             type="button"
             class="icon-btn top-header-icon-btn"
-            data-action="open-settings"
-            aria-label="${isAdmin ? 'Open Admin Settings' : 'Workspace Settings'}"
-            title="Settings"
+            data-action="open-hamburger-drawer"
+            aria-label="Open menu"
+            title="Menu"
           >
-            ${ICONS.settings}
+            ${hamburgerSvg}
           </button>
         </div>
       </div>
@@ -14983,7 +15309,7 @@ function renderDashboardPage(container) {
 
         <button
           type="button"
-          class="btn btn-outline btn-pill"
+          class="btn btn-primary btn-pill"
           id="home-add-customer-btn"
         >
           ${ICONS.userPlus}
@@ -15744,93 +16070,42 @@ function renderCustomersPage(container) {
 }
 
 function renderCustomerCard(customer, jobs) {
-  const currentJob = jobs.find((j) => j.id === customer.currentJobId) || null;
-  const activeStatus = currentJob ? currentJob.status : 'Ready';
-  const extraVehicleCount = Math.max(0, (customer.vehicles || []).length - 1);
-
-  let statusDescription = 'Ready for customer pickup';
-  if (!currentJob) {
-    statusDescription = 'Registered customer';
-  } else if (activeStatus === 'In-progress') {
-    statusDescription = `Expected: ${currentJob.expectedDelivery || 'Today, 5:30 PM'}`;
-  } else if (activeStatus === 'Received') {
-    statusDescription = 'Vehicle inspection pending';
-  }
+  const vehicleCount = Array.isArray(customer.vehicles) && customer.vehicles.length > 0
+    ? customer.vehicles.length
+    : (customer.vehicleNumber ? 1 : 0);
+  const vehicleLabel = `${vehicleCount} ${vehicleCount === 1 ? 'Vehicle' : 'Vehicles'}`;
+  const lastVisitLabel = customer.lastServiceDate || 'No visits yet';
 
   return `
     <article
-      class="card card-interactive customer-card"
-      data-customer-card="${customer.id}"
+      class="cust-card-v2"
+      data-customer-card="${escapeHtml(customer.id)}"
       role="button"
       tabindex="0"
       aria-label="Open customer profile for ${escapeHtml(customer.name)}"
     >
-      <!-- 1. Top Section: Avatar + Name & Phone + Right Navigation Chevron -->
-      <div class="customer-card-top">
-        <div class="customer-card-identity">
-          <div class="avatar avatar-lg">${escapeHtml(customer.initials)}</div>
-          <div class="customer-name-group">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <h2 class="customer-name">${escapeHtml(customer.name)}</h2>
-              <span style="font-size:11px; font-weight:700; color:var(--color-muted);">${escapeHtml(customer.id)}</span>
-            </div>
-            <div class="customer-phone">
-              ${ICONS.phone}
-              <span>${escapeHtml(customer.phone)}</span>
-            </div>
-          </div>
-        </div>
-        <span class="text-muted">${ICONS.chevronRight}</span>
+      <div class="cust-card-v2-left">
+        <div class="cust-card-v2-avatar">${escapeHtml(customer.initials || getInitials(customer.name))}</div>
       </div>
 
-      <!-- 2. Vehicle Information: Full-Width Compact Panel -->
-      <div class="customer-vehicle-panel">
-        <span class="customer-vehicle-icon">
-          ${getVehicleIcon(customer.vehicleType)}
-        </span>
-        <div class="customer-vehicle-details">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-            <span class="customer-vehicle-reg">${escapeHtml(customer.vehicleNumber)}</span>
-            ${
-              extraVehicleCount > 0
-                ? `<span class="job-id-pill" style="padding:2px 7px; font-size:10px;">+${extraVehicleCount} more</span>`
-                : ''
-            }
-          </div>
-          <div class="customer-vehicle-model">${escapeHtml(customer.vehicleModel)}</div>
+      <div class="cust-card-v2-mid">
+        <div class="cust-card-v2-row1">
+          <h2 class="cust-card-v2-name">${escapeHtml(customer.name)}</h2>
+          <span class="cust-card-v2-id">${escapeHtml(customer.id)}</span>
+        </div>
+        <div class="cust-card-v2-meta">
+          ${ICONS.phone}
+          <span>${escapeHtml(customer.phone || '')}</span>
+        </div>
+        <div class="cust-card-v2-meta">
+          ${ICONS.car || getVehicleIcon(customer.vehicleType || 'Car')}
+          <span>${escapeHtml(vehicleLabel)}</span>
+          <span class="cust-card-v2-sep">|</span>
+          <span>Last Visit: ${escapeHtml(lastVisitLabel)}</span>
         </div>
       </div>
 
-      <!-- 3. Service Progress Section -->
-      <div class="customer-progress-box">
-        <div class="customer-status-summary">
-          ${renderStatusBadge(activeStatus)}
-          <span style="font-size:var(--text-xs); color:var(--color-text-secondary); font-weight:600;">
-            ${escapeHtml(statusDescription)}
-          </span>
-        </div>
-        ${renderServiceStepper(activeStatus, 'In-progress')}
-      </div>
-
-      <!-- 4. Bottom Information Section -->
-      <div class="customer-card-footer">
-        <div class="customer-meta-group">
-          <span class="customer-meta-item">
-            ${ICONS.calendar}
-            <span>Last: <strong>${escapeHtml(customer.lastServiceDate)}</strong></span>
-          </span>
-          <span class="customer-meta-item">
-            ${ICONS.calendar}
-            <span><strong>${customer.totalVisits}</strong> visits</span>
-          </span>
-        </div>
-
-        ${
-          customer.currentJobId
-            ? `<span class="job-id-pill">${escapeHtml(customer.currentJobId)}</span>`
-            : `<span class="job-id-pill">${customer.vehicles.length} vehicle(s)</span>`
-        }
-      </div>
+      <span class="cust-card-v2-right">${ICONS.chevronRight}</span>
     </article>
   `;
 }
@@ -15920,6 +16195,7 @@ function bindCustomersEvents(container) {
 function renderCustomerProfilePage(container, params = {}) {
   const customer = AppState.getCustomerById(params.customerId);
   const currentJob =
+    (params.jobId ? AppState.getJobById(params.jobId) : null) ||
     AppState.getJobById(customer.currentJobId) ||
     AppState.data.jobs.find((j) => j.customerId === customer.id) ||
     null;
@@ -16113,11 +16389,13 @@ function renderCustomerProfilePage(container, params = {}) {
           currentJob
             ? `<button
                 type="button"
-                class="btn btn-outline"
+                class="btn btn-whatsapp-share-card btn-block"
                 id="profile-wa-updates-btn"
-                style="border-color:#86efac; background:#f0fdf4; color:#15803d; font-weight:600;"
               >
-                <span style="display:inline-flex; color:#16a34a;">${ICONS.whatsapp}</span>
+                <svg class="wa-brand-badge-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="1" y="1" width="34" height="34" rx="10" fill="#25D366"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18.02 7.5C12.23 7.5 7.52 12.2 7.52 17.99C7.52 19.99 8.08 21.86 9.06 23.46L7.45 28.5L12.64 26.92C14.21 27.82 16.05 28.34 18.02 28.34C23.81 28.34 28.52 23.64 28.52 17.85C28.52 12.06 23.81 7.5 18.02 7.5ZM18.02 26.4C16.28 26.4 14.66 25.9 13.29 25.03L12.95 24.82L9.87 25.76L10.82 22.77L10.59 22.41C9.64 20.99 9.1 19.31 9.1 17.5C9.1 12.64 13.06 8.68 17.92 8.68C22.78 8.68 26.74 12.64 26.74 17.5C26.74 22.36 22.88 26.4 18.02 26.4ZM22.86 19.86C22.6 19.73 21.3 19.09 21.06 19C20.82 18.91 20.64 18.87 20.46 19.13C20.28 19.4 19.77 20 19.62 20.18C19.46 20.36 19.31 20.38 19.05 20.25C18.78 20.12 17.92 19.83 16.9 18.92C16.1 18.21 15.57 17.34 15.41 17.07C15.26 16.8 15.39 16.66 15.53 16.53C15.65 16.41 15.8 16.22 15.93 16.06C16.06 15.9 16.11 15.79 16.2 15.61C16.29 15.43 16.24 15.27 16.18 15.14C16.11 15.01 15.58 13.7 15.36 13.17C15.15 12.65 14.93 12.72 14.77 12.71H14.26C14.08 12.71 13.79 12.78 13.55 13.04C13.31 13.31 12.62 13.95 12.62 15.25C12.62 16.55 13.57 17.81 13.7 17.99C13.83 18.17 15.57 20.85 18.24 22C18.88 22.27 19.38 22.44 19.76 22.56C20.4 22.76 20.98 22.73 21.44 22.66C21.95 22.59 23.02 22.02 23.24 21.39C23.46 20.77 23.46 20.24 23.39 20.13C23.33 20.01 23.13 19.95 22.86 19.86Z" fill="#FFFFFF"/>
+                </svg>
                 <span>WhatsApp Service Updates</span>
               </button>`
             : ''
@@ -16127,8 +16405,9 @@ function renderCustomerProfilePage(container, params = {}) {
           canShowCreateBill
             ? `<button
                 type="button"
-                class="btn btn-whatsapp-soft"
+                class="btn btn-outline btn-block"
                 id="profile-create-bill-btn"
+                style="padding:0.75rem 1rem;"
                 data-existing-invoice-id="${existingCurrentJobInvoice ? escapeHtml(existingCurrentJobInvoice.id) : ''}"
               >
                 ${existingCurrentJobInvoice ? ICONS.edit : ICONS.fileText}
@@ -16176,7 +16455,7 @@ function renderCustomerProfilePage(container, params = {}) {
 
                 <div style="display:flex; align-items:center; gap:8px; text-align:right; flex-shrink:0;">
                   <div>
-                    ${renderStatusBadge(visit.status)}
+                    ${renderStatusBadge(AppState.getAuthoritativeJobStatus(visit.jobId, visit.status))}
                     ${
                       visit.amount
                         ? `<div style="font-size:var(--text-xs); font-weight:800; color:var(--color-text); margin-top:4px;">${formatCurrency(visit.amount)}</div>`
@@ -16333,7 +16612,7 @@ function bindCustomerProfileEvents(container, customer, currentJob) {
         return;
       }
       showToast('Service status updated successfully');
-      renderCustomerProfilePage(container, { customerId: customer.id });
+      renderCustomerProfilePage(container, { customerId: customer.id, jobId: currentJob.id });
     });
   });
 
@@ -17105,7 +17384,7 @@ function renderServiceJobCard(job) {
   const nextStatus = nextStatusMap[job.status] || 'In-progress';
 
   return `
-    <article class="card card-interactive" data-view-job-customer="${job.customerId}">
+    <article class="card card-interactive" data-view-job-customer="${job.customerId}" data-view-job-id="${escapeHtml(job.id)}">
       <!-- Card Top Row: Job ID + Status Pill + Elapsed Time -->
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:8px;">
@@ -17282,7 +17561,8 @@ function bindServicesEvents(container) {
   container.querySelectorAll('[data-view-job-customer]').forEach((card) => {
     card.addEventListener('click', () => {
       const customerId = card.getAttribute('data-view-job-customer');
-      Router.navigate('customer-profile', { customerId });
+      const jobId = card.getAttribute('data-view-job-id') || '';
+      Router.navigate('customer-profile', jobId ? { customerId, jobId } : { customerId });
     });
   });
 }
@@ -17767,14 +18047,7 @@ function renderStaffListPage(container) {
             ${ICONS.users}
             <span>${staff.length} Staff</span>
           </div>
-          <button
-            type="button"
-            class="icon-btn"
-            data-action="open-settings"
-            aria-label="Open Settings"
-          >
-            ${ICONS.settings}
-          </button>
+
         </div>
       </header>
 
@@ -21163,25 +21436,14 @@ function renderPaymentsPage(container) {
         </div>
       </div>
 
-      <!-- Create Bill & Payment Reminders CTAs -->
+      <!-- Payment Reminder Primary CTA (replaces Create Bill in Payments section; Create Bill remains in Customer Profile) -->
       <button
         type="button"
         class="btn btn-primary btn-lg btn-block"
-        id="create-bill-btn"
-        style="margin-bottom:10px;"
-      >
-        ${ICONS.plus}
-        <span>Create Bill</span>
-      </button>
-
-      <button
-        type="button"
-        class="btn btn-outline btn-block"
         id="open-payment-reminders-btn"
-        style="margin-bottom:16px; border-color:#86efac; background:#f0fdf4; color:#15803d; font-weight:600; justify-content:center;"
+        style="margin-bottom:16px;"
       >
-        <span style="display:inline-flex; color:#16a34a;">${ICONS.whatsapp}</span>
-        <span>Payment Reminders${totalPending > 0 ? ` (${formatCurrency(totalPending)})` : ''}</span>
+        <span>Payment Reminder</span>
       </button>
 
       <!-- Bills & Payment History Section -->
@@ -21407,11 +21669,6 @@ function bindPaymentsEvents(container) {
       });
     });
   }
-
-  // Create Bill button -> navigates to full Create Bill screen (Image 6)
-  container.querySelector('#create-bill-btn').addEventListener('click', () => {
-    Router.navigate('create-bill');
-  });
 
   const prBtn = container.querySelector('#open-payment-reminders-btn');
   if (prBtn) {
@@ -21694,7 +21951,7 @@ function renderPaymentRemindersPage(container) {
                   </span>
                   <span class="pr-card-amount-col">
                     <span class="pr-card-amount">${escapeHtml(formatCurrency(row.pendingAmount))}</span>
-                    <span class="pr-status-pill">${escapeHtml(row.statusLabel)}</span>
+                    ${row.isPartiallyPaid ? renderStatusBadge('Partially Paid') : `<span class="pr-status-pill">${escapeHtml(row.statusLabel)}</span>`}
                   </span>
                   <span class="pr-card-actions">
                     ${waGreenSvg}
@@ -25786,6 +26043,11 @@ document.addEventListener('click', (e) => {
   if (!actionBtn) return;
 
   const action = actionBtn.getAttribute('data-action');
+
+  if (action === 'open-hamburger-drawer') {
+    openHamburgerDrawer();
+    return;
+  }
 
   if (action === 'open-settings') {
     // Section 5: Settings icon opens Superadmin Settings for Superadmin, Admin Settings for Admin, Logout for Staff
