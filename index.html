@@ -22436,8 +22436,7 @@ const WhatsAppServiceMessageGenerator = {
       `*Total Bill:* ₹${totalStr}`,
       `*Paid:* ₹${paidStr}`,
       `*Balance Pending:* ₹${pendingStr}`
-    ].join('
-');
+    ].join('\n');
 
     return this._finalize([
       `Hello *${cName}*,`,
@@ -25923,8 +25922,17 @@ async function detectAndRouteInvitationLinkOnStartup() {
     `;
   }
 
-  const restoreRes = await SessionManager.restoreSessionOnStartup();
-  if (!restoreRes || !restoreRes.restored) {
+  try {
+    const restoreRes = await Promise.race([
+      SessionManager.restoreSessionOnStartup(),
+      new Promise((resolve) => setTimeout(() => resolve({ restored: false, reason: 'startup_timeout' }), 6000))
+    ]);
+    if (!restoreRes || !restoreRes.restored) {
+      SessionManager._isRestoringStartup = false;
+      Router.renderCurrent();
+    }
+  } catch (startupErr) {
+    SessionManager._isRestoringStartup = false;
     Router.renderCurrent();
   }
 }
