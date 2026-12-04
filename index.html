@@ -15256,10 +15256,10 @@ function renderDashboardPage(container) {
   container.innerHTML = `
     <div class="page-container">
       ${renderTopHeader({
-        eyebrow: (businessProfile.displayName || businessProfile.garageName || 'SHREE AUTO GARAGE').toUpperCase(),
-        greeting: `Good morning, ${isAdmin ? 'Sir.' : user.name}`,
-        title: 'Workshop Overview',
-        subtitle: 'Daily operations, service tracking & workshop overview',
+        eyebrow: null,
+        greeting: null,
+        title: 'Workshop View',
+        subtitle: 'Daily operations & service tracking',
         isDashboardHeader: true
       })}
 
@@ -21396,7 +21396,7 @@ function renderPaymentsPage(container) {
     <div class="page-container">
       ${renderTopHeader({
         eyebrow: null,
-        title: 'Billing & Payments',
+        title: 'Bills & Payments',
         subtitle: 'Track collections, invoices and pending bills'
       })}
 
