@@ -984,7 +984,32 @@ small {
 }
 
 
-/* 75%-Width Left Navigation Drawer (25% existing screen remains visible behind) */
+/* Centralized Apple-Style Motion System */
+:root {
+  --motion-ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-sheet-duration: 400ms;
+  --motion-drawer-duration: 380ms;
+}
+
+/* Phase 1 (Initial translated state painted before transition): 40px below final position, opacity 0.88 */
+.page-container.gf-sheet-pre-enter > :not(.top-header),
+.page-container.gf-sheet-pre-enter > .top-header .top-header-left {
+  transform: translate3d(0, 40px, 0) !important;
+  opacity: 0.88 !important;
+  transition: none !important;
+  will-change: transform, opacity;
+}
+
+/* Phase 2 (Unified content-sheet lift into final resting position): background, calendar, hamburger & bottom-nav stay stationary */
+.page-container.gf-sheet-entering > :not(.top-header),
+.page-container.gf-sheet-entering > .top-header .top-header-left {
+  transform: translate3d(0, 0, 0) !important;
+  opacity: 1 !important;
+  transition: transform var(--motion-sheet-duration) var(--motion-ease-apple), opacity var(--motion-sheet-duration) var(--motion-ease-apple) !important;
+  will-change: transform, opacity;
+}
+
+/* 75%-Width Original LEFT-Side Navigation Drawer (slides smoothly from left: translateX(-100%) -> 0) */
 .gf-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -992,7 +1017,7 @@ small {
   background: rgba(15, 23, 42, 0.36);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 240ms ease;
+  transition: opacity var(--motion-drawer-duration) var(--motion-ease-apple);
 }
 .gf-drawer-backdrop.open {
   opacity: 1;
@@ -1002,6 +1027,7 @@ small {
   position: fixed;
   top: 0;
   left: 0;
+  right: auto;
   bottom: 0;
   width: 75vw;
   max-width: 320px;
@@ -1009,13 +1035,29 @@ small {
   box-shadow: 10px 0 34px rgba(15, 23, 42, 0.18);
   display: flex;
   flex-direction: column;
-  transform: translateX(-100%);
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(-100%, 0, 0);
+  transition: transform var(--motion-drawer-duration) var(--motion-ease-apple);
+  will-change: transform;
   z-index: 96;
   overflow-y: auto;
 }
 .gf-drawer-backdrop.open .gf-drawer-panel {
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-container.gf-sheet-pre-enter > :not(.top-header),
+  .page-container.gf-sheet-pre-enter > .top-header .top-header-left,
+  .page-container.gf-sheet-entering > :not(.top-header),
+  .page-container.gf-sheet-entering > .top-header .top-header-left {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .gf-drawer-backdrop,
+  .gf-drawer-panel {
+    transition-duration: 0.01ms !important;
+  }
 }
 .gf-drawer-header {
   background: linear-gradient(135deg, #1769ee 0%, #1d4ed8 100%);
@@ -1177,6 +1219,101 @@ small {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+}
+
+
+/* New Service Entry: Aligned Assigned Mechanic & Expected Delivery Row */
+.visit-mech-delivery-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.visit-mech-delivery-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 0 !important;
+}
+.visit-mech-delivery-col .form-label {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visit-mech-delivery-col .form-select,
+.visit-mech-delivery-col .exp-delivery-trigger-btn {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+@media (max-width: 340px) {
+  .visit-mech-delivery-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact Centered New Service Job Confirmation Card */
+.visit-job-confirm-card {
+  width: 100%;
+  max-width: 92%;
+  margin: 12px auto 2px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--color-surface-blue);
+  border: 1px solid #dbeafe;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.visit-job-confirm-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.visit-job-confirm-mid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #dbeafe;
+  border-bottom: 1px solid #dbeafe;
+}
+.visit-job-confirm-cell {
+  min-width: 0;
+}
+.visit-job-confirm-cell:last-child {
+  border-left: 1px solid #cbd5e1;
+  padding-left: 10px;
+}
+.visit-job-confirm-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--color-muted);
+  line-height: 1.25;
+}
+.visit-job-confirm-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visit-job-confirm-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 /* Print Styles for Bill Details */
@@ -7262,6 +7399,10 @@ function calculateInvoiceSummary(invoice) {
     latestMethod: latestPayment ? latestPayment.method : 'Cash'
   };
 }
+function normalizeVehicleRegNumber(val) {
+  return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
 function getInitials(name = '') {
   const parts = String(name).trim().split(/\s+/);
   if (parts.length === 0 || !parts[0]) return 'GF';
@@ -11284,7 +11425,7 @@ const AppState = {
       return {
         id: v.id || `VEH-${Date.now()}-${idx + 1}`,
         type: ['Bike', 'Scooter', 'Car'].includes(v.type) ? v.type : 'Scooter',
-        regNumber: String(v.regNumber || '').trim().toUpperCase(),
+        regNumber: normalizeVehicleRegNumber(v.regNumber),
         brand: brand,
         model: model,
         year: String(v.year || '').trim(),
@@ -11339,7 +11480,7 @@ const AppState = {
     const customer = this.getCustomerById(customerId);
     if (!customer) return { ok: false, error: 'Customer not found.' };
 
-    const regUpper = String(vehiclePayload.regNumber || '').trim().toUpperCase();
+    const regUpper = normalizeVehicleRegNumber(vehiclePayload.regNumber);
     if (!regUpper) {
       return { ok: false, error: 'Vehicle registration number is required.' };
     }
@@ -12854,6 +12995,12 @@ const Router = {
         AppState.currentRoute = 'dashboard';
       }
     } else {
+      const INDEPENDENT_NAV_ROUTES = ['dashboard', 'services', 'customers', 'payments'];
+      const prevRoute = AppState.currentRoute;
+      AppState._animateIndependentSheet =
+        prevRoute !== routeName &&
+        INDEPENDENT_NAV_ROUTES.includes(prevRoute) &&
+        INDEPENDENT_NAV_ROUTES.includes(routeName);
       AppState.currentRoute = routeName;
       AppState.routeParams = {
         ...AppState.routeParams,
@@ -12867,7 +13014,7 @@ const Router = {
       }
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
     this.renderCurrent();
   },
 
@@ -13047,9 +13194,33 @@ function parseSelectedDateMeta(dateIso = getLocalTodayIso()) {
   };
 }
 
+function closeHamburgerDrawer() {
+  const backdrop = document.getElementById('gf-nav-drawer-backdrop');
+  if (!backdrop || backdrop.dataset.closing === '1') return;
+  backdrop.dataset.closing = '1';
+  backdrop.classList.remove('open');
+  const panel = backdrop.querySelector('.gf-drawer-panel');
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (backdrop.parentNode) backdrop.remove();
+  };
+  if (panel) {
+    panel.addEventListener('transitionend', (ev) => {
+      if (ev.target === panel && ev.propertyName === 'transform') finish();
+    }, { once: true });
+  }
+  setTimeout(finish, 460);
+}
+
 function openHamburgerDrawer() {
   const existing = document.getElementById('gf-nav-drawer-backdrop');
-  if (existing) existing.remove();
+  if (existing) {
+    // Clicking hamburger menu again smoothly closes the drawer
+    closeHamburgerDrawer();
+    return;
+  }
 
   const user = AppState.user || { name: 'Garage Owner', role: 'admin', email: '' };
   const isAdmin = user.role === 'admin';
@@ -13116,18 +13287,25 @@ function openHamburgerDrawer() {
   `;
 
   document.body.appendChild(backdrop);
-  requestAnimationFrame(() => backdrop.classList.add('open'));
+  void backdrop.offsetHeight;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (backdrop.parentNode && backdrop.dataset.closing !== '1') {
+        backdrop.classList.add('open');
+      }
+    });
+  });
 
-  const closeDrawer = () => {
-    backdrop.classList.remove('open');
-    setTimeout(() => {
-      if (backdrop.parentNode) backdrop.remove();
-    }, 240);
-  };
+  const closeDrawer = () => closeHamburgerDrawer();
 
+  // Clicking outside closes drawer; clicking inside panel never closes accidentally
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeDrawer();
   });
+  const panelEl = backdrop.querySelector('.gf-drawer-panel');
+  if (panelEl) {
+    panelEl.addEventListener('click', (e) => e.stopPropagation());
+  }
   backdrop.querySelector('#gf-drawer-close-btn').addEventListener('click', closeDrawer);
 
   backdrop.querySelectorAll('[data-drawer-nav]').forEach((btn) => {
@@ -15721,8 +15899,12 @@ function renderAddCustomerPage(container, params = {}) {
                     type="text"
                     class="form-input with-left-icon v-reg-input"
                     data-vindex="${index}"
-                    placeholder="e.g. MH09 AB 1234"
-                    value="${escapeHtml(v.regNumber)}"
+                    placeholder="e.g. MH09AB1234"
+                    autocapitalize="characters"
+                    autocomplete="off"
+                    spellcheck="false"
+                    style="text-transform:uppercase;"
+                    value="${escapeHtml(normalizeVehicleRegNumber(v.regNumber))}"
                     required
                   />
                 </div>
@@ -16499,7 +16681,7 @@ function openAddVehicleModal(customer, onAdded) {
 
         <div class="form-group">
           <label class="form-label" for="mv-reg">Vehicle Registration Number <span class="required">*</span></label>
-          <input type="text" id="mv-reg" class="form-input" placeholder="e.g. MH12 AB 9876" required />
+          <input type="text" id="mv-reg" class="form-input" placeholder="e.g. MH12AB9876" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" required />
         </div>
 
         <div class="form-row-2">
@@ -16697,7 +16879,7 @@ let visitState = {
   inspectionNotes: '',
   staffId: 'STF-101',
   expectedDelivery: 'Today, 5:30 PM',
-  odometer: '24,850 km'
+  odometer: ''
 };
 function renderNewServiceVisitPage(container, params = {}) {
   const { customers, staff } = AppState.data;
@@ -16904,20 +17086,20 @@ function renderNewServiceVisitPage(container, params = {}) {
             />
           </div>
 
-          <div class="${staff.length > 0 ? 'form-row-2' : ''}">
+          <div class="${staff.length > 0 ? 'visit-mech-delivery-row' : ''}">
             ${
               staff.length > 0
                 ? `
-            <div class="form-group" id="visit-staff-field-group">
+            <div class="form-group visit-mech-delivery-col" id="visit-staff-field-group">
               <input type="hidden" id="visit-staff" value="${escapeHtml((visitState.staffIds && visitState.staffIds[0]) || '')}" />
               <label class="form-label" for="visit-staff-popup-btn">
-                Assigned Mechanic / Staff <span class="optional">(Optional)</span>
+                Mechanic / Staff <span class="optional">(Opt)</span>
               </label>
               <button
                 type="button"
                 id="visit-staff-popup-btn"
                 class="form-select"
-                style="text-align:left; display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700; cursor:pointer;"
+                style="text-align:left; font-weight:700; cursor:pointer;"
               >
                 <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                   ${
@@ -16928,17 +17110,17 @@ function renderNewServiceVisitPage(container, params = {}) {
                             .map((s) => s.name)
                             .join(', ') || 'Unassigned (Owner)'
                         )
-                      : 'Unassigned (Owner operates directly)'
+                      : 'Unassigned (Owner)'
                   }
                 </span>
-                ${ICONS.chevronDown}
+                <span style="color:var(--color-muted); display:inline-flex; flex-shrink:0;">${ICONS.chevronDown}</span>
               </button>
             </div>
             `
                 : ''
             }
 
-            <div class="form-group">
+            <div class="form-group visit-mech-delivery-col">
               <label class="form-label" for="visit-delivery-picker-btn">
                 Expected Delivery <span class="required">*</span>
               </label>
@@ -16949,7 +17131,7 @@ function renderNewServiceVisitPage(container, params = {}) {
                 class="form-select exp-delivery-trigger-btn"
                 aria-label="Select Expected Delivery Date and Time"
               >
-                <span style="display:inline-flex; align-items:center; gap:8px; min-width:0; overflow:hidden;">
+                <span style="display:inline-flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
                   <span style="color:var(--color-primary); display:inline-flex; flex-shrink:0;">${ICONS.calendar}</span>
                   <span id="visit-delivery-display-text" style="font-weight:700; color:var(--color-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     ${escapeHtml(visitState.expectedDelivery)}
@@ -16970,37 +17152,36 @@ function renderNewServiceVisitPage(container, params = {}) {
                 type="text"
                 id="visit-odometer"
                 class="form-input with-left-icon"
-                placeholder="e.g. 24,850 km"
+                placeholder="Enter odometer reading"
                 value="${escapeHtml(visitState.odometer)}"
               />
             </div>
           </div>
 
-          <!-- Service Summary Preview Banner before creation (Image 2) -->
-          <div class="visit-summary-preview-banner">
-            <div class="visit-summary-job-col">
-              <span class="vehicle-icon-box" style="width:38px; height:38px; border-radius:10px; color:var(--color-primary);">
+          <!-- Compact Centered New Service Job Confirmation Card -->
+          <div class="visit-job-confirm-card">
+            <div class="visit-job-confirm-top">
+              <span class="vehicle-icon-box" style="width:36px; height:36px; border-radius:10px; color:var(--color-primary); flex-shrink:0;">
                 ${ICONS.clipboardPlus}
               </span>
-              <div>
-                <div style="font-size:10.5px; font-weight:700; color:var(--color-muted); white-space:nowrap;">New Service Job</div>
-                <div style="font-size:1rem; font-weight:900; color:var(--color-primary); white-space:nowrap;">${escapeHtml(nextJobId)}</div>
+              <div style="min-width:0;">
+                <div style="font-size:10.5px; font-weight:600; color:var(--color-muted); line-height:1.2;">New Service Job</div>
+                <div style="font-size:0.95rem; font-weight:600; color:var(--color-primary); line-height:1.25;">${escapeHtml(nextJobId)}</div>
               </div>
             </div>
 
-            <div class="visit-summary-divider-col">
-              <div style="font-size:10.5px; color:var(--color-muted); white-space:nowrap;">Customer</div>
-              <div style="font-size:12.5px; font-weight:700; color:var(--color-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(selectedCustomer.name)}</div>
-            </div>
-
-            <div class="visit-summary-divider-col">
-              <div style="font-size:10.5px; color:var(--color-muted); white-space:nowrap;">Vehicle</div>
-              <div style="font-size:12.5px; font-weight:700; color:var(--color-text); white-space:nowrap;">
-                ${escapeHtml(selectedVehicle ? selectedVehicle.regNumber : '')}
+            <div class="visit-job-confirm-mid">
+              <div class="visit-job-confirm-cell">
+                <div class="visit-job-confirm-label">Customer</div>
+                <div class="visit-job-confirm-val">${escapeHtml(selectedCustomer.name)}</div>
+              </div>
+              <div class="visit-job-confirm-cell">
+                <div class="visit-job-confirm-label">Vehicle</div>
+                <div class="visit-job-confirm-val">${escapeHtml(selectedVehicle ? selectedVehicle.regNumber : '')}</div>
               </div>
             </div>
 
-            <div style="margin-left:auto; flex-shrink:0;">
+            <div class="visit-job-confirm-bottom">
               <span class="status-badge badge-received">${ICONS.checkCircle} Received</span>
             </div>
           </div>
@@ -17243,6 +17424,7 @@ function bindNewServiceVisitEvents(container, selectedCustomer) {
     // Reset form fields for next entry
     visitState.complaint = '';
     visitState.inspectionNotes = '';
+    visitState.odometer = '';
     showToast('Service created successfully');
     Router.navigate('services');
   });
@@ -25531,15 +25713,66 @@ function mountShell(pageRenderFn, params) {
     return;
   }
 
-  appRoot.className = 'app-shell';
-  appRoot.innerHTML = `
-    ${renderSidebar(AppState.currentRoute)}
-    <main class="app-main" id="screen-outlet"></main>
-    ${renderBottomNav(AppState.currentRoute)}
-  `;
+  const shouldAnimateSheet = Boolean(AppState._animateIndependentSheet);
+  AppState._animateIndependentSheet = false;
+
+  const existingOutlet = document.getElementById('screen-outlet');
+  const existingBottomNav = appRoot.querySelector('.bottom-nav');
+  const existingSidebar = appRoot.querySelector('.sidebar-nav');
+
+  if (existingOutlet && existingBottomNav && appRoot.className === 'app-shell') {
+    // Keep fixed bottom-nav & sidebar stationary (no DOM teardown/flicker) and only update active state
+    const activeTab = getActiveTabKey(AppState.currentRoute);
+    existingBottomNav.querySelectorAll('[data-nav]').forEach((btn) => {
+      const target = btn.getAttribute('data-nav');
+      const isAct = target === activeTab;
+      btn.classList.toggle('active', isAct);
+      if (isAct) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    if (existingSidebar) {
+      existingSidebar.querySelectorAll('[data-nav]').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        btn.classList.toggle('active', target === activeTab || target === AppState.currentRoute);
+      });
+    }
+    existingOutlet.innerHTML = '';
+  } else {
+    appRoot.className = 'app-shell';
+    appRoot.innerHTML = `
+      ${renderSidebar(AppState.currentRoute)}
+      <main class="app-main" id="screen-outlet"></main>
+      ${renderBottomNav(AppState.currentRoute)}
+    `;
+  }
 
   const outlet = document.getElementById('screen-outlet');
   pageRenderFn(outlet, params);
+
+  if (shouldAnimateSheet) {
+    const pageContainer = outlet.querySelector('.page-container');
+    if (pageContainer) {
+      AppState._sheetAnimToken = (AppState._sheetAnimToken || 0) + 1;
+      const myToken = AppState._sheetAnimToken;
+      pageContainer.classList.remove('gf-sheet-entering');
+      pageContainer.classList.add('gf-sheet-pre-enter');
+      void pageContainer.offsetHeight; // commit initial 42px translated state
+      requestAnimationFrame(() => {
+        if (AppState._sheetAnimToken !== myToken) return;
+        requestAnimationFrame(() => {
+          if (AppState._sheetAnimToken !== myToken) return;
+          pageContainer.classList.remove('gf-sheet-pre-enter');
+          pageContainer.classList.add('gf-sheet-entering');
+          setTimeout(() => {
+            if (AppState._sheetAnimToken === myToken && pageContainer) {
+              pageContainer.classList.remove('gf-sheet-entering');
+            }
+          }, 430);
+        });
+      });
+    }
+  }
+
   SessionManager.attachFormDraftRecovery(outlet, AppState.currentRoute, params || AppState.routeParams || {});
 }
 
@@ -26029,6 +26262,21 @@ Router.register('superadmin-dashboard', (params) => mountShell(renderSuperadminD
 Router.register('superadmin-settings', (params) => mountShell(renderSuperadminSettingsPage, params));
 Router.register('superadmin-connectivity', (params) => mountShell(renderSuperadminConnectivityPage, params));
 Router.register('superadmin-notifications', (params) => mountShell(renderSuperadminNotificationsPage, params));
+
+// Global Vehicle Registration Number Sanitizer (A-Z and 0-9 only, auto-uppercase on type & paste)
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!el || (!el.classList.contains('v-reg-input') && el.id !== 'mv-reg')) return;
+  const clean = normalizeVehicleRegNumber(el.value);
+  if (el.value !== clean) {
+    const pos = el.selectionStart;
+    el.value = clean;
+    if (typeof pos === 'number' && typeof el.setSelectionRange === 'function') {
+      const nextPos = Math.min(pos, clean.length);
+      try { el.setSelectionRange(nextPos, nextPos); } catch (err) {}
+    }
+  }
+});
 
 // Global Event Delegation for Navigation & Header Actions
 document.addEventListener('click', (e) => {
