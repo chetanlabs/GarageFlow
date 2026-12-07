@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-/* ==========================================================================
+/*
    GarageFlow — Core Design System & Base Styles (style.css)
    Mobile-first typography, design tokens, and strict overflow prevention
-   ========================================================================== */
+   */
 
 :root {
   /* Brand & Semantic Colors */
@@ -48,13 +48,13 @@
 
   /* Mobile-First Typography Scale (Section 6 Guidelines) */
   --font-sans: 'Poppins', sans-serif;
-  --text-xs: 0.75rem;      /* 12px - small labels */
-  --text-sm: 0.875rem;     /* 14px - secondary information */
-  --text-base: 1rem;       /* 16px - body text & buttons */
-  --text-lg: 1.125rem;     /* 18px - card headings */
-  --text-xl: 1.25rem;      /* 20px - prominent card headings */
-  --text-2xl: 1.375rem;    /* 22px - section headings */
-  --text-3xl: 1.75rem;     /* 28px - main page headings on mobile */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.75rem;
 
   /* Border Radius */
   --radius-sm: 8px;
@@ -73,13 +73,13 @@
   --shadow-modal: 0 -8px 32px rgba(15, 23, 42, 0.16);
 
   /* Spacing & Layout */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
 
   --page-padding-x: clamp(14px, 4.2vw, 20px);
   --sidebar-width: 264px;
@@ -251,7 +251,7 @@ ul, ol {
 }
 
 .page-subtitle {
-  font-size: var(--text-sm); /* 14px */
+  font-size: var(--text-sm);
   color: var(--color-muted);
   margin-top: 3px;
   line-height: 1.4;
@@ -268,7 +268,7 @@ ul, ol {
 }
 
 .card-title {
-  font-size: var(--text-lg); /* 18px */
+  font-size: var(--text-lg);
   font-weight: 800;
   color: var(--color-text);
   line-height: 1.3;
@@ -374,7 +374,6 @@ small {
     font-size: 0.75rem;
   }
 }
-
 
 /* WhatsApp Service Updates Screen & Reusable Optional Details Modal */
 .wa-updates-summary-card {
@@ -766,7 +765,6 @@ small {
   margin-top: 10px;
 }
 
-
 /* Payment Reminders Screen */
 .pr-summary-card {
   display: flex;
@@ -982,7 +980,6 @@ small {
   border-color: #1769ee;
   background: #f8fbff;
 }
-
 
 /* Centralized Apple-Style Motion System */
 :root {
@@ -1221,7 +1218,6 @@ small {
   align-items: center;
 }
 
-
 /* New Service Entry: Aligned Assigned Mechanic & Expected Delivery Row */
 .visit-mech-delivery-row {
   display: grid;
@@ -1348,12 +1344,11 @@ small {
   }
 }
 
-
-/* ==========================================================================
+/*
    GarageFlow — Reusable UI Components & Screen Layouts (components.css)
    Covers all 11 reference screens, 1-row 3-card dashboard, invoice preview,
    Settings, Business Profile, WhatsApp Integration & Logout Confirmation
-   ========================================================================== */
+   */
 
 /* 1. Cards & Surfaces */
 .card {
@@ -3425,11 +3420,10 @@ small {
   color: var(--color-muted);
 }
 
-
-/* ==========================================================================
+/*
    GarageFlow — Responsive Breakpoints (responsive.css)
    Preserves 1-row 3-card dashboard across all mobile viewports
-   ========================================================================== */
+   */
 
 /* Ultra-narrow screens (<= 359px) */
 @media (max-width: 359px) {
@@ -3565,10 +3559,9 @@ small {
   }
 }
 
-  
-    /* ==========================================================================
+    /*
        Phase 2 Incremental UI Refinements (Preserving all existing baseline styles)
-       ========================================================================== */
+       */
 
     /* 1. Home Dashboard Glassmorphism Header & 35%/65% Calendar Icon (1000204850.png) */
     .top-header.dashboard-glass-header {
@@ -3981,15 +3974,14 @@ small {
       }
     }
 
-
-    /* ==========================================================================
+    /*
        GARAGEFLOW FINAL UI/UX DESIGN ENHANCEMENTS (FROM ATTACHMENT 1 REFERENCE)
        - Clean White Summary Cards (#FFFFFF) with Soft Borders & Subtle Shadows
        - Balanced Circular Icon Badges (Soft Pastel Fill + Vibrant Stroke)
        - Consistent Top-Right Calendar (3-Letter Weekday) & Settings Icons
        - Dashboard Active Date Context Bar & Highlighted Today in Calendar Popup
        - Refined Payment Cards with Quick Action Buttons & A4 Invoice Polish
-       ========================================================================== */
+       */
 
     body {
       background:
@@ -4367,14 +4359,13 @@ small {
       color: #15803d;
     }
 
-
-    /* ==========================================================================
+    /*
        GARAGEFLOW — UI CORRECTION & GLASSMORPHISM REFINEMENT OVERRIDES
        1. Normal Unboxed Header Area (Separated from Glass Card Treatment)
        2. Global Glassmorphism on Background Layer Only (Solid Clean UI Cards)
        6. Current Service 3-Status Single Horizontal Row (Received | In-progress | Ready)
        7-9. New Service Visit Layout & Plus (+) Action Button Alignment
-       ========================================================================== */
+       */
 
     /* 1. Header: Separate Garage Identity from Glass Card Treatment */
     .top-header,
@@ -4641,10 +4632,9 @@ small {
       min-width: 0;
     }
 
-
-    /* ==========================================================================
+    /*
        CONTROLLED UI IMPROVEMENTS (IMAGE REFERENCES 01, 02, 03)
-       ========================================================================== */
+       */
 
     /* IMAGE REFERENCE 03: Customer Card Sequence & Non-Overlapping Change Customer Button */
     .visit-selected-customer-box {
@@ -5346,13 +5336,12 @@ small {
       border-color: #0b65f8;
     }
 
-
-    /* ==========================================================================
+    /*
        DRAFT 2 UI IMPROVEMENTS:
        - Part 5: Image 01 WhatsApp-Style Active Navigation Pill (GarageFlow Blue)
        - Part 6: Image 02 Selection Trigger Polish
        - Part 2: Staff Registration & Admin Approval Badges/Actions
-       ========================================================================== */
+       */
 
     .bottom-nav {
       height: calc(72px + var(--safe-bottom)) !important;
@@ -5427,10 +5416,9 @@ small {
       border-color: var(--color-primary) !important;
     }
 
-
-    /* ==========================================================================
+    /*
        SUPABASE STAFF ACCOUNT CREATION & PASSWORD SETUP STYLES
-       ========================================================================== */
+       */
     .staff-setup-shell {
       width: 100%;
       max-width: 460px;
@@ -5518,10 +5506,10 @@ small {
       justify-content: space-between;
       gap: 8px;
     }
-  
-/* ==========================================================================
+
+/*
    GarageFlow — Unified 3-Role Login & Superadmin Screens (Additive Styles)
-   ========================================================================== */
+   */
 .role-selector-grid.role-selector-3col {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6205,10 +6193,9 @@ small {
   color: #991B1B;
 }
 
-
-/* ==========================================================================
+/*
    Superadmin — Garage Owner Details Bottom Sheet (Reference 1000208084.png)
-   ========================================================================== */
+   */
 @keyframes saSheetFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -6490,10 +6477,9 @@ small {
   background: #FAD5D9;
 }
 
-
-/* ==========================================================================
+/*
    GarageFlow — Responsive In-App A4 Invoice Preview Stage (Mobile + Desktop)
-   ========================================================================== */
+   */
 .inv-preview-meta-bar {
   display: flex;
   flex-wrap: wrap;
@@ -6604,7 +6590,6 @@ small {
   gap: 8px;
 }
 
-
     /* Share Invoice Format Selection Popup (WhatsApp Workflow) */
     .share-inv-modal {
       position: relative;
@@ -6710,20 +6695,59 @@ small {
       color: #64748b;
     }
 
+    .share-inv-text-card {
+      width: 100%;
+      background: #e8f9ef;
+      border: 1.5px solid #34d399;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+
+    .share-inv-text-card:hover:not(:disabled) {
+      border-color: #16a34a;
+      background: #dcfce7;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.14);
+    }
+
+    .share-inv-text-card:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .share-inv-info-box {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       text-align: left;
       background: #eaf2ff;
       border: 1px solid #cfe0ff;
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 12px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #1e293b;
-      line-height: 1.4;
+      line-height: 1.42;
+    }
+
+    .share-inv-info-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .share-inv-info-divider {
+      height: 1px;
+      background: #cbdcf8;
+      margin: 7px 0;
     }
 
     .share-inv-info-icon {
@@ -6763,26 +6787,22 @@ small {
   display: inline-block;
 }
 
-
-  </style>
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell auth-layout"></div>
   <script>
 (function() {
-// --- js/data.js ---
-// ==========================================================================
 // GarageFlow — Centralized Multi-Tenant Demo Dataset (js/data.js)
 // Matches all 11 reference screens & relational integrity requirements
-// ==========================================================================
 const DEMO_CREDENTIALS = {
   admin: {
     role: 'admin',
     label: 'Owner / Admin',
-    name: 'Rahul Patil',
+    name: 'Admin',
     email: 'admin@example.com',
-    phone: '+91 98765 43210',
+    phone: '+91 90000 12345',
     password: 'Admin@123',
     garageId: 'GAR-001',
     permissions: ['Home', 'Service Tracking', 'Customer', 'Payments', 'Settings', 'Staff Management']
@@ -6791,7 +6811,7 @@ const DEMO_CREDENTIALS = {
     role: 'staff',
     staffId: 'STF-101',
     label: 'Staff',
-    name: 'Rohan Patil',
+    name: 'Staff',
     email: 'staff@example.com',
     phone: '+91 98765 43210',
     password: 'Staff@123',
@@ -6803,20 +6823,20 @@ const INITIAL_DATA = {
   // Multi-tenant isolation metadata
   tenant: {
     garageId: 'GAR-001',
-    nextCustomerSeq: 5,
-    nextJobSeq: 1027,
-    nextInvoiceSeq: 4
+    nextCustomerSeq: 1,
+    nextJobSeq: 1001,
+    nextInvoiceSeq: 1
   },
 
   // Business Profile (Image 9 & Image 7 Invoice Header)
   businessProfile: {
-    garageName: 'Patil Auto Garage',
-    displayName: 'Patil Auto Garage',
-    ownerName: 'Rahul Patil',
-    phone: '+91 98765 43210',
-    email: 'patilgarage@gmail.com',
-    address: 'Shop No. 04, Main Road, Pune, Maharashtra',
-    pinCode: '411001',
+    garageName: 'Admin Auto Garage',
+    displayName: 'Admin Auto Garage',
+    ownerName: 'Admin',
+    phone: '+91 90000 12345',
+    email: 'admin@example.com',
+    address: 'Shop No. 12, Sample Market, Central Road, Nagpur, Maharashtra',
+    pinCode: '440099',
     businessType: 'Two Wheeler & Four Wheeler',
     businessHours: '09:00 AM – 08:00 PM',
     workingDays: 'Mon – Sat',
@@ -6888,446 +6908,15 @@ const INITIAL_DATA = {
     lastCheckedAt: null
   },
 
-  // Staff Directory & Profiles (Images 3, 4, 5)
-  // Permissions strictly limited to the 3 allowed options: ['Home', 'Service Tracking', 'Customer']
-  staff: [
-    {
-      id: 'STF-101',
-      name: 'Rohan Patil',
-      initials: 'RP',
-      role: 'Mechanic',
-      email: 'rohan.patil@example.com',
-      phone: '+91 98765 43210',
-      joiningDate: '12 Aug 2026',
-      address: 'Pune, Maharashtra',
-      status: 'Active',
-      enableLogin: true,
-      approvedEmail: 'rohan.patil@example.com',
-      accessStatus: 'Active',
-      completedJobsCount: 18,
-      permissions: ['Home', 'Service Tracking', 'Customer']
-    },
-    {
-      id: 'STF-102',
-      name: 'Sagar Jadhav',
-      initials: 'SJ',
-      role: 'Technician',
-      email: 'sagar.jadhav@example.com',
-      phone: '+91 98765 43211',
-      joiningDate: '05 Sep 2026',
-      address: 'Pune, Maharashtra',
-      status: 'Active',
-      enableLogin: true,
-      approvedEmail: 'sagar.jadhav@example.com',
-      accessStatus: 'Active',
-      completedJobsCount: 14,
-      permissions: ['Home', 'Service Tracking', 'Customer']
-    },
-    {
-      id: 'STF-103',
-      name: 'Amit Shinde',
-      initials: 'AS',
-      role: 'Mechanic',
-      email: 'amit.shinde@example.com',
-      phone: '+91 98765 43212',
-      joiningDate: '01 Nov 2026',
-      address: 'Pune, Maharashtra',
-      status: 'Pending Approval',
-      approvalStatus: 'pending',
-      enableLogin: true,
-      approvedEmail: 'amit.shinde@example.com',
-      accessStatus: 'Pending Approval',
-      completedJobsCount: 6,
-      permissions: ['Home', 'Service Tracking', 'Customer']
-    },
-    {
-      id: 'STF-104',
-      name: 'Rahul More',
-      initials: 'RM',
-      role: 'Service Staff',
-      email: 'rahul.more@example.com',
-      phone: '+91 98765 43213',
-      joiningDate: '19 Sep 2026',
-      address: 'Pune, Maharashtra',
-      status: 'Approved – Setup Pending',
-      approvalStatus: 'approved',
-      enableLogin: true,
-      approvedEmail: 'rahul.more@example.com',
-      accessStatus: 'Approved – Setup Pending',
-      completedJobsCount: 11,
-      permissions: ['Home', 'Service Tracking', 'Customer']
-    },
-    {
-      id: 'STF-105',
-      name: 'Nilesh Pawar',
-      initials: 'NP',
-      role: 'Mechanic',
-      email: 'nilesh.pawar@example.com',
-      phone: '+91 98765 43214',
-      joiningDate: '10 Jun 2026',
-      address: 'Pune, Maharashtra',
-      status: 'Suspended',
-      approvalStatus: 'suspended',
-      enableLogin: false,
-      approvedEmail: 'nilesh.pawar@example.com',
-      accessStatus: 'Suspended',
-      completedJobsCount: 9,
-      permissions: ['Home', 'Service Tracking', 'Customer']
-    }
-  ],
-
-  // Customers (Single profile per customer, supporting multiple vehicles)
-  customers: [
-    {
-      id: 'CUS-001',
-      name: 'Rahul Patil',
-      initials: 'RP',
-      phone: '+91 98765 43210',
-      email: 'rahul.patil@gmail.com',
-      address: 'Kothrud, Pune, Maharashtra',
-      totalVisits: 4,
-      lastServiceDate: '01 Nov 2026',
-      currentJobId: 'JOB-1024',
-      vehicles: [
-        {
-          id: 'VEH-101',
-          type: 'Scooter',
-          regNumber: 'MH09 AB 1234',
-          brand: 'Honda',
-          model: 'Activa 6G',
-          year: '2023',
-          notes: 'Regular synthetic oil service'
-        },
-        {
-          id: 'VEH-102',
-          type: 'Bike',
-          regNumber: 'MH12 PQ 4567',
-          brand: 'Bajaj',
-          model: 'Pulsar N160',
-          year: '2024',
-          notes: 'Secondary commuter bike'
-        }
-      ],
-      serviceHistory: [
-        {
-          visitNumber: 4,
-          jobId: 'JOB-1024',
-          vehicleReg: 'MH09 AB 1234',
-          vehicleModel: 'Honda Activa 6G',
-          date: parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
-          description: 'Engine oil change and general checkup',
-          status: 'In-progress',
-          amount: 2800,
-          invoiceId: 'INV-01'
-        },
-        {
-          visitNumber: 3,
-          jobId: 'JOB-0988',
-          vehicleReg: 'MH09 AB 1234',
-          vehicleModel: 'Honda Activa 6G',
-          date: '12 Oct 2026',
-          description: 'Brake inspection & shoe replacement',
-          status: 'Ready',
-          amount: 1250,
-          invoiceId: null
-        },
-        {
-          visitNumber: 2,
-          jobId: 'JOB-0914',
-          vehicleReg: 'MH12 PQ 4567',
-          vehicleModel: 'Bajaj Pulsar N160',
-          date: '18 Aug 2026',
-          description: 'Battery and electrical check',
-          status: 'Ready',
-          amount: 850,
-          invoiceId: null
-        }
-      ]
-    },
-    {
-      id: 'CUS-002',
-      name: 'Amit Shinde',
-      initials: 'AS',
-      phone: '+91 98220 45678',
-      email: 'amit.carowner@gmail.com',
-      address: 'Shivajinagar, Pune, Maharashtra',
-      totalVisits: 3,
-      lastServiceDate: '01 Nov 2026',
-      currentJobId: 'JOB-1025',
-      vehicles: [
-        {
-          id: 'VEH-103',
-          type: 'Car',
-          regNumber: 'MH09 CD 5678',
-          brand: 'Maruti',
-          model: 'Swift',
-          year: '2021',
-          notes: 'Front brake pad check'
-        }
-      ],
-      serviceHistory: [
-        {
-          visitNumber: 3,
-          jobId: 'JOB-1025',
-          vehicleReg: 'MH09 CD 5678',
-          vehicleModel: 'Maruti Swift',
-          date: parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
-          description: 'Brake inspection & pad replacement',
-          status: 'Received',
-          amount: 3250,
-          invoiceId: 'INV-02'
-        }
-      ]
-    },
-    {
-      id: 'CUS-003',
-      name: 'Sagar Jadhav',
-      initials: 'SJ',
-      phone: '+91 97654 32109',
-      email: 'sagar.rider@gmail.com',
-      address: 'Wakad, Pune, Maharashtra',
-      totalVisits: 5,
-      lastServiceDate: '31 Oct 2026',
-      currentJobId: 'JOB-1026',
-      vehicles: [
-        {
-          id: 'VEH-104',
-          type: 'Bike',
-          regNumber: 'MH09 EF 9012',
-          brand: 'Hero',
-          model: 'Splendor Plus',
-          year: '2022',
-          notes: ''
-        }
-      ],
-      serviceHistory: [
-        {
-          visitNumber: 5,
-          jobId: 'JOB-1026',
-          vehicleReg: 'MH09 EF 9012',
-          vehicleModel: 'Hero Splendor Plus',
-          date: '31 Oct 2026',
-          description: 'General servicing & chain sprocket tune-up',
-          status: 'Ready',
-          amount: 4500,
-          invoiceId: 'INV-03'
-        }
-      ]
-    },
-    {
-      id: 'CUS-004',
-      name: 'Priya Deshmukh',
-      initials: 'PD',
-      phone: '+91 98901 23456',
-      email: 'priya.deshmukh@gmail.com',
-      address: 'Baner, Pune, Maharashtra',
-      totalVisits: 2,
-      lastServiceDate: '29 Oct 2026',
-      currentJobId: 'JOB-1023',
-      vehicles: [
-        {
-          id: 'VEH-105',
-          type: 'Car',
-          regNumber: 'MH09 GH 3456',
-          brand: 'Hyundai',
-          model: 'Creta',
-          year: '2023',
-          notes: 'Periodic servicing'
-        }
-      ],
-      serviceHistory: [
-        {
-          visitNumber: 2,
-          jobId: 'JOB-1023',
-          vehicleReg: 'MH09 GH 3456',
-          vehicleModel: 'Hyundai Creta',
-          date: '29 Oct 2026',
-          description: 'Periodic 40,000 km service & synthetic oil',
-          status: 'In-progress',
-          amount: 6400,
-          invoiceId: null
-        }
-      ]
-    }
-  ],
-
-  // Service Jobs (Strictly 3 statuses: 'Received' | 'In-progress' | 'Ready')
-  jobs: [
-    {
-      id: 'JOB-1024',
-      customerId: 'CUS-001',
-      customerName: 'Rahul Patil',
-      customerPhone: '+91 98765 43210',
-      vehicleId: 'VEH-101',
-      vehicleNumber: 'MH09 AB 1234',
-      vehicleModel: 'Honda Activa 6G',
-      vehicleType: 'Scooter',
-      complaint: 'Engine noise, oil change, general checkup',
-      inspectionNotes: 'Minor front brake lever play noticed on arrival',
-      odometer: '24,850 km',
-      assignedStaffId: 'STF-101',
-      assignedStaff: 'Rohan Patil',
-      assignedStaffShort: 'Rohan',
-      assignedStaffInitials: 'RP',
-      assignedStaffRole: 'Mechanic',
-      status: 'In-progress',
-      receivedDate: '01 Nov 2026',
-      elapsedTime: '2h 15m',
-      expectedDelivery: 'Today, 5:30 PM',
-      invoiceId: 'INV-01'
-    },
-    {
-      id: 'JOB-1025',
-      customerId: 'CUS-002',
-      customerName: 'Amit Shinde',
-      customerPhone: '+91 98220 45678',
-      vehicleId: 'VEH-103',
-      vehicleNumber: 'MH09 CD 5678',
-      vehicleModel: 'Maruti Swift',
-      vehicleType: 'Car',
-      complaint: 'Brake inspection & pad replacement',
-      inspectionNotes: 'Front disc pads worn',
-      odometer: '41,200 km',
-      assignedStaffId: 'STF-101',
-      assignedStaff: 'Rohan Patil',
-      assignedStaffShort: 'Rohan',
-      assignedStaffInitials: 'RP',
-      assignedStaffRole: 'Mechanic',
-      status: 'Received',
-      receivedDate: '01 Nov 2026',
-      elapsedTime: '1h 10m',
-      expectedDelivery: 'Today, 6:00 PM',
-      invoiceId: 'INV-02'
-    },
-    {
-      id: 'JOB-1026',
-      customerId: 'CUS-003',
-      customerName: 'Sagar Jadhav',
-      customerPhone: '+91 97654 32109',
-      vehicleId: 'VEH-104',
-      vehicleNumber: 'MH09 EF 9012',
-      vehicleModel: 'Hero Splendor Plus',
-      vehicleType: 'Bike',
-      complaint: 'General servicing & chain sprocket tune-up',
-      inspectionNotes: 'Chain slack adjusted and lubricated',
-      odometer: '18,400 km',
-      assignedStaffId: 'STF-102',
-      assignedStaff: 'Sagar Jadhav',
-      assignedStaffShort: 'Sagar',
-      assignedStaffInitials: 'SJ',
-      assignedStaffRole: 'Technician',
-      status: 'Ready',
-      receivedDate: '31 Oct 2026',
-      elapsedTime: '4h 45m',
-      expectedDelivery: 'Ready for pickup',
-      invoiceId: 'INV-03'
-    },
-    {
-      id: 'JOB-1023',
-      customerId: 'CUS-004',
-      customerName: 'Priya Deshmukh',
-      customerPhone: '+91 98901 23456',
-      vehicleId: 'VEH-105',
-      vehicleNumber: 'MH09 GH 3456',
-      vehicleModel: 'Hyundai Creta',
-      vehicleType: 'Car',
-      complaint: 'Periodic 40,000 km service & AC filter cleaning',
-      inspectionNotes: 'Synthetic oil + cabin filter requested',
-      odometer: '39,850 km',
-      assignedStaffId: 'STF-104',
-      assignedStaff: 'Rahul More',
-      assignedStaffShort: 'Rahul',
-      assignedStaffInitials: 'RM',
-      assignedStaffRole: 'Service Staff',
-      status: 'In-progress',
-      receivedDate: '01 Nov 2026',
-      elapsedTime: '3h 05m',
-      expectedDelivery: 'Today, 7:00 PM',
-      invoiceId: null
-    }
-  ],
-
-  // Sequential Invoices (INV-01, INV-02, INV-03...)
-  invoices: [
-    {
-      id: 'INV-01',
-      customerId: 'CUS-001',
-      customerName: 'Rahul Patil',
-      customerPhone: '+91 98765 43210',
-      vehicleNumber: 'MH09 AB 1234',
-      vehicleModel: 'Honda Activa 6G',
-      vehicleType: 'Scooter',
-      jobId: 'JOB-1024',
-      date: '01 November 2026',
-      discount: 0,
-      items: [
-        { description: 'Engine Oil Replacement', qty: 1, rate: 1500, amount: 1500 },
-        { description: 'Labour Charges', qty: 1, rate: 500, amount: 500 },
-        { description: 'Brake Service', qty: 1, rate: 800, amount: 800 }
-      ],
-      payments: [
-        {
-          id: 'PAY-101',
-          date: parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
-          amount: 1000,
-          method: 'Cash',
-          reference: 'CASH-01',
-          notes: 'Advance payment received'
-        }
-      ]
-    },
-    {
-      id: 'INV-02',
-      customerId: 'CUS-002',
-      customerName: 'Amit Shinde',
-      customerPhone: '+91 98220 45678',
-      vehicleNumber: 'MH09 CD 5678',
-      vehicleModel: 'Maruti Swift',
-      vehicleType: 'Car',
-      jobId: 'JOB-1025',
-      date: '01 November 2026',
-      discount: 0,
-      items: [
-        { description: 'Front Brake Pad Set (OEM)', qty: 1, rate: 2100, amount: 2100 },
-        { description: 'Brake Disc Skimming', qty: 1, rate: 650, amount: 650 },
-        { description: 'Brake Fluid & Labour', qty: 1, rate: 500, amount: 500 }
-      ],
-      payments: []
-    },
-    {
-      id: 'INV-03',
-      customerId: 'CUS-003',
-      customerName: 'Sagar Jadhav',
-      customerPhone: '+91 97654 32109',
-      vehicleNumber: 'MH09 EF 9012',
-      vehicleModel: 'Hero Splendor Plus',
-      vehicleType: 'Bike',
-      jobId: 'JOB-1026',
-      date: '31 October 2026',
-      discount: 0,
-      items: [
-        { description: 'Full General Servicing', qty: 1, rate: 1500, amount: 1500 },
-        { description: 'Chain & Sprocket Kit', qty: 1, rate: 1850, amount: 1850 },
-        { description: '4T Engine Oil & Consumables', qty: 1, rate: 1150, amount: 1150 }
-      ],
-      payments: [
-        {
-          id: 'PAY-102',
-          date: '31 Oct 2026',
-          amount: 4500,
-          method: 'UPI',
-          reference: 'UPI-984120',
-          notes: 'Full bill settled via UPI'
-        }
-      ]
-    }
-  ]
+  // Clean initial state for Demo accounts (admin@example.com & staff@example.com)
+  // Real Supabase/Gmail accounts load their own cloud data from Supabase and are unaffected
+  staff: [],
+  customers: [],
+  jobs: [],
+  invoices: []
 };
 
-// --- js/utils.js ---
-// ==========================================================================
 // GarageFlow — Utility Functions, Invoice Renderer & SVG Icons (js/utils.js)
-// ==========================================================================
 function formatCurrency(amount) {
   const num = Number(amount) || 0;
   return '₹' + num.toLocaleString('en-IN', {
@@ -7541,7 +7130,7 @@ async function verifyQrCodeReadability(dataUrl) {
 /**
  * Generates a clean default deterministic SVG/Canvas QR Data URL for demo/crop testing
  */
-function generateSampleUpiQrDataUrl(upiText = 'upi://pay?pa=patilgarage@upi&pn=Patil%20Auto%20Garage') {
+function generateSampleUpiQrDataUrl(upiText = 'upi://pay?pa=adminautogarage@upi&pn=Admin%20Auto%20Garage') {
   const canvas = document.createElement('canvas');
   const size = 240;
   canvas.width = size;
@@ -7618,16 +7207,16 @@ function generateInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings
   // Page border
   ops.push('0.85 0.90 0.98 RG 1.2 w 28 28 539.28 785.89 re S');
 
-  const garageTitle = (businessProfile.displayName || businessProfile.garageName || 'SHREE AUTO GARAGE').toUpperCase();
+  const garageTitle = (businessProfile.displayName || businessProfile.garageName || 'ADMIN AUTO GARAGE').toUpperCase();
   ops.push(`BT /F2 18 Tf 0.06 0.09 0.16 rg 44 778 Td (${escPdf(garageTitle)}) Tj ET`);
 
   let hy = 760;
   if (cfg.showBusinessContact) {
-    ops.push(`BT /F1 10 Tf 0.28 0.33 0.41 rg 44 ${hy} Td (${escPdf(businessProfile.phone || '+91 98765 43210')}) Tj ET`);
+    ops.push(`BT /F1 10 Tf 0.28 0.33 0.41 rg 44 ${hy} Td (${escPdf(businessProfile.phone || '+91 90000 12345')}) Tj ET`);
     hy -= 14;
   }
   if (cfg.showBusinessAddress) {
-    const addr = `${businessProfile.address || 'Main Road, Kolhapur'}${businessProfile.pinCode ? ' - ' + businessProfile.pinCode : ''}`;
+    const addr = `${businessProfile.address || 'Shop No. 12, Sample Market, Central Road, Nagpur, Maharashtra'}${businessProfile.pinCode ? ' - ' + businessProfile.pinCode : ''}`;
     ops.push(`BT /F1 10 Tf 0.28 0.33 0.41 rg 44 ${hy} Td (${escPdf(addr)}) Tj ET`);
   }
 
@@ -7823,7 +7412,7 @@ async function generateInvoiceImageBlob(invoice, businessProfile, summary, invSe
   const garageTitle = (
     businessProfile.displayName ||
     businessProfile.garageName ||
-    'SHREE AUTO GARAGE'
+    'ADMIN AUTO GARAGE'
   ).toUpperCase();
 
   // 1. White A4 Page Surface & Outer Frame Border (Matches A4 PDF)
@@ -7861,11 +7450,11 @@ async function generateInvoiceImageBlob(invoice, businessProfile, summary, invSe
   ctx.fillStyle = '#334155';
   ctx.font = '500 20px Inter, sans-serif';
   if (cfg.showBusinessContact !== false) {
-    ctx.fillText(`Phone: ${businessProfile.phone || '+91 98765 43210'}`, brandTextX, contactY);
+    ctx.fillText(`Phone: ${businessProfile.phone || '+91 90000 12345'}`, brandTextX, contactY);
     contactY += 26;
   }
   if (cfg.showBusinessAddress !== false) {
-    const addr = `${businessProfile.address || 'Main Road, Kolhapur'}${
+    const addr = `${businessProfile.address || 'Shop No. 12, Sample Market, Central Road, Nagpur, Maharashtra'}${
       businessProfile.pinCode ? ' - ' + businessProfile.pinCode : ''
     }`;
     ctx.fillText(addr, brandTextX, contactY);
@@ -8189,7 +7778,7 @@ async function generateInvoiceImageBlob(invoice, businessProfile, summary, invSe
       ctx.textAlign = 'right';
       ctx.fillStyle = '#1e3a8a';
       ctx.font = 'italic 700 25px Georgia, serif';
-      ctx.fillText(String(businessProfile.ownerName || 'R. Patil'), sigRightX, footerY + 42);
+      ctx.fillText(String(businessProfile.ownerName || 'Admin'), sigRightX, footerY + 42);
     }
     ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 1.5;
@@ -8307,13 +7896,9 @@ function getVehicleIcon(type = 'Car') {
   return ICONS.car;
 }
 
-// --- js/state.js ---
-// ==========================================================================
 // GarageFlow — Centralized State & Business Logic (js/state.js)
 // Enforces multi-vehicle customers, 3 service statuses, 3 staff permissions,
 // sequential INV-XX numbering, and Business Profile synchronization.
-// ==========================================================================
-
 
 const STORAGE_KEY = 'garageflow_state_v2';
 
@@ -8344,58 +7929,39 @@ function normalizeCustomer(c) {
 }
 
 function loadPersistedData() {
+  // Demo accounts (admin@example.com & staff@example.com) always start with clean, empty data.
+  // Clear any legacy local demo state key; real Supabase/Gmail accounts load strictly from Supabase.
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.customers && parsed.jobs && parsed.invoices && parsed.businessProfile) {
-        parsed.customers.forEach(normalizeCustomer);
-        if (!parsed.invoiceSettings) {
-          parsed.invoiceSettings = cloneDeep(INITIAL_DATA.invoiceSettings);
-        }
-        if (!parsed.notificationSettings) {
-          parsed.notificationSettings = cloneDeep(INITIAL_DATA.notificationSettings);
-        }
-        // Requirement 4G: Automatically detect and display user's current local date on startup
-        const todayNow = new Date();
-        const todayIso = `${todayNow.getFullYear()}-${String(todayNow.getMonth() + 1).padStart(2, '0')}-${String(todayNow.getDate()).padStart(2, '0')}`;
-        const wk3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][todayNow.getDay()];
-        const mShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][todayNow.getMonth()];
-        const mFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][todayNow.getMonth()];
-        parsed.businessProfile.selectedDateIso = todayIso;
-        parsed.businessProfile.selectedDateFormatted = `${String(todayNow.getDate()).padStart(2, '0')} ${mShort} ${todayNow.getFullYear()}`;
-        parsed.businessProfile.currentDateLabel = `${wk3}, ${todayNow.getDate()} ${mShort} ${todayNow.getFullYear()}`;
-        parsed.businessProfile.currentMonthLabel = `${mFull} ${todayNow.getFullYear()}`;
-        parsed.businessProfile.calendarDateFilterActive = false;
-        return parsed;
-      }
-    }
+    localStorage.removeItem(STORAGE_KEY);
   } catch (err) {
-    // Fallback to in-memory state if localStorage is restricted
+    // Ignore storage restrictions
   }
   const fresh = cloneDeep(INITIAL_DATA);
+  const todayNow = new Date();
+  const todayIso = `${todayNow.getFullYear()}-${String(todayNow.getMonth() + 1).padStart(2, '0')}-${String(todayNow.getDate()).padStart(2, '0')}`;
+  const wk3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][todayNow.getDay()];
+  const mShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][todayNow.getMonth()];
+  const mFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][todayNow.getMonth()];
+  fresh.businessProfile.selectedDateIso = todayIso;
+  fresh.businessProfile.selectedDateFormatted = `${String(todayNow.getDate()).padStart(2, '0')} ${mShort} ${todayNow.getFullYear()}`;
+  fresh.businessProfile.currentDateLabel = `${wk3}, ${todayNow.getDate()} ${mShort} ${todayNow.getFullYear()}`;
+  fresh.businessProfile.currentMonthLabel = `${mFull} ${todayNow.getFullYear()}`;
+  fresh.businessProfile.calendarDateFilterActive = false;
   fresh.customers.forEach(normalizeCustomer);
   return fresh;
 }
 
-function savePersistedData(data) {
+function savePersistedData() {
+  // Ephemeral demo policy: do NOT persist demo edits to localStorage so every refresh/re-login starts clean.
+  // Real Supabase/Gmail accounts use isSupabaseLive=true and persist directly to Supabase PostgreSQL.
   try {
-    const sanitized = cloneDeep(data);
-    if (Array.isArray(sanitized.staff)) {
-      sanitized.staff.forEach((s) => {
-        // Step 5 Rule 5 & 6: Never store plaintext passwords in localStorage or database records
-        delete s.password;
-      });
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+    localStorage.removeItem(STORAGE_KEY);
   } catch (err) {
-    // Ignore storage quota or sandbox restrictions
+    // Ignore storage restrictions
   }
 }
 
-// ==========================================================================
 // STEP 1: Supabase Client Initialization & PostgREST Connectivity Verification
-// ==========================================================================
 const SUPABASE_CONFIG = Object.freeze({
   url: 'https://mfumetatthzkhwczlkto.supabase.co',
   projectRef: 'mfumetatthzkhwczlkto',
@@ -8606,9 +8172,7 @@ async function verifySupabaseConnection(overrideClient = null) {
   }
 }
 
-// ==========================================================================
 // GarageFlow — Superadmin Supabase Service (Trusted Role & Owner Management)
-// ==========================================================================
 const SuperadminService = {
   _platformSettingsCache: {
     meta_app_id: '',
@@ -8972,10 +8536,7 @@ const SuperadminService = {
   }
 };
 
-
-// ==========================================================================
 // GarageFlow — Step 4: Multi-Tenant Supabase Data Isolation & CRUD Sync
-// ==========================================================================
 const TenantDataService = {
   isLiveTenantSession() {
     return Boolean(
@@ -9390,7 +8951,6 @@ const TenantDataService = {
 
     return { ok: true, garageId, garageRow, data: freshData };
   },
-
 
   /**
    * Step 5: Hydrates a 100% isolated, non-financial workspace strictly for an Active Staff member.
@@ -10133,9 +9693,7 @@ const TenantDataService = {
   }
 };
 
-// ==========================================================================
 // GarageFlow — Supabase Authentication, PostgreSQL & Email Invitation Service
-// ==========================================================================
 const SUPABASE_CFG_KEY = 'garageflow_supabase_config_v1';
 
 const SupabaseService = {
@@ -10296,32 +9854,6 @@ const SupabaseService = {
         deliveryMethod: 'supabase_auth_otp',
         setupUrl: redirectTo,
         message: `Invitation email sent via Supabase Auth to ${targetEmail}.`
-      };
-      try {
-        await client.from('staff_accounts').upsert(
-          {
-            id: staff.id,
-            name: staff.name,
-            email: staff.email.toLowerCase(),
-            phone: staff.phone,
-            role: staff.role,
-            approval_status: 'approved',
-            account_status: 'Approved – Setup Pending',
-            invitation_sent_at: new Date().toISOString()
-          },
-          { onConflict: 'email' }
-        );
-      } catch (dbErr) {
-        // Non-fatal if table migration hasn't been executed yet
-      }
-
-      staff.invitationSentAt = new Date().toISOString();
-      return {
-        ok: true,
-        emailSent: true,
-        deliveryMethod: 'supabase_auth_email_link',
-        setupUrl: redirectTo,
-        message: `Supabase Auth initiated invitation email to ${staff.email}. Check Gmail Inbox and Spam.`
       };
     } catch (err) {
       return {
@@ -10886,6 +10418,8 @@ const AppState = {
           error: `Invalid Admin credentials. Demo: ${account.email} / ${account.password}`
         };
       }
+      // Start every demo Admin login with clean, empty in-memory data
+      this.data = loadPersistedData();
       this.user = { ...account };
       this.notify();
       return { ok: true, user: this.user };
@@ -10983,20 +10517,21 @@ const AppState = {
       };
     }
 
-    const activeStaff = this.data.staff.find((s) => s.status === 'Active') || this.data.staff[0];
+    // Start every demo Staff login with clean, empty in-memory data
+    this.data = loadPersistedData();
+    const activeStaff = this.data.staff.find((s) => s.status === 'Active') || this.data.staff[0] || demoStaff;
     this.user = {
       role: 'staff',
-      staffId: activeStaff.id,
+      staffId: activeStaff.id || activeStaff.staffId || demoStaff.staffId,
       label: 'Staff',
-      name: activeStaff.name,
-      email: activeStaff.email,
-      phone: activeStaff.phone,
+      name: activeStaff.name || demoStaff.name,
+      email: activeStaff.email || demoStaff.email,
+      phone: activeStaff.phone || demoStaff.phone,
       permissions: ['Home', 'Service Tracking', 'Customer']
     };
     this.notify();
     return { ok: true, user: this.user };
   },
-
 
   async loginStaffWithSupabase(emailInput, passwordInput) {
     const cleanEmail = String(emailInput || '').trim().toLowerCase();
@@ -11152,7 +10687,6 @@ const AppState = {
       };
     }
   },
-
 
   async loginOwnerWithSupabase(emailInput, passwordInput) {
     const cleanEmail = String(emailInput || '').trim().toLowerCase();
@@ -12119,11 +11653,8 @@ const AppState = {
   }
 };
 
-// --- js/router.js ---
-// ==========================================================================
 // GarageFlow — Client-Side Router (router.js)
 // Clean navigation between all screens with parameter passing
-// ==========================================================================
 
 const routes = {};
 const STAFF_PERMITTED_ROUTES = [
@@ -12131,7 +11662,6 @@ const STAFF_PERMITTED_ROUTES = [
   'dashboard',
   'services',
   'new-service',
-  'whatsapp-service-updates',
   'customers',
   'add-customer',
   'customer-profile'
@@ -12143,10 +11673,8 @@ const SUPERADMIN_ROUTES = [
   'superadmin-notifications'
 ];
 
-// ==========================================================================
 // GarageFlow — Persistent Session, 12-Hr Inactivity, Demo Policy,
 // Previous-Screen Restoration, Account-Scoped Draft Recovery & Live Revocation
-// ==========================================================================
 const DEMO_NO_PERSIST_EMAILS = Object.freeze(['admin@example.com', 'staff@example.com']);
 const INACTIVITY_TIMEOUT_MS = 12 * 60 * 60 * 1000; // 12 hours
 const ACTIVITY_WRITE_THROTTLE_MS = 15 * 1000;
@@ -12502,6 +12030,7 @@ const SessionManager = {
     }
 
     const wasLive = Boolean(AppState.user && AppState.user.isSupabaseLive);
+    const wasDemo = Boolean(AppState.user && !wasLive && this.isDemoAccountEmail(AppState.user.email));
     const activeClient = SuperadminService.getActiveClient();
     if (activeClient && activeClient.auth && typeof activeClient.auth.signOut === 'function') {
       try {
@@ -12513,7 +12042,7 @@ const SessionManager = {
     AppState.currentRoute = 'login';
     this._activeAccountKey = null;
     this._inMemoryActivityMs = 0;
-    if (wasLive) {
+    if (wasLive || wasDemo) {
       AppState.data = loadPersistedData();
     }
     if (reasonMessage) {
@@ -13059,11 +12588,8 @@ const Router = {
   }
 };
 
-// --- js/components/status-badge.js ---
-// ==========================================================================
 // GarageFlow — Reusable Status Badge & Stepper Components (status-badge.js)
 // Strictly 3 service statuses: Received | In-progress | Ready
-// ==========================================================================
 function renderStatusBadge(status) {
   const normalized = String(status || '').trim();
 
@@ -13141,12 +12667,8 @@ function renderServiceStepper(status, middleLabel = 'In-progress') {
   `;
 }
 
-// --- js/components/navbar.js ---
-// ==========================================================================
 // GarageFlow — Top Header & Mobile Bottom Navigation (navbar.js)
 // Replaces profile icon with consistent Settings icon across all main sections
-// ==========================================================================
-
 
 /**
  * Renders the top header bar with notifications and the global Settings icon
@@ -13857,7 +13379,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
         const minuteWheelHtml = buildCircularWheelItems(minutesList, 'data-exp-minute');
 
         rootEl.innerHTML = `
-          <!-- Top Header matching Image Reference 01 -->
           <div class="exp-modal-header">
             <div class="exp-modal-header-left">
               <span class="exp-cal-icon-badge">${ICONS.calendar}</span>
@@ -13871,7 +13392,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
             </button>
           </div>
 
-          <!-- Horizontally Arranged Date Cards + Separate Pick Date Button -->
           <div class="exp-date-strip-row">
             <div class="exp-date-cards-grid">
               ${baseDates
@@ -13910,7 +13430,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
           ${
             pickingCustomDate
               ? `
-            <!-- Inline Calendar Picker when Pick Date is clicked -->
             <div class="exp-inline-calendar-box">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <button type="button" class="icon-btn-sm" id="exp-cal-prev">${ICONS.chevronLeft}</button>
@@ -13952,7 +13471,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
             </div>
           `
               : `
-            <!-- Time Wheel Area: HOUR | MINUTE + AM/PM Toggle (Matches Image Reference 01) -->
             <div class="exp-time-section">
               <div class="exp-time-wheels-wrap">
                 <div class="exp-time-col-headers">
@@ -13964,19 +13482,16 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
                   <div class="exp-wheel-highlight-band"></div>
                   <div class="exp-wheel-center-divider"></div>
 
-                  <!-- Hour Column (Real Scrollable Wheel) -->
                   <div class="exp-wheel-col" id="exp-hour-wheel" role="listbox" aria-label="Select Hour">
                     ${hourWheelHtml}
                   </div>
 
-                  <!-- Minute Column (Real Scrollable Wheel) -->
                   <div class="exp-wheel-col" id="exp-minute-wheel" role="listbox" aria-label="Select Minute">
                     ${minuteWheelHtml}
                   </div>
                 </div>
               </div>
 
-              <!-- AM / PM Pill Toggle -->
               <div class="exp-ampm-toggle" role="group" aria-label="Select AM or PM">
                 <button
                   type="button"
@@ -13997,7 +13512,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
           `
           }
 
-          <!-- Selected Delivery Date & Time Summary Card -->
           <div class="exp-summary-box">
             <div class="exp-summary-left">
               <span class="exp-summary-icon">${ICONS.calendar}</span>
@@ -14015,7 +13529,6 @@ function openExpectedDeliveryModal(currentValue, onConfirmDelivery) {
             </div>
           </div>
 
-          <!-- Confirm & Cancel Buttons -->
           <div class="exp-actions-stack">
             <button type="button" class="exp-confirm-btn" id="exp-confirm-btn">
               Confirm Delivery Time
@@ -14438,11 +13951,8 @@ function getActiveTabKey(route) {
   return 'dashboard';
 }
 
-// --- js/components/sidebar.js ---
-// ==========================================================================
 // GarageFlow — Desktop Sidebar Navigation (sidebar.js)
 // Enforces role permissions and connects directly to Admin Settings
-// ==========================================================================
 function renderSidebar(activeRoute) {
   const navTab = getActiveTabKey(activeRoute);
   const user = AppState.user || { name: 'Admin', label: 'Owner / Admin', role: 'admin' };
@@ -14513,11 +14023,8 @@ function renderSidebar(activeRoute) {
   `;
 }
 
-// --- js/components/modal.js ---
-// ==========================================================================
 // GarageFlow — Accessible Modal & Logout Confirmation Manager (modal.js)
 // Includes Section 14 / Image 11 Logout Confirmation centered popup
-// ==========================================================================
 const Modal = {
   open({ title, bodyHtml, centered = false, hideHeader = false, onMount }) {
     this.close();
@@ -14627,8 +14134,6 @@ const Modal = {
   }
 };
 
-// --- js/pages/login.js ---
-// ==========================================================================
 // GarageFlow — Screen 1: Mobile Login Screen (js/pages/login.js)
 // Strict Login Screen Refinement:
 // - Uses https://res.cloudinary.com/rcgzbjtp/image/upload/f_auto,q_auto/1000202509
@@ -14639,10 +14144,6 @@ const Modal = {
 // - Single-line contact sentence on mobile
 // - Mobile/Tablet (<=1024px) input focus immediately hides the hero image;
 //   Desktop/Laptop (>1024px) always displays the hero image
-// ==========================================================================
-
-
-
 
 const LOGIN_HERO_IMAGE_URL =
   'https://res.cloudinary.com/rcgzbjtp/image/upload/f_auto,q_auto/1000202509';
@@ -14862,7 +14363,6 @@ function renderLoginPage(container) {
 
   container.innerHTML = `
     <div class="login-screen" id="login-screen-root">
-      <!-- 1. Complete Pre-Designed Hero Image rendered directly without wrapper or extra text -->
       <img
         id="login-hero-img"
         class="login-hero-img"
@@ -14871,7 +14371,6 @@ function renderLoginPage(container) {
         draggable="false"
       />
 
-      <!-- 2. Login Form starting immediately below the hero image with "Sign in as" -->
       <form id="login-form" class="login-form-body" novalidate>
         ${
           postSetupSuccessMessage
@@ -14931,7 +14430,6 @@ function renderLoginPage(container) {
           </div>
         </div>
 
-        <!-- Email field -->
         <div class="login-field-group">
           <label class="login-field-label" for="login-email">
             ${
@@ -14965,7 +14463,6 @@ function renderLoginPage(container) {
           <div id="login-email-error" class="form-error-msg" hidden></div>
         </div>
 
-        <!-- Password -->
         <div class="login-field-group">
           <label class="login-field-label" for="login-password">Password</label>
           <div class="input-wrapper">
@@ -14992,7 +14489,6 @@ function renderLoginPage(container) {
           <div id="login-password-error" class="form-error-msg" hidden></div>
         </div>
 
-        <!-- Forgot password row (Staff registration link removed from login UI) -->
         <div class="login-forgot-row" style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
           <button
             type="button"
@@ -15003,7 +14499,6 @@ function renderLoginPage(container) {
           </button>
         </div>
 
-        <!-- Role-Specific Primary Login Button -->
         <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block login-submit-btn">
           <span>${
             selectedRole === 'superadmin'
@@ -15015,18 +14510,15 @@ function renderLoginPage(container) {
           ${ICONS.arrowRight}
         </button>
 
-        <!-- Security Information Strip -->
         <div class="login-security-strip">
           <span class="login-security-icon">${ICONS.shieldCheck}</span>
           <span class="login-security-text">Secure access for authorized garage users</span>
         </div>
 
-        <!-- Contact Information (Single Line) -->
         <p class="login-help-text">
           Need access? Contact your garage owner or administrator.
         </p>
 
-        <!-- Final Footer -->
         <div class="login-workspace-footer">
           <span class="login-footer-line"></span>
           <span class="login-footer-label">
@@ -15333,14 +14825,11 @@ function bindLoginEvents(container) {
   });
 }
 
-// --- js/pages/dashboard.js ---
-// ==========================================================================
 // GarageFlow — Home Dashboard (js/pages/dashboard.js)
 // Implements Section 6:
 // - 3 summary cards in ONE horizontal row: Total Services, Pending Services, Today's Revenue
 // - 2 separate primary actions: New Service Entry & Add Customer
 // - Staff Management preview & Active Service Overview (No Quick Actions or Logout on Home)
-// ==========================================================================
 function renderDashboardPage(container) {
   const { businessProfile, staff, jobs, invoices } = AppState.data;
   const user = AppState.user || { role: 'admin', name: 'Admin', label: 'Owner / Admin' };
@@ -15441,7 +14930,6 @@ function renderDashboardPage(container) {
         isDashboardHeader: true
       })}
 
-      <!-- 3 Clean White Summary Cards in ONE Single Horizontal Row (Attachment 1 Design) -->
       <div class="dashboard-row-3" role="region" aria-label="Daily workshop summary">
         <div class="dashboard-stat-card white-summary-card clickable" data-goto-services="All">
           <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.wrench}</span>
@@ -15474,7 +14962,6 @@ function renderDashboardPage(container) {
         }
       </div>
 
-      <!-- Section 6 Requirement: Two Separate Primary Actions -->
       <div class="dashboard-primary-actions">
         <button
           type="button"
@@ -15496,7 +14983,6 @@ function renderDashboardPage(container) {
       </div>
 
       <div class="dashboard-columns">
-        <!-- Active Workshop Services -->
         <section class="card" aria-labelledby="active-bay-heading">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
             <div>
@@ -15554,7 +15040,6 @@ function renderDashboardPage(container) {
           </div>
         </section>
 
-        <!-- Staff Management Section (Admin Only) -->
         ${
           isAdmin
             ? `
@@ -15689,17 +15174,12 @@ function bindDashboardEvents(container) {
   });
 }
 
-// --- js/pages/add-customer.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 1: Add Customer Screen (js/pages/add-customer.js)
 // Implements Section 7 & Image 1:
 // - Customer Details: Full Name, Mobile Number (+91 required), Email, Address
 // - Vehicle Details: Bike | Scooter | Car selector, Reg Number, Brand, Model, Year, Notes
 // - Dynamic "+ Add Another Vehicle" & vehicle removal
 // - Prevents duplicate customer records
-// ==========================================================================
-
-
 
 let draftCustomer = null;
 
@@ -15752,7 +15232,6 @@ function renderAddCustomerPage(container, params = {}) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -15771,7 +15250,6 @@ function renderAddCustomerPage(container, params = {}) {
       </header>
 
       <form id="add-customer-page-form" novalidate>
-        <!-- Customer Details Card -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:14px;">Customer Details</h2>
 
@@ -15838,7 +15316,6 @@ function renderAddCustomerPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- Vehicle Details Section -->
         <div style="margin:18px 0 10px;">
           <h2 class="section-title">Vehicle Details</h2>
           <p class="page-subtitle">Add one or more vehicles owned by this customer</p>
@@ -15872,7 +15349,6 @@ function renderAddCustomerPage(container, params = {}) {
                 }
               </div>
 
-              <!-- Vehicle Type Segmented Control: Exactly Bike, Scooter, Car -->
               <div class="vehicle-type-selector" role="radiogroup" aria-label="Select vehicle type">
                 ${['Bike', 'Scooter', 'Car']
                   .map(
@@ -15979,7 +15455,6 @@ function renderAddCustomerPage(container, params = {}) {
 
         <div id="add-customer-error" class="form-error-msg" style="margin-bottom:10px;" hidden></div>
 
-        <!-- Action Buttons matching Image 1 -->
         <button
           type="button"
           class="btn btn-outline btn-pill btn-block"
@@ -16148,11 +15623,8 @@ function bindAddCustomerEvents(container, params) {
   });
 }
 
-// --- js/pages/customers.js ---
-// ==========================================================================
 // GarageFlow — Customers Directory (js/pages/customers.js)
 // Displays customers, all registered vehicles count, and connects to Add Customer
-// ==========================================================================
 function renderCustomersPage(container) {
   const { customers, jobs } = AppState.data;
   const query = (AppState.filters.customersQuery || '').trim().toLowerCase();
@@ -16186,7 +15658,6 @@ function renderCustomersPage(container) {
         subtitle: 'Manage your customers & vehicles'
       })}
 
-      <!-- Search & Filter Bar -->
       <div class="search-bar-wrap">
         <div class="search-input-box">
           ${ICONS.search}
@@ -16209,7 +15680,6 @@ function renderCustomersPage(container) {
         </button>
       </div>
 
-      <!-- Counts & Add Customer CTA Row -->
       <div class="customers-toolbar">
         <div class="customer-counts-row">
           <div class="count-pill">
@@ -16229,7 +15699,6 @@ function renderCustomersPage(container) {
         </button>
       </div>
 
-      <!-- Customer Cards -->
       ${
         filteredCustomers.length === 0
           ? `
@@ -16368,12 +15837,9 @@ function bindCustomersEvents(container) {
   });
 }
 
-// --- js/pages/customer-profile.js ---
-// ==========================================================================
 // GarageFlow — Customer Profile (js/pages/customer-profile.js)
 // Displays Customer info, all Registered Vehicles (+ Add Vehicle),
 // Active Service (Received | In-progress | Ready), and Repeat Visit History
-// ==========================================================================
 function renderCustomerProfilePage(container, params = {}) {
   const customer = AppState.getCustomerById(params.customerId);
   const currentJob =
@@ -16387,10 +15853,12 @@ function renderCustomerProfilePage(container, params = {}) {
   const canShowCreateBill =
     (!AppState.user || AppState.user.role === 'admin') &&
     Boolean(currentJob && String(currentJob.status || '').trim() === 'Ready');
+  // WhatsApp Service Updates is restricted to Admin/Owner when an active service job exists
+  const canShowWhatsAppUpdates =
+    (!AppState.user || AppState.user.role === 'admin') && Boolean(currentJob);
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Subpage Top Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -16416,7 +15884,6 @@ function renderCustomerProfilePage(container, params = {}) {
         </button>
       </header>
 
-      <!-- Customer & Registered Vehicles Card -->
       <section class="card customer-card">
         <div class="customer-card-top">
           <div class="customer-card-identity">
@@ -16436,7 +15903,6 @@ function renderCustomerProfilePage(container, params = {}) {
           </div>
         </div>
 
-        <!-- Registered Vehicles List (Supports multiple vehicles per customer) -->
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
             <span style="font-size:var(--text-xs); font-weight:700; color:var(--color-muted); text-transform:uppercase;">
@@ -16485,14 +15951,12 @@ function renderCustomerProfilePage(container, params = {}) {
         </div>
       </section>
 
-      <!-- Current Service Section -->
       ${
         currentJob
           ? `
       <section style="margin-bottom:18px;">
         <h2 class="section-title" style="margin-bottom:10px;">Current Service</h2>
 
-        <!-- Interactive 3-Status Switcher: Received | In-progress | Ready (Locked at Ready once billed) -->
         ${(() => {
           const isStatusLocked = AppState.isJobStatusLocked(currentJob.id);
           return `
@@ -16551,7 +16015,6 @@ function renderCustomerProfilePage(container, params = {}) {
           : ''
       }
 
-      <!-- Action CTA Stack: 1. New Service Visit | 2. WhatsApp Service Updates | 3. Create/Edit Bill (Ready + Admin only) -->
       <div class="profile-actions-grid" style="margin-bottom:18px; grid-template-columns:1fr; gap:10px;">
         <button
           type="button"
@@ -16568,7 +16031,7 @@ function renderCustomerProfilePage(container, params = {}) {
         </button>
 
         ${
-          currentJob
+          canShowWhatsAppUpdates
             ? `<button
                 type="button"
                 class="btn btn-whatsapp-share-card btn-block"
@@ -16599,7 +16062,6 @@ function renderCustomerProfilePage(container, params = {}) {
         }
       </div>
 
-      <!-- Service History Section -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <h2 class="section-title">Service History</h2>
@@ -16803,10 +16265,11 @@ function bindCustomerProfileEvents(container, customer, currentJob) {
     Router.navigate('new-service', { customerId: customer.id });
   });
 
-  // 2. WhatsApp Service Updates for the active job
+  // 2. WhatsApp Service Updates for the active job (Admin/Owner only)
   const waUpdatesBtn = container.querySelector('#profile-wa-updates-btn');
   if (waUpdatesBtn && currentJob) {
     waUpdatesBtn.addEventListener('click', () => {
+      if (AppState.user && AppState.user.role === 'staff') return;
       Router.navigate('whatsapp-service-updates', {
         jobId: currentJob.id,
         customerId: customer.id
@@ -16857,8 +16320,6 @@ function bindCustomerProfileEvents(container, customer, currentJob) {
   });
 }
 
-// --- js/pages/new-service.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 2: New Service Visit Screen (js/pages/new-service.js)
 // Implements Section 8 & Image 2:
 // - Search existing customer by name, phone, or vehicle registration
@@ -16866,10 +16327,6 @@ function bindCustomerProfileEvents(container, customer, currentJob) {
 // - "+ Add Vehicle to <Customer>" & "+ Add New Customer"
 // - Complaint (required), Inspection Notes, Assigned Staff, Expected Delivery, Odometer
 // - Live Job Preview Card showing JOB-1027 and initial status ALWAYS "Received"
-// ==========================================================================
-
-
-
 
 let visitState = {
   searchQuery: '',
@@ -16914,7 +16371,6 @@ function renderNewServiceVisitPage(container, params = {}) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -16933,7 +16389,6 @@ function renderNewServiceVisitPage(container, params = {}) {
       </header>
 
       <form id="new-service-visit-form" novalidate>
-        <!-- 1. Customer & Vehicle Card (Corrected Layout & Plus Action Buttons) -->
         <section class="card visit-customer-vehicle-card">
           <div class="visit-card-header-row">
             <h2 class="section-title" style="margin:0;">Customer &amp; Vehicle</h2>
@@ -16962,7 +16417,6 @@ function renderNewServiceVisitPage(container, params = {}) {
             </div>
           </div>
 
-          <!-- Search Results Dropdown if query active -->
           ${
             q
               ? `
@@ -16993,7 +16447,6 @@ function renderNewServiceVisitPage(container, params = {}) {
               : ''
           }
 
-          <!-- Selected Customer Identity Panel + Dedicated Change Customer Button (Image Reference 03) -->
           <div class="visit-selected-customer-box">
             <div class="visit-selected-customer-left">
               <div class="avatar avatar-lg">${escapeHtml(selectedCustomer.initials)}</div>
@@ -17021,7 +16474,6 @@ function renderNewServiceVisitPage(container, params = {}) {
             </div>
           </div>
 
-          <!-- Vehicle Selection Block + Properly Positioned Add Vehicle Action -->
           <div class="visit-vehicle-selection-block">
             <div class="visit-vehicle-header-row">
               <label class="form-label" for="visit-vehicle-select" style="margin:0;">Select Customer Vehicle</label>
@@ -17055,7 +16507,6 @@ function renderNewServiceVisitPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- 2. Service Details Card (Image 2) -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:14px;">Service Details</h2>
 
@@ -17158,7 +16609,6 @@ function renderNewServiceVisitPage(container, params = {}) {
             </div>
           </div>
 
-          <!-- Compact Centered New Service Job Confirmation Card -->
           <div class="visit-job-confirm-card">
             <div class="visit-job-confirm-top">
               <span class="vehicle-icon-box" style="width:36px; height:36px; border-radius:10px; color:var(--color-primary); flex-shrink:0;">
@@ -17189,7 +16639,6 @@ function renderNewServiceVisitPage(container, params = {}) {
 
         <div id="new-visit-error" class="form-error-msg" style="margin-bottom:10px;" hidden></div>
 
-        <!-- Primary & Cancel Actions -->
         <button
           type="submit"
           class="btn btn-primary btn-lg btn-block"
@@ -17430,11 +16879,8 @@ function bindNewServiceVisitEvents(container, selectedCustomer) {
   });
 }
 
-// --- js/pages/services.js ---
-// ==========================================================================
 // GarageFlow — Service Tracking Screen (js/pages/services.js)
 // Enforces 3 mutually exclusive statuses: Received | In-progress | Ready
-// ==========================================================================
 function renderServicesPage(container) {
   const { jobs } = AppState.data;
   const activeStatus = AppState.filters.servicesStatus || 'All';
@@ -17467,7 +16913,6 @@ function renderServicesPage(container) {
         subtitle: 'Track every vehicle, from arrival to delivery'
       })}
 
-      <!-- 3 Clean White Service Summary Cards in ONE horizontal row -->
       <div class="dashboard-row-3">
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'In-progress' ? 'active-card-outline' : ''}" data-status-pill="In-progress">
           <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.clock}</span>
@@ -17488,7 +16933,6 @@ function renderServicesPage(container) {
         </div>
       </div>
 
-      <!-- Search Input & Filter Button -->
       <div class="search-bar-wrap">
         <div class="search-input-box">
           ${ICONS.search}
@@ -17511,7 +16955,6 @@ function renderServicesPage(container) {
         </button>
       </div>
 
-      <!-- Status Filter Pills & New Service Entry CTA -->
       <div class="filter-pills-row">
         <div class="filter-pills" role="tablist" aria-label="Filter jobs by status">
           ${['All', 'Received', 'In-progress', 'Ready']
@@ -17535,7 +16978,6 @@ function renderServicesPage(container) {
         </button>
       </div>
 
-      <!-- Service Cards Grid -->
       ${
         filteredJobs.length === 0
           ? `
@@ -17567,7 +17009,6 @@ function renderServiceJobCard(job) {
 
   return `
     <article class="card card-interactive" data-view-job-customer="${job.customerId}" data-view-job-id="${escapeHtml(job.id)}">
-      <!-- Card Top Row: Job ID + Status Pill + Elapsed Time -->
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="card-title">${escapeHtml(job.id)}</span>
@@ -17580,7 +17021,6 @@ function renderServiceJobCard(job) {
         </div>
       </div>
 
-      <!-- Responsive Vehicle & Customer Panel -->
       <div class="service-card-grid">
         <div class="service-card-vehicle">
           <div class="vehicle-icon-box">${getVehicleIcon(job.vehicleType)}</div>
@@ -17604,7 +17044,6 @@ function renderServiceJobCard(job) {
         </div>
       </div>
 
-      <!-- Complaint & Assigned Staff -->
       <div style="display:flex; align-items:flex-start; gap:8px; font-size:var(--text-sm); margin-bottom:10px;">
         <span style="color:var(--color-primary); display:inline-flex; margin-top:2px;">${ICONS.wrench}</span>
         <span><strong>Complaint:</strong> ${escapeHtml(job.complaint)}</span>
@@ -17631,10 +17070,8 @@ function renderServiceJobCard(job) {
         }
       </div>
 
-      <!-- 3-Step Progress Tracker -->
       ${renderServiceStepper(job.status, 'In-progress')}
 
-      <!-- Footer: Expected Delivery & View Details -->
       <div
         style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; margin-top:6px; border-top:1px solid var(--color-border-subtle); font-size:var(--text-xs);"
       >
@@ -17749,14 +17186,11 @@ function bindServicesEvents(container) {
   });
 }
 
-// --- js/pages/add-staff.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 3: Add / Edit Staff Screen (js/pages/add-staff.js)
 // Implements Section 9 & Image 3:
 // - Staff Details: Full Name, Mobile Number (+91), Email, Role, Joining Date, Address
 // - Login Access: Enable Staff Login toggle, Approved Login Email, Access Status
 // - Staff Access Permissions: Strictly 3 options (Home, Service Tracking, Customer)
-// ==========================================================================
 function renderAddStaffPage(container, params = {}) {
   const editStaff = params.staffId ? AppState.getStaffById(params.staffId) : null;
 
@@ -17799,7 +17233,6 @@ function renderAddStaffPage(container, params = {}) {
 
     container.innerHTML = `
       <div class="page-container">
-        <!-- Header -->
         <header class="subpage-header">
           <div class="subpage-header-left">
             <button
@@ -17818,7 +17251,6 @@ function renderAddStaffPage(container, params = {}) {
         </header>
 
         <form id="add-staff-page-form" novalidate>
-          <!-- 1. Staff Details Card (Image 3) -->
           <section class="card">
             <h2 class="section-title" style="margin-bottom:14px;">
               <span style="color:var(--color-primary); display:inline-flex;">${ICONS.users}</span>
@@ -17833,7 +17265,7 @@ function renderAddStaffPage(container, params = {}) {
                   type="text"
                   id="stf-name"
                   class="form-input with-left-icon"
-                  placeholder="Rohan Patil"
+                  placeholder="Enter staff name"
                   value="${escapeHtml(state.name)}"
                   required
                 />
@@ -17866,7 +17298,7 @@ function renderAddStaffPage(container, params = {}) {
                   type="email"
                   id="stf-email"
                   class="form-input with-left-icon"
-                  placeholder="rohan.patil@example.com"
+                  placeholder="staff@example.com"
                   value="${escapeHtml(state.email)}"
                   required
                 />
@@ -17925,7 +17357,6 @@ function renderAddStaffPage(container, params = {}) {
             </div>
           </section>
 
-          <!-- 2. Login Access Card (Part 3: Staff Access Permissions selector removed; fixed policy enforced) -->
           <section class="card">
             <h2 class="section-title" style="margin-bottom:2px;">
               <span style="color:var(--color-primary); display:inline-flex;">${ICONS.shieldLock}</span>
@@ -17952,7 +17383,7 @@ function renderAddStaffPage(container, params = {}) {
                   id="stf-approved-email"
                   class="form-input with-left-icon"
                   style="background:var(--color-surface-blue);"
-                  placeholder="rohan.patil@example.com"
+                  placeholder="staff@example.com"
                   value="${escapeHtml(state.approvedEmail || state.email)}"
                   ${state.enableLogin ? '' : 'disabled'}
                 />
@@ -18180,15 +17611,12 @@ function renderAddStaffPage(container, params = {}) {
   renderForm();
 }
 
-// --- js/pages/staff-list.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 4: View All Staff Directory (js/pages/staff-list.js)
 // Implements Section 9 & Image 4:
 // - Staff count pill ("5 Staff") & Settings icon
 // - Search staff by name or mobile + status filter
 // - "+ Add Staff" primary button
 // - Staff directory cards (Name, Role, Phone, Active/Pending/Inactive status)
-// ==========================================================================
 function renderStaffListPage(container) {
   const { staff } = AppState.data;
   const query = (AppState.filters.staffQuery || '').trim().toLowerCase();
@@ -18207,7 +17635,6 @@ function renderStaffListPage(container) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header matching Image 4 -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -18233,7 +17660,6 @@ function renderStaffListPage(container) {
         </div>
       </header>
 
-      <!-- Search & Filter Bar -->
       <div class="search-bar-wrap">
         <div class="search-input-box">
           ${ICONS.search}
@@ -18256,7 +17682,6 @@ function renderStaffListPage(container) {
         </button>
       </div>
 
-      <!-- + Add Staff Primary CTA Button -->
       <button
         type="button"
         class="btn btn-primary btn-lg btn-block"
@@ -18267,7 +17692,6 @@ function renderStaffListPage(container) {
         <span>Add Staff</span>
       </button>
 
-      <!-- Staff Directory List -->
       ${
         filteredStaff.length === 0
           ? `
@@ -18428,8 +17852,6 @@ function bindStaffListEvents(container) {
   });
 }
 
-// --- js/pages/staff-profile.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 5: Staff Profile Screen (js/pages/staff-profile.js)
 // Implements Section 9 & Image 5:
 // - Staff Header: Avatar, Name, Role, Status pill, Joined date, "Edit Profile" button
@@ -18438,7 +17860,6 @@ function bindStaffListEvents(container) {
 // - Current Service Jobs list
 // - Login Access card with Approved Email, 3 Permissions & "Manage Access"
 // - Bottom actions: "Edit Staff" & "Deactivate Staff" / "Activate Staff"
-// ==========================================================================
 function renderStaffProfilePage(container, params = {}) {
   const staff = AppState.getStaffById(params.staffId);
   // Filter strictly by this staff member's unique ID (no fuzzy name match, no hardcoded fallback)
@@ -18460,7 +17881,6 @@ function renderStaffProfilePage(container, params = {}) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -18477,7 +17897,6 @@ function renderStaffProfilePage(container, params = {}) {
         </div>
       </header>
 
-      <!-- 1. Staff Identity Card (Image 5) -->
       <section class="card">
         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <div style="display:flex; align-items:flex-start; gap:14px; min-width:0; flex:1;">
@@ -18511,7 +17930,6 @@ function renderStaffProfilePage(container, params = {}) {
         </div>
       </section>
 
-      <!-- 2. Contact Details Card (Image 5) -->
       <section class="card">
         <h2 class="section-title" style="margin-bottom:12px;">
           <span style="color:var(--color-primary); display:inline-flex;">${ICONS.phone}</span>
@@ -18549,7 +17967,6 @@ function renderStaffProfilePage(container, params = {}) {
         </div>
       </section>
 
-      <!-- 3. Job Metrics in 1 Horizontal Row (Image 5) -->
       <div class="dashboard-row-3">
         <div class="dashboard-stat-card">
           <span class="dashboard-stat-icon blue">${ICONS.car}</span>
@@ -18570,7 +17987,6 @@ function renderStaffProfilePage(container, params = {}) {
         </div>
       </div>
 
-      <!-- 4. Current Service Jobs Card (Image 5) -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
           <h2 class="section-title">
@@ -18681,7 +18097,6 @@ function renderStaffProfilePage(container, params = {}) {
           : ''
       }
 
-      <!-- Bottom Action Buttons -->
       <button
         type="button"
         class="btn btn-outline btn-lg btn-block"
@@ -18787,11 +18202,8 @@ function bindStaffProfileEvents(container, staff) {
   });
 }
 
-// --- js/pages/record-payment.js ---
-// ==========================================================================
 // GarageFlow — Screen 8: Record Payment Modal (record-payment.js)
 // Refined responsive modal layout for Amount Input & Payment Method grid
-// ==========================================================================
 function openRecordPaymentModal(invoiceId, onSuccess) {
   const invoice = AppState.getInvoiceById(invoiceId);
   const summary = calculateInvoiceSummary(invoice);
@@ -18809,7 +18221,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
     title: 'Record Payment',
     bodyHtml: `
       <form id="record-payment-form" novalidate>
-        <!-- Invoice & Customer Summary Box -->
         <div
           style="border:1px solid var(--color-border); border-radius:16px; padding:12px 14px; margin-bottom:16px; background:var(--color-surface);"
         >
@@ -18845,7 +18256,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           </div>
         </div>
 
-        <!-- Amount Received + Pay Full Balance Shortcut -->
         <div class="form-group">
           <label class="form-label" for="payment-amount-input">
             Amount Received <span class="required">*</span>
@@ -18909,7 +18319,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           </div>
         </div>
 
-        <!-- Payment Date -->
         <div class="form-group">
           <label class="form-label" for="payment-date-input">Payment Date</label>
           <div class="input-wrapper">
@@ -18924,7 +18333,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           </div>
         </div>
 
-        <!-- Optional Transaction Reference -->
         <div class="form-group">
           <label class="form-label" for="payment-ref-input">
             Transaction Reference <span class="optional">(Optional)</span>
@@ -18937,7 +18345,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           />
         </div>
 
-        <!-- Optional Notes -->
         <div class="form-group">
           <label class="form-label" for="payment-notes-input">
             Notes <span class="optional">(Optional)</span>
@@ -18950,7 +18357,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           />
         </div>
 
-        <!-- Live Balance Calculation Box -->
         <div
           id="live-balance-preview-box"
           style="background:var(--color-success-light); border:1px solid var(--color-success-border); border-radius:16px; padding:12px; margin-bottom:16px; text-align:center;"
@@ -18981,7 +18387,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
           </div>
         </div>
 
-        <!-- Confirm & Cancel Buttons -->
         <button
           type="submit"
           class="btn btn-primary btn-lg btn-block"
@@ -19109,8 +18514,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
   });
 }
 
-// --- js/pages/create-bill.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 6: Create Bill Screen (js/pages/create-bill.js)
 // Implements Section 10 & Image 6:
 // - Customer Details: Search/select customer, Mobile, Vehicle Number, Vehicle Model, "+ Add Customer"
@@ -19119,9 +18522,6 @@ function openRecordPaymentModal(invoiceId, onSuccess) {
 // - Bill Summary: Subtotal, Discount, Grand Total
 // - Payment Details: Amount Received, Payment Method (Cash, UPI, Bank Transfer, Other), Pending Amount
 // - Generate Bill -> opens Generated Invoice Preview (Image 7)
-// ==========================================================================
-
-
 
 let billDraft = null;
 
@@ -19307,7 +18707,6 @@ function renderCreateBillPage(container, params = {}) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -19326,7 +18725,6 @@ function renderCreateBillPage(container, params = {}) {
       </header>
 
       <form id="create-bill-page-form" novalidate>
-        <!-- 1. Customer Details Card -->
         <section class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
             <h2 class="section-title">
@@ -19377,7 +18775,6 @@ function renderCreateBillPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- 2. Bill Details Card (Image 6: Sequential Auto-Generated Invoice Number) -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:12px;">
             <span style="color:var(--color-primary); display:inline-flex;">${ICONS.fileText}</span>
@@ -19424,7 +18821,6 @@ function renderCreateBillPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- 3. Service / Item Details Card (Image 6: Quantity * Rate = Amount) -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:12px;">
             <span style="color:#475569; display:inline-flex;">${ICONS.wrench}</span>
@@ -19533,7 +18929,6 @@ function renderCreateBillPage(container, params = {}) {
           </button>
         </section>
 
-        <!-- 4. Bill Summary Card (Image 6) -->
         <section class="card" style="background:var(--color-surface-blue); border-color:#dbeafe;">
           <h2 class="section-title" style="margin-bottom:10px;">Bill Summary</h2>
           <div style="display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:12px;">
@@ -19565,7 +18960,6 @@ function renderCreateBillPage(container, params = {}) {
           </div>
         </section>
 
-        <!-- 5. Payment Details Card (Shared by Create Bill & Edit Bill) -->
         <section class="card">
           <h2 class="section-title" style="margin-bottom:12px;">
             <span style="color:var(--color-primary); display:inline-flex;">${ICONS.wallet}</span>
@@ -19624,7 +19018,6 @@ function renderCreateBillPage(container, params = {}) {
 
         <div id="create-bill-error" class="form-error-msg" style="margin-bottom:10px;" hidden></div>
 
-        <!-- Generate / Save Bill & Cancel Buttons -->
         <button
           type="submit"
           id="generate-bill-submit-btn"
@@ -20004,8 +19397,6 @@ function bindCreateBillEvents(container, params) {
   });
 }
 
-// --- js/pages/invoice-preview.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 7: Generated Invoice Preview (js/pages/invoice-preview.js)
 // Implements Section 11 & Image 7:
 // - Garage Details from Business Profile (Logo, Name, Phone, Address)
@@ -20014,11 +19405,8 @@ function bindCreateBillEvents(container, params) {
 // - Item Table (Description, Qty, Rate, Amount) + Subtotal, Discount, Grand Total
 // - Payment Information (Amount Received, Method, Pending Amount) + Thank-you note
 // - Actions: "Save Invoice to Device" (PNG download + print) & "Share Invoice on WhatsApp"
-// ==========================================================================
-// ==========================================================================
 // GarageFlow — Production Dynamic A4 Invoice Builder (Completed & Pending)
 // Faithfully preserves completed-invoice.html & pending-invoice.html layouts
-// ==========================================================================
 function buildOfficialA4InvoiceHtml(invoice, businessProfile, summary, invSettings = {}) {
   const isPending = Number(summary.balance || 0) > 0;
   const isMultiPage = Array.isArray(summary.items) && summary.items.length > 8;
@@ -20809,7 +20197,6 @@ function buildOfficialA4InvoiceHtml(invoice, businessProfile, summary, invSettin
 </html>`;
 }
 
-
 /**
  * Renders the EXACT official A4 HTML invoice (buildOfficialA4InvoiceHtml) into a
  * crisp 2x high-resolution A4 portrait Canvas (1588 x 2246 px, exact 1:1.4142 aspect ratio)
@@ -21029,7 +20416,6 @@ function renderInvoicePreviewPage(container, params = {}) {
 
   container.innerHTML = `
     <div class="page-container" id="invoice-preview-screen">
-      <!-- Top Header -->
       <header class="subpage-header no-print">
         <div class="subpage-header-left">
           <button type="button" class="back-btn" id="inv-preview-back-btn" aria-label="Back">
@@ -21045,7 +20431,6 @@ function renderInvoicePreviewPage(container, params = {}) {
         </span>
       </header>
 
-      <!-- Compact Live Metadata Summary Bar -->
       <div class="inv-preview-meta-bar no-print">
         <div style="min-width:0;">
           <div style="font-size:0.86rem; font-weight:800; color:#102653;">${escapeHtml(invoice.customerName || 'Customer')}</div>
@@ -21061,7 +20446,6 @@ function renderInvoicePreviewPage(container, params = {}) {
         </span>
       </div>
 
-      <!-- Mobile & Desktop Responsive Zoom Controls -->
       <div class="inv-preview-zoom-bar no-print">
         <span style="font-size:0.74rem; font-weight:700; color:#4D6293;">A4 Preview (<span id="inv-zoom-percent">Fit</span>)</span>
         <div class="inv-zoom-controls">
@@ -21071,7 +20455,6 @@ function renderInvoicePreviewPage(container, params = {}) {
         </div>
       </div>
 
-      <!-- Isolated Responsive A4 Iframe Preview Stage (Exact 210mm x 297mm preserved inside iframe) -->
       <div class="inv-a4-stage-outer" id="invoice-a4-stage-outer">
         <div class="inv-a4-stage-center">
           <div class="inv-a4-scale-box" id="invoice-a4-scale-box">
@@ -21085,7 +20468,6 @@ function renderInvoicePreviewPage(container, params = {}) {
         </div>
       </div>
 
-      <!-- Explicit User-Initiated Action Buttons (NEVER auto-triggered on generation) -->
       <div class="no-print" style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <button type="button" class="btn btn-primary btn-block" id="print-invoice-btn">
@@ -21303,251 +20685,29 @@ function bindInvoicePreviewEvents(container, invoice, businessProfile, summary, 
     });
   }
 
-  // Explicit Share Invoice on WhatsApp -> Opens Share Invoice Format Popup (PDF / JPG-PNG)
-  function normalizeWhatsAppPhone(rawPhone) {
-    const digits = String(rawPhone || '').replace(/\D/g, '');
-    if (!digits || digits.length < 10) return null;
-    if (digits.length === 10) return `91${digits}`;
-    if (digits.length === 11 && digits.startsWith('0')) return `91${digits.slice(1)}`;
-    if (digits.length === 12 && digits.startsWith('91')) return digits;
-    if (digits.length >= 11 && digits.length <= 15) return digits;
-    return null;
-  }
-
-  function buildWhatsAppInvoiceMessage(inv, bp, sum) {
-    const gName = String((bp && (bp.displayName || bp.garageName)) || 'GarageFlow').trim();
-    const cName = String((inv && inv.customerName) || 'Customer').trim();
-    const invNo = String((inv && inv.id) || '').trim();
-    const totalFormatted = formatCurrency((sum && sum.total) || 0).replace(/^₹\s*/, '');
-    return [
-      `Hello ${cName},`,
-      '',
-      `Thank you for choosing ${gName}!`,
-      '',
-      `Your service invoice ${invNo} for ₹${totalFormatted} is ready.`,
-      '',
-      'Please find your invoice attached.',
-      '',
-      'Thank you for your trust!',
-      '',
-      gName
-    ].join('\n');
-  }
-
-  function buildInvoiceShareFilename(inv, ext) {
-    const safeInv = String((inv && inv.id) || 'INV').replace(/[^A-Za-z0-9_-]+/g, '-');
-    const safeCust = String((inv && inv.customerName) || 'Customer')
-      .trim()
-      .replace(/[^A-Za-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '') || 'Customer';
-    return `Invoice_${safeInv}_${safeCust}.${ext}`;
-  }
-
+  // Explicit Share Invoice on WhatsApp -> Opens Common WhatsApp Sharing Format Popup (PDF / JPG-PNG / Text Message)
   container.querySelector('#share-invoice-whatsapp-btn').addEventListener('click', () => {
-    const customerRec = invoice.customerId ? AppState.getCustomerById(invoice.customerId) : null;
-    const rawCustomerPhone = (customerRec && customerRec.phone) || invoice.customerPhone || '';
-    const normalizedPhone = normalizeWhatsAppPhone(rawCustomerPhone);
-    const waMessage = buildWhatsAppInvoiceMessage(invoice, businessProfile, summary);
-    const waUrl = normalizedPhone
-      ? `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(waMessage)}`
-      : null;
-
-    Modal.open({
-      title: 'Share Invoice',
-      centered: true,
-      hideHeader: true,
-      bodyHtml: `
-        <div class="share-inv-modal">
-          <button type="button" class="share-inv-close-btn" data-modal-close aria-label="Close Share Invoice dialog">
-            ${ICONS.close}
-          </button>
-
-          <div class="share-inv-wa-halo">
-            <div class="share-inv-wa-circle" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.02 7.5C12.23 7.5 7.52 12.2 7.52 17.99C7.52 19.99 8.08 21.86 9.06 23.46L7.45 28.5L12.64 26.92C14.21 27.82 16.05 28.34 18.02 28.34C23.81 28.34 28.52 23.64 28.52 17.85C28.52 12.06 23.81 7.5 18.02 7.5ZM18.02 26.4C16.28 26.4 14.66 25.9 13.29 25.03L12.95 24.82L9.87 25.76L10.82 22.77L10.59 22.41C9.64 20.99 9.1 19.31 9.1 17.5C9.1 12.64 13.06 8.68 17.92 8.68C22.78 8.68 26.74 12.64 26.74 17.5C26.74 22.36 22.88 26.4 18.02 26.4ZM22.86 19.86C22.6 19.73 21.3 19.09 21.06 19C20.82 18.91 20.64 18.87 20.46 19.13C20.28 19.4 19.77 20 19.62 20.18C19.46 20.36 19.31 20.38 19.05 20.25C18.78 20.12 17.92 19.83 16.9 18.92C16.1 18.21 15.57 17.34 15.41 17.07C15.26 16.8 15.39 16.66 15.53 16.53C15.65 16.41 15.8 16.22 15.93 16.06C16.06 15.9 16.11 15.79 16.2 15.61C16.29 15.43 16.24 15.27 16.18 15.14C16.11 15.01 15.58 13.7 15.36 13.17C15.15 12.65 14.93 12.72 14.77 12.71H14.26C14.08 12.71 13.79 12.78 13.55 13.04C13.31 13.31 12.62 13.95 12.62 15.25C12.62 16.55 13.57 17.81 13.7 17.99C13.83 18.17 15.57 20.85 18.24 22C18.88 22.27 19.38 22.44 19.76 22.56C20.4 22.76 20.98 22.73 21.44 22.66C21.95 22.59 23.02 22.02 23.24 21.39C23.46 20.77 23.46 20.24 23.39 20.13C23.33 20.01 23.13 19.95 22.86 19.86Z" fill="#FFFFFF"/>
-              </svg>
-            </div>
-          </div>
-
-          <h2 class="share-inv-title">Share Invoice</h2>
-          <p class="share-inv-subtitle">Choose a format</p>
-
-          <div class="share-inv-grid">
-            <button type="button" class="share-inv-format-card" id="share-format-pdf-btn">
-              <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M12 6C9.79086 6 8 7.79086 8 10V38C8 40.2091 9.79086 42 12 42H36C38.2091 42 40 40.2091 40 38V16L30 6H12Z" fill="#0B65F8"/>
-                <path d="M30 6V16H40L30 6Z" fill="#93C5FD"/>
-                <text x="24" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Arial, sans-serif">PDF</text>
-              </svg>
-              <span class="share-inv-format-title">PDF</span>
-              <span class="share-inv-format-sub">Document format</span>
-            </button>
-
-            <button type="button" class="share-inv-format-card" id="share-format-img-btn">
-              <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="6" y="8" width="36" height="32" rx="6" fill="#0B65F8"/>
-                <circle cx="16.5" cy="18.5" r="3.5" fill="#FFFFFF"/>
-                <path d="M11 35L21 23L28 31L33 26L38 35H11Z" fill="#FFFFFF"/>
-              </svg>
-              <span class="share-inv-format-title">JPG / PNG</span>
-              <span class="share-inv-format-sub">Image format</span>
-            </button>
-          </div>
-
-          <div class="share-inv-info-box">
-            <span class="share-inv-info-icon" aria-hidden="true">i</span>
-            <span>File downloads first. WhatsApp opens with a pre-filled message. Attach the file and send.</span>
-          </div>
-
-          <div id="share-inv-status-box" style="display:none; margin-bottom:10px; text-align:left; font-size:0.78rem; padding:9px 11px; border-radius:12px;"></div>
-
-          <div class="share-inv-footer-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0B65F8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M8 12.5L10.8 15.2L16.5 9.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </svg>
-            <span>Simple &amp; convenient sharing</span>
-          </div>
-        </div>
-      `,
-      onMount(modalEl) {
-        const pdfFormatBtn = modalEl.querySelector('#share-format-pdf-btn');
-        const imgFormatBtn = modalEl.querySelector('#share-format-img-btn');
-        const statusBox = modalEl.querySelector('#share-inv-status-box');
-        let isProcessing = false;
-
-        function setStatus(type, heading, message, showFallbackWaBtn = false) {
-          if (!statusBox) return;
-          const isErr = type === 'error';
-          statusBox.style.display = 'block';
-          statusBox.style.background = isErr ? '#fef2f2' : '#ecfdf5';
-          statusBox.style.border = isErr ? '1px solid #fecaca' : '1px solid #a7f3d0';
-          statusBox.style.color = isErr ? '#991b1b' : '#065f46';
-          statusBox.innerHTML = `
-            <div style="font-weight:800; margin-bottom:2px;">${escapeHtml(heading)}</div>
-            <div>${escapeHtml(message)}</div>
-            ${
-              showFallbackWaBtn && waUrl
-                ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block" style="margin-top:8px; height:38px; font-size:0.82rem;">
-                    <span>Open WhatsApp Chat</span>
-                  </a>`
-                : ''
-            }
-          `;
-        }
-
-        async function executeShareFormat(formatType) {
-          if (isProcessing) return;
-          isProcessing = true;
-          pdfFormatBtn.disabled = true;
-          imgFormatBtn.disabled = true;
-
-          // Pre-open blank tab synchronously within user click to avoid browser popup blockers
-          let waTab = null;
-          if (waUrl) {
-            try {
-              waTab = window.open('', '_blank');
-              if (waTab && waTab.document) {
-                waTab.document.title = 'Opening WhatsApp...';
-              }
-            } catch (e) {
-              waTab = null;
-            }
-          }
-
-          try {
-            const invSettings = AppState.data.invoiceSettings || {};
-            if (formatType === 'pdf') {
-              let pdfBlob = null;
-              try {
-                pdfBlob = await generateOfficialInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings, invoiceIframe);
-              } catch (err) {
-                pdfBlob = generateInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings);
-              }
-              if (!pdfBlob) throw new Error('Unable to generate invoice PDF.');
-              const filename = buildInvoiceShareFilename(invoice, 'pdf');
-              const url = URL.createObjectURL(pdfBlob);
-              const link = document.createElement('a');
-              link.href = url;
-              link.download = filename;
-              document.body.appendChild(link);
-              link.click();
-              link.remove();
-              setTimeout(() => URL.revokeObjectURL(url), 8000);
-            } else {
-              let pngResult = null;
-              try {
-                pngResult = await generateOfficialInvoicePng(invoice, businessProfile, summary, invSettings, invoiceIframe);
-              } catch (err) {
-                pngResult = await generateInvoiceImageBlob(invoice, businessProfile, summary);
-              }
-              if (!pngResult || !pngResult.dataUrl) throw new Error('Unable to generate invoice image.');
-              const filename = buildInvoiceShareFilename(invoice, 'png');
-              const link = document.createElement('a');
-              link.href = pngResult.dataUrl;
-              link.download = filename;
-              document.body.appendChild(link);
-              link.click();
-              link.remove();
-            }
-
-            if (!waUrl) {
-              if (waTab && !waTab.closed) waTab.close();
-              setStatus(
-                'error',
-                'Invoice Downloaded — Customer Phone Missing',
-                'The invoice was downloaded, but this customer does not have a valid 10+ digit mobile number for WhatsApp.'
-              );
-              return;
-            }
-
-            let navigated = false;
-            if (waTab && !waTab.closed) {
-              try {
-                waTab.location.href = waUrl;
-                navigated = true;
-              } catch (navErr) {
-                navigated = false;
-              }
-            }
-
-            setStatus(
-              'success',
-              'Invoice Downloaded Successfully',
-              navigated
-                ? "Your invoice is ready. WhatsApp is opening with the customer's number and pre-filled message."
-                : 'Your invoice is ready. Tap Open WhatsApp Chat below to open the pre-filled customer chat.',
-              true
-            );
-            showToast('Invoice Downloaded Successfully');
-          } catch (err) {
-            if (waTab && !waTab.closed) waTab.close();
-            setStatus(
-              'error',
-              'Download Failed',
-              'Could not prepare the invoice file. Please try again.',
-              Boolean(waUrl)
-            );
-          } finally {
-            isProcessing = false;
-            pdfFormatBtn.disabled = false;
-            imgFormatBtn.disabled = false;
-          }
-        }
-
-        pdfFormatBtn.addEventListener('click', () => executeShareFormat('pdf'));
-        imgFormatBtn.addEventListener('click', () => executeShareFormat('png'));
-      }
+    const customerRec = invoice && invoice.customerId ? AppState.getCustomerById(invoice.customerId) : null;
+    const rawCustomerPhone = (customerRec && customerRec.phone) || (invoice && invoice.customerPhone) || '';
+    openWhatsAppShareFormatModal({
+      mode: 'invoice',
+      heading: 'Share Invoice',
+      subtitle: 'Choose a format',
+      fileLabel: 'Invoice',
+      customerPhone: rawCustomerPhone,
+      attachmentMessage: buildWhatsAppInvoiceMessage(invoice, businessProfile, summary, true),
+      textMessage: buildWhatsAppInvoiceMessage(invoice, businessProfile, summary, false),
+      invoice,
+      businessProfile,
+      summary,
+      sourceIframe: invoiceIframe,
+      filenameBuilder: (ext) => buildInvoiceShareFilename(invoice, ext)
     });
   });
 }
-// --- js/pages/payments.js ---
-// ==========================================================================
 // GarageFlow — Billing & Payments Listing (js/pages/payments.js)
 // Displays Total Billed, Amount Received, Pending Amount, Payment History,
 // and connects to Create Bill (Image 6) & Invoice Preview (Image 7)
-// ==========================================================================
 function renderPaymentsPage(container) {
   const { businessProfile, invoices } = AppState.data;
   const activeStatus = AppState.filters.paymentsStatus || 'All';
@@ -21582,7 +20742,6 @@ function renderPaymentsPage(container) {
         subtitle: 'Track collections, invoices and pending bills'
       })}
 
-      <!-- 3 Clean White Summary Cards in 1 Horizontal Row (Requirement 4D): Total Billed, Received, Pending -->
       <div class="dashboard-row-3" role="region" aria-label="Payment summary cards">
         <div
           class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'All' ? 'active-card-outline' : ''}"
@@ -21618,7 +20777,6 @@ function renderPaymentsPage(container) {
         </div>
       </div>
 
-      <!-- Payment Reminder Primary CTA (replaces Create Bill in Payments section; Create Bill remains in Customer Profile) -->
       <button
         type="button"
         class="btn btn-primary btn-lg btn-block"
@@ -21628,7 +20786,6 @@ function renderPaymentsPage(container) {
         <span>Payment Reminder</span>
       </button>
 
-      <!-- Bills & Payment History Section -->
       <section>
         <div style="margin-bottom:10px;">
           <h2 class="section-title">Invoices & Payment History</h2>
@@ -21902,10 +21059,7 @@ function bindPaymentsEvents(container) {
   });
 }
 
-// --- js/pages/payment-reminders.js ---
-// ==========================================================================
 // GarageFlow — Payment Reminders Screen (WhatsApp Pending Payment Follow-Ups)
-// ==========================================================================
 let paymentRemindersFilter = 'all'; // 'all' | 'partial'
 let paymentRemindersQuery = '';
 
@@ -21954,72 +21108,356 @@ function computePendingReminderRows(invoices, customers) {
   return rows;
 }
 
-function openPaymentReminderChoiceModal(row) {
-  const bp = AppState.data.businessProfile || {};
-  const garageName = bp.displayName || bp.garageName || 'GarageFlow';
+// Common WhatsApp Sharing Format Popup (Shared by Invoice & Payment Reminder)
+function normalizeWhatsAppPhone(rawPhone) {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (!digits || digits.length < 10) return null;
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.length === 11 && digits.startsWith('0')) return `91${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith('91')) return digits;
+  if (digits.length >= 11 && digits.length <= 15) return digits;
+  return null;
+}
+
+function buildWhatsAppInvoiceMessage(inv, bp, sum, includeAttachmentNote = true) {
+  const gName = String((bp && (bp.displayName || bp.garageName)) || 'GarageFlow').trim();
+  const cName = String((inv && inv.customerName) || 'Customer').trim();
+  const invNo = String((inv && inv.id) || '').trim();
+  const totalFormatted = formatCurrency((sum && sum.total) || 0).replace(/^₹\s*/, '');
+  const lines = [
+    `Hello ${cName},`,
+    '',
+    `Thank you for choosing ${gName}!`,
+    '',
+    `Your service invoice ${invNo} for ₹${totalFormatted} is ready.`
+  ];
+  if (includeAttachmentNote) {
+    lines.push('', 'Please find your invoice attached.');
+  }
+  lines.push('', 'Thank you for your trust!', '', gName);
+  return lines.join('\n');
+}
+
+function buildInvoiceShareFilename(inv, ext, prefix = 'Invoice') {
+  const safeInv = String((inv && inv.id) || 'INV').replace(/[^A-Za-z0-9_-]+/g, '-');
+  const safeCust = String((inv && inv.customerName) || 'Customer')
+    .trim()
+    .replace(/[^A-Za-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'Customer';
+  return `${prefix}_${safeInv}_${safeCust}.${ext}`;
+}
+
+function openWhatsAppShareFormatModal(config = {}) {
+  const mode = config.mode === 'payment-reminder' ? 'payment-reminder' : 'invoice';
+  const heading = config.heading || (mode === 'payment-reminder' ? 'Share Payment Reminder' : 'Share Invoice');
+  const subtitle = config.subtitle || 'Choose a format';
+  const fileLabel = config.fileLabel || (mode === 'payment-reminder' ? 'Payment Reminder' : 'Invoice');
+  const invoice = config.invoice || null;
+  const businessProfile = config.businessProfile || AppState.data.businessProfile || {};
+  const summary = config.summary || (invoice ? calculateInvoiceSummary(invoice) : { total: 0, paid: 0, balance: 0 });
+  const sourceIframe = config.sourceIframe || null;
+  const normalizedPhone = normalizeWhatsAppPhone(config.customerPhone);
+  const attachmentMessage = String(config.attachmentMessage || '').trim();
+  const textMessage = String(config.textMessage || attachmentMessage).trim();
+
+  function buildWaUrlForFormat(formatType) {
+    if (!normalizedPhone) return null;
+    const msg = formatType === 'text' ? textMessage : attachmentMessage;
+    return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(msg)}`;
+  }
 
   Modal.open({
-    title: 'Send Payment Reminder',
+    title: heading,
     centered: true,
+    hideHeader: true,
     bodyHtml: `
-      <div style="margin-bottom:14px; padding:10px 12px; border-radius:12px; background:#f8fafc; border:1px solid var(--color-border);">
-        <div style="font-size:0.9rem; font-weight:600; color:#0f172a;">${escapeHtml(row.customerName)}</div>
-        <div style="font-size:0.78rem; color:#475569; margin-top:2px;">
-          ${row.vehicleNumber ? `${escapeHtml(row.vehicleNumber)} &middot; ` : ''}
-          Pending: <strong style="color:#0f172a; font-variant-numeric:tabular-nums;">${escapeHtml(formatCurrency(row.pendingAmount))}</strong>
+      <div class="share-inv-modal" data-share-mode="${escapeHtml(mode)}">
+        <button type="button" class="share-inv-close-btn" data-modal-close aria-label="Close ${escapeHtml(heading)} dialog">
+          ${ICONS.close}
+        </button>
+
+        <div class="share-inv-wa-halo">
+          <div class="share-inv-wa-circle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M18.02 7.5C12.23 7.5 7.52 12.2 7.52 17.99C7.52 19.99 8.08 21.86 9.06 23.46L7.45 28.5L12.64 26.92C14.21 27.82 16.05 28.34 18.02 28.34C23.81 28.34 28.52 23.64 28.52 17.85C28.52 12.06 23.81 7.5 18.02 7.5ZM18.02 26.4C16.28 26.4 14.66 25.9 13.29 25.03L12.95 24.82L9.87 25.76L10.82 22.77L10.59 22.41C9.64 20.99 9.1 19.31 9.1 17.5C9.1 12.64 13.06 8.68 17.92 8.68C22.78 8.68 26.74 12.64 26.74 17.5C26.74 22.36 22.88 26.4 18.02 26.4ZM22.86 19.86C22.6 19.73 21.3 19.09 21.06 19C20.82 18.91 20.64 18.87 20.46 19.13C20.28 19.4 19.77 20 19.62 20.18C19.46 20.36 19.31 20.38 19.05 20.25C18.78 20.12 17.92 19.83 16.9 18.92C16.1 18.21 15.57 17.34 15.41 17.07C15.26 16.8 15.39 16.66 15.53 16.53C15.65 16.41 15.8 16.22 15.93 16.06C16.06 15.9 16.11 15.79 16.2 15.61C16.29 15.43 16.24 15.27 16.18 15.14C16.11 15.01 15.58 13.7 15.36 13.17C15.15 12.65 14.93 12.72 14.77 12.71H14.26C14.08 12.71 13.79 12.78 13.55 13.04C13.31 13.31 12.62 13.95 12.62 15.25C12.62 16.55 13.57 17.81 13.7 17.99C13.83 18.17 15.57 20.85 18.24 22C18.88 22.27 19.38 22.44 19.76 22.56C20.4 22.76 20.98 22.73 21.44 22.66C21.95 22.59 23.02 22.02 23.24 21.39C23.46 20.77 23.46 20.24 23.39 20.13C23.33 20.01 23.13 19.95 22.86 19.86Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
         </div>
-      </div>
 
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="pr-choice-card" id="pr-send-text-reminder-btn">
-          <span style="width:38px; height:38px; border-radius:10px; background:#eff6ff; color:#1769ee; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            ${ICONS.messageDots || ICONS.whatsapp}
-          </span>
-          <span style="flex:1; min-width:0;">
-            <div style="font-size:0.875rem; font-weight:600; color:#0f172a;">Text-Only Follow-Up Reminder</div>
-            <div style="font-size:0.75rem; font-weight:400; color:#475569; margin-top:2px;">Polite WhatsApp reminder with pending balance.</div>
-          </span>
-          <span style="color:#16a34a; flex-shrink:0;">${ICONS.whatsapp}</span>
+        <h2 class="share-inv-title">${escapeHtml(heading)}</h2>
+        <p class="share-inv-subtitle">${escapeHtml(subtitle)}</p>
+
+        <div class="share-inv-grid">
+          <button type="button" class="share-inv-format-card" id="share-format-pdf-btn">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 6C9.79086 6 8 7.79086 8 10V38C8 40.2091 9.79086 42 12 42H36C38.2091 42 40 40.2091 40 38V16L30 6H12Z" fill="#0B65F8"/>
+              <path d="M30 6V16H40L30 6Z" fill="#93C5FD"/>
+              <text x="24" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Arial, sans-serif">PDF</text>
+            </svg>
+            <span class="share-inv-format-title">PDF</span>
+            <span class="share-inv-format-sub">Document format</span>
+          </button>
+
+          <button type="button" class="share-inv-format-card" id="share-format-img-btn">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="36" height="32" rx="6" fill="#0B65F8"/>
+              <circle cx="16.5" cy="18.5" r="3.5" fill="#FFFFFF"/>
+              <path d="M11 35L21 23L28 31L33 26L38 35H11Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="share-inv-format-title">JPG / PNG</span>
+            <span class="share-inv-format-sub">Image format</span>
+          </button>
+        </div>
+
+        <button type="button" class="share-inv-text-card" id="share-format-text-btn">
+          <span class="share-inv-format-title">Text Message</span>
+          <span class="share-inv-format-sub">Share without attachment</span>
         </button>
 
-        <button type="button" class="pr-choice-card" id="pr-send-invoice-qr-btn">
-          <span style="width:38px; height:38px; border-radius:10px; background:#f0fdf4; color:#15803d; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            ${ICONS.fileText}
-          </span>
-          <span style="flex:1; min-width:0;">
-            <div style="font-size:0.875rem; font-weight:600; color:#0f172a;">Pending Invoice &amp; QR Breakdown</div>
-            <div style="font-size:0.75rem; font-weight:400; color:#475569; margin-top:2px;">Sends Total, Paid, Pending &amp; UPI QR instructions.</div>
-          </span>
-          <span style="color:#16a34a; flex-shrink:0;">${ICONS.whatsapp}</span>
-        </button>
+        <div class="share-inv-info-box">
+          <span class="share-inv-info-icon" aria-hidden="true">i</span>
+          <div class="share-inv-info-text">
+            <div>For PDF / PNG: File downloads first. WhatsApp opens with a pre-filled message. Attach the downloaded file and send.</div>
+            <div class="share-inv-info-divider"></div>
+            <div>Text Message: WhatsApp opens directly with a pre-filled message. No attachment required.</div>
+          </div>
+        </div>
+
+        <div id="share-inv-status-box" style="display:none; margin-bottom:10px; text-align:left; font-size:0.78rem; padding:9px 11px; border-radius:12px;"></div>
+
+        <div class="share-inv-footer-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#0B65F8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 12.5L10.8 15.2L16.5 9.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span>Simple &amp; convenient sharing</span>
+        </div>
       </div>
     `,
     onMount(modalEl) {
-      modalEl.querySelector('#pr-send-text-reminder-btn').addEventListener('click', () => {
-        const msg = WhatsAppServiceMessageGenerator.buildPaymentFollowUpReminder({
-          customerName: row.customerName,
-          pendingAmount: row.pendingAmount,
-          vehicleNumber: row.vehicleNumber,
-          garageName
-        });
-        Modal.close();
-        sendWhatsAppServiceMessage(row.customerPhone, msg);
-      });
+      const pdfFormatBtn = modalEl.querySelector('#share-format-pdf-btn');
+      const imgFormatBtn = modalEl.querySelector('#share-format-img-btn');
+      const textFormatBtn = modalEl.querySelector('#share-format-text-btn');
+      const statusBox = modalEl.querySelector('#share-inv-status-box');
+      let isProcessing = false;
 
-      modalEl.querySelector('#pr-send-invoice-qr-btn').addEventListener('click', () => {
-        const msg = WhatsAppServiceMessageGenerator.buildPendingInvoiceQrReminder({
-          customerName: row.customerName,
-          invoiceNumber: row.invoiceId,
-          vehicleNumber: row.vehicleNumber,
-          garageName,
-          totalBillAmount: row.totalBillAmount,
-          amountReceived: row.amountPaid,
-          pendingAmount: row.pendingAmount
-        });
-        Modal.close();
-        sendWhatsAppServiceMessage(row.customerPhone, msg);
-      });
+      function setStatus(type, statusHeading, message, fallbackWaUrl = null) {
+        if (!statusBox) return;
+        const isErr = type === 'error';
+        statusBox.style.display = 'block';
+        statusBox.style.background = isErr ? '#fef2f2' : '#ecfdf5';
+        statusBox.style.border = isErr ? '1px solid #fecaca' : '1px solid #a7f3d0';
+        statusBox.style.color = isErr ? '#991b1b' : '#065f46';
+        statusBox.innerHTML = `
+          <div style="font-weight:800; margin-bottom:2px;">${escapeHtml(statusHeading)}</div>
+          <div>${escapeHtml(message)}</div>
+          ${
+            fallbackWaUrl
+              ? `<a href="${escapeHtml(fallbackWaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block" style="margin-top:8px; height:38px; font-size:0.82rem;">
+                  <span>Open WhatsApp Chat</span>
+                </a>`
+              : ''
+          }
+        `;
+      }
+
+      async function executeShareFormat(formatType) {
+        if (isProcessing) return;
+        isProcessing = true;
+        pdfFormatBtn.disabled = true;
+        imgFormatBtn.disabled = true;
+        textFormatBtn.disabled = true;
+
+        const waUrl = buildWaUrlForFormat(formatType);
+
+        // Text Message: open WhatsApp directly with pre-filled message, never generate/download any file
+        if (formatType === 'text') {
+          try {
+            if (!waUrl) {
+              setStatus(
+                'error',
+                'Customer Phone Missing',
+                'This customer does not have a valid 10+ digit mobile number for WhatsApp.'
+              );
+              return;
+            }
+            let navigated = false;
+            try {
+              const waWin = window.open(waUrl, '_blank', 'noopener,noreferrer');
+              navigated = Boolean(waWin);
+            } catch (e) {
+              navigated = false;
+            }
+            setStatus(
+              'success',
+              'Opening WhatsApp',
+              navigated
+                ? 'WhatsApp is opening with your pre-filled text message. No attachment required.'
+                : 'Tap Open WhatsApp Chat below to send your pre-filled text message.',
+              waUrl
+            );
+            showToast('Opening WhatsApp with pre-filled message');
+          } finally {
+            isProcessing = false;
+            pdfFormatBtn.disabled = false;
+            imgFormatBtn.disabled = false;
+            textFormatBtn.disabled = false;
+          }
+          return;
+        }
+
+        // Pre-open blank tab synchronously within user click to avoid browser popup blockers
+        let waTab = null;
+        if (waUrl) {
+          try {
+            waTab = window.open('', '_blank');
+            if (waTab && waTab.document) {
+              waTab.document.title = 'Opening WhatsApp...';
+            }
+          } catch (e) {
+            waTab = null;
+          }
+        }
+
+        try {
+          if (!invoice) {
+            throw new Error(`Missing ${fileLabel.toLowerCase()} record.`);
+          }
+          const invSettings = AppState.data.invoiceSettings || {};
+          const getFilename =
+            typeof config.filenameBuilder === 'function'
+              ? config.filenameBuilder
+              : (ext) => buildInvoiceShareFilename(invoice, ext, mode === 'payment-reminder' ? 'PaymentReminder' : 'Invoice');
+
+          if (formatType === 'pdf') {
+            let pdfBlob = null;
+            try {
+              pdfBlob = await generateOfficialInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings, sourceIframe);
+            } catch (err) {
+              pdfBlob = generateInvoiceA4PdfBlob(invoice, businessProfile, summary, invSettings);
+            }
+            if (!pdfBlob) throw new Error(`Unable to generate ${fileLabel.toLowerCase()} PDF.`);
+            const filename = getFilename('pdf');
+            const url = URL.createObjectURL(pdfBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 8000);
+          } else if (formatType === 'png') {
+            let pngResult = null;
+            try {
+              pngResult = await generateOfficialInvoicePng(invoice, businessProfile, summary, invSettings, sourceIframe);
+            } catch (err) {
+              pngResult = await generateInvoiceImageBlob(invoice, businessProfile, summary);
+            }
+            if (!pngResult || !pngResult.dataUrl) throw new Error(`Unable to generate ${fileLabel.toLowerCase()} image.`);
+            const filename = getFilename('png');
+            const link = document.createElement('a');
+            link.href = pngResult.dataUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+          }
+
+          if (!waUrl) {
+            if (waTab && !waTab.closed) waTab.close();
+            setStatus(
+              'error',
+              `${fileLabel} Downloaded — Customer Phone Missing`,
+              `The ${fileLabel.toLowerCase()} was downloaded, but this customer does not have a valid 10+ digit mobile number for WhatsApp.`
+            );
+            return;
+          }
+
+          let navigated = false;
+          if (waTab && !waTab.closed) {
+            try {
+              waTab.location.href = waUrl;
+              navigated = true;
+            } catch (navErr) {
+              navigated = false;
+            }
+          }
+
+          setStatus(
+            'success',
+            `${fileLabel} Downloaded Successfully`,
+            navigated
+              ? `Your ${fileLabel.toLowerCase()} is ready. WhatsApp is opening with the customer's number and pre-filled message.`
+              : `Your ${fileLabel.toLowerCase()} is ready. Tap Open WhatsApp Chat below to open the pre-filled customer chat.`,
+            waUrl
+          );
+          showToast(`${fileLabel} Downloaded Successfully`);
+        } catch (err) {
+          if (waTab && !waTab.closed) waTab.close();
+          setStatus(
+            'error',
+            'Download Failed',
+            `Could not prepare the ${fileLabel.toLowerCase()} file. Please try again.`,
+            waUrl
+          );
+        } finally {
+          isProcessing = false;
+          pdfFormatBtn.disabled = false;
+          imgFormatBtn.disabled = false;
+          textFormatBtn.disabled = false;
+        }
+      }
+
+      pdfFormatBtn.addEventListener('click', () => executeShareFormat('pdf'));
+      imgFormatBtn.addEventListener('click', () => executeShareFormat('png'));
+      textFormatBtn.addEventListener('click', () => executeShareFormat('text'));
     }
+  });
+}
+
+function openPaymentReminderChoiceModal(row) {
+  if (!row) return;
+  const bp = AppState.data.businessProfile || {};
+  const garageName = bp.displayName || bp.garageName || 'GarageFlow';
+  const invoiceObj = row.invoice || null;
+  const summaryObj = invoiceObj
+    ? calculateInvoiceSummary(invoiceObj)
+    : {
+        total: Number(row.totalBillAmount) || 0,
+        paid: Number(row.amountPaid) || 0,
+        balance: Number(row.pendingAmount) || 0
+      };
+
+  const attachmentMessage = WhatsAppServiceMessageGenerator.buildPendingInvoiceQrReminder({
+    customerName: row.customerName,
+    invoiceNumber: row.invoiceId,
+    vehicleNumber: row.vehicleNumber,
+    garageName,
+    totalBillAmount: row.totalBillAmount,
+    amountReceived: row.amountPaid,
+    pendingAmount: row.pendingAmount
+  });
+
+  const textMessage = WhatsAppServiceMessageGenerator.buildPaymentFollowUpReminder({
+    customerName: row.customerName,
+    pendingAmount: row.pendingAmount,
+    vehicleNumber: row.vehicleNumber,
+    garageName
+  });
+
+  openWhatsAppShareFormatModal({
+    mode: 'payment-reminder',
+    heading: 'Share Payment Reminder',
+    subtitle: 'Choose a format',
+    fileLabel: 'Payment Reminder',
+    customerPhone: row.customerPhone,
+    attachmentMessage,
+    textMessage,
+    invoice: invoiceObj,
+    businessProfile: bp,
+    summary: summaryObj,
+    sourceIframe: null,
+    filenameBuilder: (ext) => buildInvoiceShareFilename(invoiceObj || { id: row.invoiceId, customerName: row.customerName }, ext, 'PaymentReminder')
   });
 }
 
@@ -22052,7 +21490,6 @@ function renderPaymentRemindersPage(container) {
 
   container.innerHTML = `
     <div class="page-container" id="payment-reminders-screen">
-      <!-- Header -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button type="button" class="back-btn" id="pr-back-btn" aria-label="Back to Payments">
@@ -22065,7 +21502,6 @@ function renderPaymentRemindersPage(container) {
         </div>
       </header>
 
-      <!-- Summary Card -->
       <section class="pr-summary-card">
         <div class="pr-summary-icon">${ICONS.wallet}</div>
         <div style="min-width:0; flex:1;">
@@ -22077,7 +21513,6 @@ function renderPaymentRemindersPage(container) {
         </div>
       </section>
 
-      <!-- Live Search -->
       <div class="pr-search-box">
         <span style="color:#64748b; display:inline-flex;">${ICONS.search}</span>
         <input
@@ -22089,7 +21524,6 @@ function renderPaymentRemindersPage(container) {
         />
       </div>
 
-      <!-- Filter Pills -->
       <div class="pr-filter-pills" role="tablist" aria-label="Pending payment filters">
         <button
           type="button"
@@ -22107,7 +21541,6 @@ function renderPaymentRemindersPage(container) {
         </button>
       </div>
 
-      <!-- Customer List Section -->
       <div style="margin-bottom:12px;">
         <h2 style="font-size:1.35rem; font-weight:600; color:#0f172a; line-height:1.25; margin-bottom:4px;">Pending Payments</h2>
         <p style="font-size:0.8125rem; color:#475569; font-weight:400;">Select a customer to send a WhatsApp reminder.</p>
@@ -22180,19 +21613,15 @@ function renderPaymentRemindersPage(container) {
   });
 }
 
-// --- js/pages/settings.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 8: Admin Settings Screen (js/pages/settings.js)
 // Implements Section 12 & Image 8 with EXACTLY three sections:
 // 1. BUSINESS CONFIGURATION: Business Profile & WhatsApp Integration
 // 2. HELP & SUPPORT: Contact Super Admin & Send Feedback (Opens blank Gmail directly)
 // 3. OTHER: Logout (Opens centered Logout Confirmation Popup — Image 11)
-// ==========================================================================
 function renderSettingsPage(container) {
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header matching Image 8 -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -22210,7 +21639,6 @@ function renderSettingsPage(container) {
         </div>
       </header>
 
-      <!-- Section 1: BUSINESS CONFIGURATION -->
       <div class="settings-section-label">BUSINESS CONFIGURATION</div>
       <div class="settings-group-card">
         <button
@@ -22271,7 +21699,6 @@ function renderSettingsPage(container) {
         </button>
       </div>
 
-      <!-- Section 2: HELP & SUPPORT (Opens blank Gmail compose directly) -->
       <div class="settings-section-label">HELP & SUPPORT</div>
       <div class="settings-group-card">
         <button
@@ -22313,7 +21740,6 @@ function renderSettingsPage(container) {
         </button>
       </div>
 
-      <!-- Section 3: OTHER (Only Logout) -->
       <div class="settings-section-label">OTHER</div>
       <div class="settings-group-card">
         <button
@@ -22387,21 +21813,17 @@ function bindSettingsEvents(container) {
   });
 }
 
-// --- js/pages/business-profile.js ---
-// ==========================================================================
 // GarageFlow — IMAGE 9: Business Profile Screen (js/pages/business-profile.js)
 // Implements Section 12 & Image 9:
 // - BUSINESS INFORMATION: Garage Name, Owner Name, Business Phone, Email, Address, PIN Code
 // - OPERATING DETAILS: Business Type, Business Hours, Working Days
 // - BUSINESS BRANDING: Garage Logo upload & Garage Display Name
 // - Persists changes and immediately updates generated invoices
-// ==========================================================================
 function renderBusinessProfilePage(container) {
   const bp = AppState.data.businessProfile;
 
   container.innerHTML = `
     <div class="page-container">
-      <!-- Top Header matching Image 9 -->
       <header class="subpage-header">
         <div class="subpage-header-left">
           <button
@@ -22420,10 +21842,8 @@ function renderBusinessProfilePage(container) {
       </header>
 
       <form id="business-profile-form" novalidate>
-        <!-- Section 1: BUSINESS INFORMATION -->
         <div class="settings-section-label">BUSINESS INFORMATION</div>
         <section class="card">
-          <!-- Garage Name Row -->
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--color-border-subtle); margin-bottom:12px;">
             <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:0;">
               <span class="settings-icon-box blue" style="width:48px; height:48px; border-radius:14px;">
@@ -22446,7 +21866,6 @@ function renderBusinessProfilePage(container) {
             </button>
           </div>
 
-          <!-- Owner Name & Business Phone Row -->
           <div class="form-row-2" style="padding-bottom:12px; border-bottom:1px solid var(--color-border-subtle); margin-bottom:12px;">
             <div>
               <label class="form-label" for="bp-owner-name" style="color:var(--color-muted); display:flex; align-items:center; gap:5px;">
@@ -22477,7 +21896,6 @@ function renderBusinessProfilePage(container) {
             </div>
           </div>
 
-          <!-- Email Address Row -->
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--color-border-subtle); margin-bottom:12px;">
             <div style="flex:1; min-width:0;">
               <label class="form-label" for="bp-email" style="color:var(--color-muted); display:flex; align-items:center; gap:6px;">
@@ -22496,7 +21914,6 @@ function renderBusinessProfilePage(container) {
             </button>
           </div>
 
-          <!-- Business Address Row -->
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--color-border-subtle); margin-bottom:12px;">
             <div style="flex:1; min-width:0;">
               <label class="form-label" for="bp-address" style="color:var(--color-muted); display:flex; align-items:center; gap:6px;">
@@ -22516,7 +21933,6 @@ function renderBusinessProfilePage(container) {
             </button>
           </div>
 
-          <!-- PIN Code Row -->
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
             <div style="flex:1; min-width:0;">
               <label class="form-label" for="bp-pincode" style="color:var(--color-muted); display:flex; align-items:center; gap:6px;">
@@ -22537,7 +21953,6 @@ function renderBusinessProfilePage(container) {
           </div>
         </section>
 
-        <!-- Section 2: OPERATING DETAILS (Image 9) -->
         <div class="settings-section-label">OPERATING DETAILS</div>
         <section class="card">
           <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; text-align:center;">
@@ -22579,7 +21994,6 @@ function renderBusinessProfilePage(container) {
           </div>
         </section>
 
-        <!-- Section 3: BUSINESS BRANDING (Image 9) -->
         <div class="settings-section-label">BUSINESS BRANDING</div>
         <section class="card">
           <div style="display:grid; grid-template-columns:1fr 1.3fr; align-items:center; gap:12px;">
@@ -22715,10 +22129,7 @@ function bindBusinessProfileEvents(container) {
   });
 }
 
-// --- js/pages/whatsapp-service-updates.js ---
-// ==========================================================================
 // GarageFlow — Separate WhatsApp Service Message Generator Module
-// ==========================================================================
 const WhatsAppServiceMessageGenerator = {
   _clean(val) {
     if (val === undefined || val === null) return '';
@@ -22886,10 +22297,8 @@ const WhatsAppServiceMessageGenerator = {
   }
 };
 
-// ==========================================================================
 // Owner-Managed Quick Suggestions Store (Persistent, Per-Category)
 // Categories: 'additional_work' | 'delay_reason' | 'expected_delivery'
-// ==========================================================================
 const QuickSuggestionsStore = {
   CATEGORIES: Object.freeze(['additional_work', 'delay_reason', 'expected_delivery']),
 
@@ -23475,7 +22884,6 @@ function renderWhatsAppServiceUpdatesPage(container, params = {}) {
         </div>
       </header>
 
-      <!-- Customer & Vehicle Summary Card -->
       <section class="wa-updates-summary-card">
         <div class="wa-updates-summary-icon">
           ${getVehicleIcon(job.vehicleType || 'Bike')}
@@ -23491,13 +22899,11 @@ function renderWhatsAppServiceUpdatesPage(container, params = {}) {
         </div>
       </section>
 
-      <!-- Section Heading -->
       <div style="margin-bottom:14px;">
         <h2 style="font-size:1.35rem; font-weight:600; color:#0f172a; line-height:1.25; margin-bottom:4px;">Service Updates</h2>
         <p style="font-size:0.8125rem; color:#475569; font-weight:400;">Choose an update to share with your customer on WhatsApp.</p>
       </div>
 
-      <!-- 4 Communication Cards -->
       <div class="wa-updates-list">
         ${cards
           .map(
@@ -23523,7 +22929,6 @@ function renderWhatsAppServiceUpdatesPage(container, params = {}) {
           .join('')}
       </div>
 
-      <!-- Bottom Info Banner -->
       <div class="wa-updates-info-banner">
         <span class="wa-updates-info-icon" aria-hidden="true">i</span>
         <div class="wa-updates-info-text">
@@ -23588,10 +22993,7 @@ function renderWhatsAppServiceUpdatesPage(container, params = {}) {
   });
 }
 
-// --- js/pages/invoice-settings.js ---
-// ==========================================================================
 // GarageFlow — Invoice & Payment Settings Screen (1000204008.jpg / dc99c567.jpeg)
-// ==========================================================================
 function openAssetCropModal(rawImageUrl, options = {}, onCropped) {
   const {
     title = 'Crop Image',
@@ -23733,7 +23135,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </header>
 
-      <!-- A. GARAGE LOGO -->
       <div class="settings-section-label">GARAGE LOGO</div>
       <section class="card">
         <div style="display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;">
@@ -23765,7 +23166,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- B. OWNER SIGNATURE -->
       <div class="settings-section-label">OWNER SIGNATURE</div>
       <section class="card">
         <div style="display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;">
@@ -23802,7 +23202,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- C. PAYMENT QR CODE -->
       <div class="settings-section-label">PAYMENT QR CODE</div>
       <section class="card">
         <div style="display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;">
@@ -23845,7 +23244,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- C. INVOICE NUMBER & DATE -->
       <div class="settings-section-label">INVOICE NUMBER &amp; DATE</div>
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--color-border-subtle); margin-bottom:12px;">
@@ -23896,7 +23294,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- D. INVOICE CONTENT -->
       <div class="settings-section-label">INVOICE CONTENT</div>
       <section class="card" style="display:flex; flex-direction:column; gap:10px;">
         ${[
@@ -23924,7 +23321,6 @@ function renderInvoiceSettingsPage(container) {
           .join('')}
       </section>
 
-      <!-- E. INVOICE APPEARANCE -->
       <div class="settings-section-label">INVOICE APPEARANCE</div>
       <section class="card" style="padding:14px;">
         <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;">
@@ -23958,7 +23354,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- F. INVOICE FOOTER -->
       <div class="settings-section-label">INVOICE FOOTER</div>
       <section class="card">
         <div class="form-group">
@@ -23981,7 +23376,6 @@ function renderInvoiceSettingsPage(container) {
         </div>
       </section>
 
-      <!-- G. SAVE ACTION -->
       <div style="margin-bottom:16px;">
         <button type="button" class="btn btn-primary btn-pill btn-block" id="inv-settings-save-btn">
           Save Settings
@@ -24173,8 +23567,6 @@ function bindInvoiceSettingsEvents(container) {
     });
   }
 
-
-
   // Invoice Number & Date controls
   container.querySelector('#toggle-auto-inv-no').addEventListener('change', (e) => {
     AppState.updateInvoiceSettings({ autoInvoiceNumber: e.target.checked });
@@ -24269,10 +23661,7 @@ function bindInvoiceSettingsEvents(container) {
   });
 }
 
-// --- js/pages/notification-settings.js ---
-// ==========================================================================
 // GarageFlow — Notification Settings Screen (cb97c892.jpeg)
-// ==========================================================================
 function renderNotificationSettingsPage(container) {
   const notif = AppState.data.notificationSettings || INITIAL_DATA.notificationSettings;
   const bp = AppState.data.businessProfile || {};
@@ -24305,7 +23694,6 @@ function renderNotificationSettingsPage(container) {
         </div>
       </header>
 
-      <!-- A. SERVICE TIME REMINDERS -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
@@ -24348,7 +23736,6 @@ function renderNotificationSettingsPage(container) {
         </button>
       </section>
 
-      <!-- B. MORNING JOB SUMMARY -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
@@ -24377,7 +23764,6 @@ function renderNotificationSettingsPage(container) {
         </div>
       </section>
 
-      <!-- C. PENDING PAYMENT REMINDERS -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
@@ -24421,7 +23807,6 @@ function renderNotificationSettingsPage(container) {
         </button>
       </section>
 
-      <!-- D. DEVICE NOTIFICATION PERMISSION (Same horizontal row for label + Manage Permission) -->
       <section class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:nowrap;">
           <div style="min-width:0; flex:1;">
@@ -24586,42 +23971,14 @@ function bindNotificationSettingsEvents(container) {
   });
 }
 
-// --- js/app.js ---
-// ==========================================================================
 // GarageFlow — Main Application Entry Point (js/app.js)
 // Registers all routes (including all 11 reference screens), enforces role
 // permissions, and handles global Settings & Notification triggers
-// ==========================================================================
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 const appRoot = document.getElementById('app');
 
-
-// ==========================================================================
 // GarageFlow — Supabase Configuration Modal & Staff First-Time Account Setup
 // Implements Steps 2, 3, 4, 5, 6 & Section 6 Error Handling
-// ==========================================================================
 
 function validateStaffSetupPassword(password) {
   const pwd = String(password || '');
@@ -24703,7 +24060,6 @@ function renderStaffAccountSetupPage(container, params = {}) {
           </p>
 
           <form id="staff-account-setup-form" novalidate>
-            <!-- Locked / Read-Only Email Address (Step 3 & Step 4) -->
             <div class="form-group">
               <label class="form-label" for="setup-locked-email">Email Address</label>
               <div class="staff-setup-email-locked" title="Invitation email cannot be changed">
@@ -24723,7 +24079,6 @@ function renderStaffAccountSetupPage(container, params = {}) {
               />
             </div>
 
-            <!-- New Password -->
             <div class="form-group">
               <label class="form-label" for="setup-new-password">New Password <span class="required">*</span></label>
               <div class="input-wrapper">
@@ -24748,7 +24103,6 @@ function renderStaffAccountSetupPage(container, params = {}) {
               </div>
             </div>
 
-            <!-- Confirm Password -->
             <div class="form-group">
               <label class="form-label" for="setup-confirm-password">Confirm Password <span class="required">*</span></label>
               <div class="input-wrapper">
@@ -24773,7 +24127,6 @@ function renderStaffAccountSetupPage(container, params = {}) {
               </div>
             </div>
 
-            <!-- Live Password Requirements Indicator -->
             <div class="staff-setup-req-list" id="setup-password-requirements">
               <div class="staff-setup-req-item ${check.minLength ? 'met' : ''}" id="req-min-len">
                 ${check.minLength ? ICONS.checkCircle : ICONS.clock}
@@ -24905,10 +24258,7 @@ function renderStaffAccountSetupPage(container, params = {}) {
   });
 }
 
-
-// ==========================================================================
 // GarageFlow — Superadmin Owner Management Screen (Reference Image 1)
-// ==========================================================================
 function renderSuperadminDashboardPage(container) {
   const bp = AppState.data.businessProfile || {};
   const dateMeta = parseSelectedDateMeta(bp.selectedDateIso || getLocalTodayIso());
@@ -24950,7 +24300,6 @@ function renderSuperadminDashboardPage(container) {
         </div>
       </header>
 
-      <!-- Card 1: Add Garage Owner (ONLY 3 form fields, NO password fields) -->
       <section class="sa-card" aria-label="Add Garage Owner">
         <div class="sa-card-head">
           <span class="sa-card-head-icon">${ICONS.userPlus}</span>
@@ -25026,7 +24375,6 @@ function renderSuperadminDashboardPage(container) {
         </form>
       </section>
 
-      <!-- Card 2: Garage Owners (Dynamic records from Supabase; NO hardcoded sample owners) -->
       <section class="sa-card" aria-label="Garage Owners">
         <div class="sa-card-head" style="margin-bottom:14px;">
           <span class="sa-card-head-icon">${ICONS.users}</span>
@@ -25425,9 +24773,7 @@ function bindSuperadminDashboardEvents(container) {
   loadOwnersList();
 }
 
-// ==========================================================================
 // GarageFlow — Superadmin Settings Screen
-// ==========================================================================
 function renderSuperadminSettingsPage(container) {
   container.innerHTML = `
     <div class="sa-page-container" id="superadmin-settings-screen">
@@ -25446,7 +24792,6 @@ function renderSuperadminSettingsPage(container) {
         </div>
       </header>
 
-      <!-- SECTION 2: SUPABASE / DATABASE CONFIGURATION -->
       <div class="sa-settings-section-label">SUPABASE / DATABASE CONFIGURATION</div>
       <button type="button" class="sa-settings-card-btn" id="sa-settings-connectivity-btn">
         <div class="sa-settings-card-left">
@@ -25462,7 +24807,6 @@ function renderSuperadminSettingsPage(container) {
         </div>
       </button>
 
-      <!-- SECTION 3: GENERAL -->
       <div class="sa-settings-section-label">GENERAL</div>
       <button type="button" class="sa-settings-card-btn" id="sa-settings-notifications-btn">
         <div class="sa-settings-card-left">
@@ -25478,7 +24822,6 @@ function renderSuperadminSettingsPage(container) {
         </div>
       </button>
 
-      <!-- FINAL SECTION: LOGOUT -->
       <div class="sa-logout-wrap">
         <button type="button" class="sa-settings-card-btn" id="sa-settings-logout-btn">
           <div class="sa-settings-card-left">
@@ -25501,8 +24844,6 @@ function renderSuperadminSettingsPage(container) {
     Router.navigate('superadmin-dashboard');
   });
 
-
-
   container.querySelector('#sa-settings-connectivity-btn').addEventListener('click', () => {
     Router.navigate('superadmin-connectivity');
   });
@@ -25521,9 +24862,7 @@ function renderSuperadminSettingsPage(container) {
 
 }
 
-// ==========================================================================
 // Superadmin Sub-Screen 2: Supabase Connectivity Check (Reuses Existing Engine)
-// ==========================================================================
 function renderSuperadminConnectivityPage(container) {
   container.innerHTML = `
     <div class="sa-page-container" id="superadmin-connectivity-screen">
@@ -25605,9 +24944,7 @@ function renderSuperadminConnectivityPage(container) {
   });
 }
 
-// ==========================================================================
 // Superadmin Sub-Screen 3: System Notifications & Alerts
-// ==========================================================================
 function renderSuperadminNotificationsPage(container) {
   const s = SuperadminService._platformSettingsCache || {};
   container.innerHTML = `
@@ -25798,11 +25135,9 @@ Router.register('invoice-settings', (params) => mountShell(renderInvoiceSettings
 Router.register('notification-settings', (params) => mountShell(renderNotificationSettingsPage, params));
 Router.register('staff-account-setup', (params) => mountShell(renderStaffAccountSetupPage, params));
 
-// ==========================================================================
 // GarageFlow — Garage Owner First-Time Password Setup & Activation Screen
 // Opened automatically when a newly invited Garage Owner clicks their Gmail
 // confirmation link (?setup_owner=1).
-// ==========================================================================
 function renderOwnerAccountSetupPage(container) {
   container.innerHTML = `
     <div class="sa-page-container" id="owner-account-setup-screen" style="padding-top:28px;">
@@ -26027,7 +25362,6 @@ function renderOwnerAccountSetupPage(container) {
 
   initOwnerSetupSession();
 }
-
 
 function renderPasswordResetPage(container) {
   container.innerHTML = `
@@ -26479,7 +25813,15 @@ if (document.readyState === 'loading') {
 } else {
   detectAndRouteInvitationLinkOnStartup();
 }
+// Ensure demo accounts (admin@example.com & staff@example.com) reset cleanly when leaving/refreshing.
+// Strictly skipped for real Supabase/Gmail accounts (isSupabaseLive === true).
+window.addEventListener('pagehide', () => {
+  if (AppState.user && !AppState.user.isSupabaseLive && SessionManager.isDemoAccountEmail(AppState.user.email)) {
+    AppState.data = loadPersistedData();
+    AppState.user = null;
+  }
+});
 })();
-  </script>
+</script>
 </body>
 </html>
