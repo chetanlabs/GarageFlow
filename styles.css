@@ -6779,23 +6779,50 @@ small {
 
 
 /* ==========================================================================
-   GARAGEFLOW — HOME DASHBOARD & SERVICE SECTION CARD STYLING UPDATE
-   Colour Sequence: Card 1 = Blue (#2563EB) | Card 2 = Orange (#F97316) | Card 3 = Green (#16A34A)
-   Desktop Specs: 324px x 440px | radius 88px | padding 30px 48px 58px |
-                  bg #fdfdfd | border none | shadow none | gap 24px |
-                  icon 78x78px solid circle (36x36px white stroke-width 3 SVG) |
-                  title 46px/500/1.15/-1.5px #000 | value 54px/600/1.1/-1px #000
+   GARAGEFLOW — RESTORED ORIGINAL CARD LOOK + DARKER, BOLDER, +2PX TITLES
+   Preserves the original soft-tinted circular icons, centered card layout,
+   white card surface & shadow, and full wrapped titles (zero ellipsis).
    ========================================================================== */
 :root {
-  --gf-summary-blue: #2563EB;
-  --gf-summary-orange: #F97316;
-  --gf-summary-green: #16A34A;
+  --gf-card-blue: #2563EB;
+  --gf-card-blue-bg: rgba(37, 99, 235, 0.12);
+  --gf-card-blue-border: rgba(37, 99, 235, 0.28);
+  --gf-card-orange: #F97316;
+  --gf-card-orange-bg: rgba(249, 115, 22, 0.12);
+  --gf-card-orange-border: rgba(249, 115, 22, 0.28);
+  --gf-card-green: #16A34A;
+  --gf-card-green-bg: rgba(22, 163, 74, 0.12);
+  --gf-card-green-border: rgba(22, 163, 74, 0.28);
 }
 
+/* Soft-tinted circular icon badges (original GarageFlow look) */
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.blue,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.blue {
+  background: var(--gf-card-blue-bg) !important;
+  color: var(--gf-card-blue) !important;
+  border: 1.5px solid var(--gf-card-blue-border) !important;
+}
+
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.orange,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.orange {
+  background: var(--gf-card-orange-bg) !important;
+  color: var(--gf-card-orange) !important;
+  border: 1.5px solid var(--gf-card-orange-border) !important;
+}
+
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.green,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.green {
+  background: var(--gf-card-green-bg) !important;
+  color: var(--gf-card-green) !important;
+  border: 1.5px solid var(--gf-card-green-border) !important;
+}
+
+/* Centered original card layout with natural title wrapping (zero ellipsis) */
 .dashboard-row-3.gf-summary-cards-row {
   display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
   align-items: stretch !important;
-  box-sizing: border-box !important;
   width: 100% !important;
 }
 
@@ -6805,73 +6832,54 @@ small {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  justify-content: flex-start !important;
+  justify-content: space-between !important;
   text-align: center !important;
-  background: #fdfdfd !important;
-  border: none !important;
-  box-shadow: none !important;
+  background: #ffffff !important;
+  border-radius: 26px !important;
+  padding: 16px 10px 18px !important;
+  min-height: 150px !important;
+  height: auto !important;
+  width: 100% !important;
   overflow: visible !important;
   min-width: 0 !important;
+  gap: 8px !important;
 }
 
-/* Solid circular icon badges: Blue -> Orange -> Green */
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card .dashboard-stat-icon,
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card .summary-icon-badge {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   border-radius: 50% !important;
-  border: none !important;
-  color: #ffffff !important;
   flex-shrink: 0 !important;
-}
-
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(1) .dashboard-stat-icon,
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(1) .summary-icon-badge,
-.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.blue,
-.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.blue {
-  background: var(--gf-summary-blue) !important;
-  color: #ffffff !important;
-}
-
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(2) .dashboard-stat-icon,
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(2) .summary-icon-badge,
-.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.orange,
-.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.orange {
-  background: var(--gf-summary-orange) !important;
-  color: #ffffff !important;
-}
-
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(3) .dashboard-stat-icon,
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card:nth-child(3) .summary-icon-badge,
-.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.green,
-.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.green {
-  background: var(--gf-summary-green) !important;
-  color: #ffffff !important;
+  margin: 0 !important;
 }
 
 .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
 .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
-  stroke: #ffffff !important;
-  stroke-width: 3 !important;
-  stroke-linecap: round !important;
-  stroke-linejoin: round !important;
-  fill: none !important;
+  width: 21px !important;
+  height: 21px !important;
 }
 
-/* Full text visibility: zero ellipsis / zero overflow clipping */
+/* Title: darker, bolder, +2px larger than previous 12.5px, full natural wrap */
 .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
 .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
-  color: #000000 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  line-height: 1.25 !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
   overflow-wrap: break-word !important;
   word-break: normal !important;
-  hyphens: none !important;
   text-align: center !important;
   margin: 0 !important;
 }
@@ -6881,169 +6889,52 @@ small {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
-  color: #000000 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.15 !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
-  overflow-wrap: break-word !important;
   text-align: center !important;
-  margin-top: auto !important;
-  margin-bottom: 0 !important;
+  margin: 0 !important;
 }
 
-/* Active filter outline for clickable Service Section cards */
-.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card.active-card-outline {
-  outline: 2.5px solid #2563EB !important;
-  outline-offset: -2.5px !important;
-}
-
-/* Desktop specification (>= 1025px) */
-@media (min-width: 1025px) {
-  .page-container {
-    max-width: 1120px !important;
-  }
-
+@media (min-width: 769px) {
   .dashboard-row-3.gf-summary-cards-row {
-    grid-template-columns: repeat(3, 324px) !important;
-    justify-content: center !important;
-    gap: 24px !important;
+    gap: 16px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
   .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
-    width: 324px !important;
-    height: 440px !important;
-    min-height: 440px !important;
-    border-radius: 88px !important;
-    padding: 30px 48px 58px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
-  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
-    width: 78px !important;
-    height: 78px !important;
-    min-width: 78px !important;
-    min-height: 78px !important;
-    margin-bottom: 20px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
-  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
-    width: 36px !important;
-    height: 36px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
-  .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
-    font-size: 46px !important;
-    font-weight: 500 !important;
-    line-height: 1.15 !important;
-    letter-spacing: -1.5px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
-  .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
-    font-size: 54px !important;
-    font-weight: 600 !important;
-    line-height: 1.1 !important;
-    letter-spacing: -1px !important;
-  }
-}
-
-/* Tablet breakpoint (769px - 1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .dashboard-row-3.gf-summary-cards-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
-  .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 290px !important;
-    border-radius: 52px !important;
-    padding: 24px 20px 36px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
-  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
-    width: 62px !important;
-    height: 62px !important;
-    min-width: 62px !important;
-    min-height: 62px !important;
-    margin-bottom: 16px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
-  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
-    width: 28px !important;
-    height: 28px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
-  .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
-    font-size: clamp(22px, 2.8vw, 32px) !important;
-    font-weight: 500 !important;
-    line-height: 1.15 !important;
-    letter-spacing: -0.8px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
-  .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
-    font-size: clamp(28px, 3.6vw, 40px) !important;
-    font-weight: 600 !important;
-    line-height: 1.1 !important;
-    letter-spacing: -0.6px !important;
-  }
-}
-
-/* Mobile breakpoint (<= 768px) */
-@media (max-width: 768px) {
-  .dashboard-row-3.gf-summary-cards-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: 20px 14px 22px !important;
+    min-height: 168px !important;
+    border-radius: 28px !important;
     gap: 10px !important;
   }
 
-  .dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
-  .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 152px !important;
-    border-radius: 26px !important;
-    padding: 14px 10px 18px !important;
-  }
-
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
   .dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    margin-bottom: 10px !important;
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
   .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
-    width: 20px !important;
-    height: 20px !important;
-    stroke-width: 2.5 !important;
+    width: 24px !important;
+    height: 24px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
   .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    line-height: 1.22 !important;
-    letter-spacing: -0.2px !important;
+    font-size: 16px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
   .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
-    font-size: 22px !important;
-    font-weight: 600 !important;
-    line-height: 1.1 !important;
-    letter-spacing: -0.3px !important;
+    font-size: 26px !important;
   }
 }
 
@@ -7056,7 +6947,7 @@ small {
   .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
     padding: 12px 6px 16px !important;
     border-radius: 20px !important;
-    min-height: 140px !important;
+    min-height: 138px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
@@ -7065,18 +6956,11 @@ small {
     height: 38px !important;
     min-width: 38px !important;
     min-height: 38px !important;
-    margin-bottom: 8px !important;
-  }
-
-  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
-  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
-    width: 18px !important;
-    height: 18px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
   .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
-    font-size: 11.5px !important;
+    font-size: 13px !important;
   }
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
