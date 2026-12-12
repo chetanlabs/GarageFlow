@@ -1742,6 +1742,48 @@ const SuperadminService = {
 };
 
 // GarageFlow — Step 4: Multi-Tenant Supabase Data Isolation & CRUD Sync
+
+const ReadyTransitionStore = {
+  KEY: 'gf_ready_transitions_v1',
+  _read() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  },
+  _write(map) {
+    try {
+      localStorage.setItem(this.KEY, JSON.stringify(map));
+    } catch (_) {}
+  },
+  _key(garageId, jobKey) {
+    return `${String(garageId || 'default')}::${String(jobKey || '')}`;
+  },
+  get(garageId, jobKey) {
+    if (!jobKey) return null;
+    const map = this._read();
+    return map[this._key(garageId, jobKey)] || null;
+  },
+  set(garageId, jobKey, isoTimestamp) {
+    if (!jobKey || !isoTimestamp) return;
+    const map = this._read();
+    map[this._key(garageId, jobKey)] = isoTimestamp;
+    this._write(map);
+  },
+  clear(garageId, jobKey) {
+    if (!jobKey) return;
+    const map = this._read();
+    const k = this._key(garageId, jobKey);
+    if (k in map) {
+      delete map[k];
+      this._write(map);
+    }
+  }
+};
+
 const TenantDataService = {
   isLiveTenantSession() {
     return Boolean(
@@ -2030,8 +2072,18 @@ const TenantDataService = {
       const primaryStaff = assignedStaffObjs[0] || null;
       const createdDateIso = toLocalIsoDate(j.created_at);
       const createdShort = createdDateIso ? parseSelectedDateMeta(createdDateIso).formattedShort : '';
-      const jobStatus = j.status || 'Received';
-      const completedAt = jobStatus === 'Ready' && j.completed_at ? j.completed_at : null;
+      const jobStatus = normalizeServiceStatus(j.status || 'Received');
+      const readyCacheKey = j.id || code;
+      const cachedReadyAt = ReadyTransitionStore.get(garageId, readyCacheKey);
+      let completedAt = null;
+      if (jobStatus === 'Ready') {
+        completedAt = j.completed_at || cachedReadyAt || null;
+        if (completedAt && completedAt !== cachedReadyAt) {
+          ReadyTransitionStore.set(garageId, readyCacheKey, completedAt);
+        }
+      } else if (cachedReadyAt) {
+        ReadyTransitionStore.clear(garageId, readyCacheKey);
+      }
       const completedDateIso = completedAt ? toLocalIsoDate(completedAt) : null;
 
       const mappedJ = {
@@ -2319,8 +2371,18 @@ const TenantDataService = {
       const primaryStaff = assignedStaffObjs[0] || null;
       const createdDateIso = toLocalIsoDate(j.created_at);
       const createdShort = createdDateIso ? parseSelectedDateMeta(createdDateIso).formattedShort : '';
-      const jobStatus = j.status || 'Received';
-      const completedAt = jobStatus === 'Ready' && j.completed_at ? j.completed_at : null;
+      const jobStatus = normalizeServiceStatus(j.status || 'Received');
+      const readyCacheKey = j.id || code;
+      const cachedReadyAt = ReadyTransitionStore.get(garageId, readyCacheKey);
+      let completedAt = null;
+      if (jobStatus === 'Ready') {
+        completedAt = j.completed_at || cachedReadyAt || null;
+        if (completedAt && completedAt !== cachedReadyAt) {
+          ReadyTransitionStore.set(garageId, readyCacheKey, completedAt);
+        }
+      } else if (cachedReadyAt) {
+        ReadyTransitionStore.clear(garageId, readyCacheKey);
+      }
       const completedDateIso = completedAt ? toLocalIsoDate(completedAt) : null;
 
       const mappedJ = {
@@ -2528,10 +2590,27 @@ const TenantDataService = {
           return;
         }
       }
-      const { error } = await client.from('service_jobs').update({
+      const readyCacheKey = job.dbId || job.id;
+      if (job.status === 'Ready') {
+        const readyTs = job.completedAt || new Date().toISOString();
+        job.completedAt = readyTs;
+        job.completedDateIso = toLocalIsoDate(readyTs) || getLocalTodayIso();
+        ReadyTransitionStore.set(AppState.user.garageId, readyCacheKey, readyTs);
+      } else {
+        job.completedAt = null;
+        job.completedDateIso = null;
+        ReadyTransitionStore.clear(AppState.user.garageId, readyCacheKey);
+      }
+      let { error } = await client.from('service_jobs').update({
         status: job.status,
-        completed_at: job.status === 'Ready' ? (job.completedAt || new Date().toISOString()) : null
+        completed_at: job.status === 'Ready' ? job.completedAt : null
       }).eq('id', job.dbId).eq('garage_id', AppState.user.garageId);
+      if (error && String(error.message || '').toLowerCase().includes('completed_at')) {
+        const retryRes = await client.from('service_jobs').update({
+          status: job.status
+        }).eq('id', job.dbId).eq('garage_id', AppState.user.garageId);
+        error = retryRes.error;
+      }
       if (error) {
         if (String(error.message || '').toLowerCase().includes('locked at ready')) {
           job.isBilledLocked = true;
@@ -4118,17 +4197,22 @@ const AppState = {
       return false;
     }
 
-    const prevStatus = job.status;
+    const prevStatus = normalizeServiceStatus(job.status);
     job.status = normalized;
+    const readyStoreGarageId = (this.user && this.user.garageId) || 'demo';
+    const readyStoreKey = job.dbId || job.id;
     if (normalized === 'Ready') {
-      if (prevStatus !== 'Ready' || !job.completedDateIso) {
-        job.completedAt = new Date().toISOString();
-        job.completedDateIso = getLocalTodayIso();
+      if (prevStatus !== 'Ready' || !job.completedAt) {
+        const nowIso = new Date().toISOString();
+        job.completedAt = nowIso;
+        job.completedDateIso = toLocalIsoDate(nowIso) || getLocalTodayIso();
       }
+      ReadyTransitionStore.set(readyStoreGarageId, readyStoreKey, job.completedAt);
       job.expectedDelivery = 'Ready for pickup';
     } else {
       job.completedAt = null;
       job.completedDateIso = null;
+      ReadyTransitionStore.clear(readyStoreGarageId, readyStoreKey);
       if (normalized === 'In-progress' && job.expectedDelivery === 'Ready for pickup') {
         job.expectedDelivery = 'Today, 5:30 PM';
       }
@@ -5949,6 +6033,13 @@ function parseSelectedDateMeta(dateIso = getLocalTodayIso()) {
   };
 }
 
+function normalizeServiceStatus(rawStatus) {
+  const s = String(rawStatus || '').trim().toLowerCase();
+  if (s === 'ready') return 'Ready';
+  if (s === 'in-progress' || s === 'in progress' || s === 'in_progress') return 'In-progress';
+  return 'Received';
+}
+
 function toLocalIsoDate(input) {
   if (!input) return '';
   if (input instanceof Date) {
@@ -5957,10 +6048,12 @@ function toLocalIsoDate(input) {
   }
   const raw = String(input).trim();
   if (!raw) return '';
+  // Date-only YYYY-MM-DD stays exact local calendar date (never UTC-shifted)
   const isoOnly = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (isoOnly) {
     return `${isoOnly[1]}-${isoOnly[2]}-${isoOnly[3]}`;
   }
+  // Display date "DD Mon YYYY"
   const dmyMatch = raw.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})$/);
   if (dmyMatch) {
     const monthNames = {
@@ -5974,7 +6067,16 @@ function toLocalIsoDate(input) {
       return `${dmyMatch[3]}-${String(mNum).padStart(2, '0')}-${String(Number(dmyMatch[1])).padStart(2, '0')}`;
     }
   }
-  const dt = new Date(raw);
+  // Normalize Postgres space-separated timestamps (e.g. "2026-12-12 00:15:00+00") to ISO-8601
+  let parseTarget = raw;
+  const pgMatch = raw.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)(Z|[+-]\d{2}(?::?\d{2})?)?$/i);
+  if (pgMatch) {
+    let tz = pgMatch[3] || '';
+    if (/^[+-]\d{2}$/.test(tz)) tz += ':00';
+    else if (/^[+-]\d{4}$/.test(tz)) tz = `${tz.slice(0, 3)}:${tz.slice(3)}`;
+    parseTarget = `${pgMatch[1]}T${pgMatch[2]}${tz}`;
+  }
+  const dt = new Date(parseTarget);
   if (!isNaN(dt.getTime())) {
     return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   }
@@ -5983,17 +6085,19 @@ function toLocalIsoDate(input) {
 
 function getJobCreatedDateIso(job) {
   if (!job) return '';
-  return toLocalIsoDate(job.createdDateIso || job.createdAt || job.receivedDate);
+  // Prefer authoritative creation timestamp in local timezone; fall back to stored creation date
+  return toLocalIsoDate(job.createdAt || job.createdDateIso || job.receivedDate);
 }
 
 function getJobCompletedDateIso(job) {
-  if (!job || job.status !== 'Ready') return '';
-  return toLocalIsoDate(job.completedDateIso || job.completedAt);
+  if (!job || normalizeServiceStatus(job.status) !== 'Ready') return '';
+  return toLocalIsoDate(job.completedAt || job.completedDateIso);
 }
 
 function computeDashboardServiceMetrics(jobs, targetDateIso = getLocalTodayIso()) {
   const list = Array.isArray(jobs) ? jobs : [];
   const targetIso = toLocalIsoDate(targetDateIso) || getLocalTodayIso();
+  const seenKeys = new Set();
   let todaysServicesCount = 0;
   let pendingServicesCount = 0;
   let completedServicesCount = 0;
@@ -6001,14 +6105,25 @@ function computeDashboardServiceMetrics(jobs, targetDateIso = getLocalTodayIso()
   for (let i = 0; i < list.length; i++) {
     const job = list[i];
     if (!job) continue;
+    const dedupKey = job.dbId || job.id || `__idx_${i}`;
+    if (seenKeys.has(dedupKey)) continue;
+    seenKeys.add(dedupKey);
+
+    const status = normalizeServiceStatus(job.status);
     const createdIso = getJobCreatedDateIso(job);
-    if (createdIso === targetIso) {
+
+    // 1. Today's Services: newly created TODAY regardless of current status
+    if (createdIso && createdIso === targetIso) {
       todaysServicesCount += 1;
-      if (job.status === 'Received' || job.status === 'In-progress') {
-        pendingServicesCount += 1;
-      }
     }
-    if (job.status === 'Ready' && getJobCompletedDateIso(job) === targetIso) {
+
+    // 2. Pending Services: ALL currently Received + In-progress services regardless of creation date
+    if (status === 'Received' || status === 'In-progress') {
+      pendingServicesCount += 1;
+    }
+
+    // 3. Completed Services: entered Ready TODAY and STILL currently Ready (creation date irrelevant)
+    if (status === 'Ready' && getJobCompletedDateIso(job) === targetIso) {
       completedServicesCount += 1;
     }
   }
@@ -6023,6 +6138,7 @@ function computeDashboardServiceMetrics(jobs, targetDateIso = getLocalTodayIso()
 
 function computeOverallServiceCounts(jobs) {
   const list = Array.isArray(jobs) ? jobs : [];
+  const seenKeys = new Set();
   let receivedCount = 0;
   let inProgressCount = 0;
   let readyCount = 0;
@@ -6030,9 +6146,14 @@ function computeOverallServiceCounts(jobs) {
   for (let i = 0; i < list.length; i++) {
     const job = list[i];
     if (!job) continue;
-    if (job.status === 'Received') receivedCount += 1;
-    else if (job.status === 'In-progress') inProgressCount += 1;
-    else if (job.status === 'Ready') readyCount += 1;
+    const dedupKey = job.dbId || job.id || `__idx_${i}`;
+    if (seenKeys.has(dedupKey)) continue;
+    seenKeys.add(dedupKey);
+
+    const status = normalizeServiceStatus(job.status);
+    if (status === 'Received') receivedCount += 1;
+    else if (status === 'In-progress') inProgressCount += 1;
+    else if (status === 'Ready') readyCount += 1;
   }
 
   return {
@@ -8257,7 +8378,7 @@ function renderDashboardPage(container) {
         isDashboardHeader: true
       })}
 
-      <div class="dashboard-row-3" role="region" aria-label="Daily workshop summary">
+      <div class="dashboard-row-3 gf-summary-cards-row" role="region" aria-label="Daily workshop summary">
         <div class="dashboard-stat-card white-summary-card clickable" data-goto-services="All">
           <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.wrench}</span>
           <span class="dashboard-stat-label summary-metric-label">Today's Services</span>
@@ -8265,13 +8386,13 @@ function renderDashboardPage(container) {
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable" data-goto-services="In-progress">
-          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.clock}</span>
+          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.clock}</span>
           <span class="dashboard-stat-label summary-metric-label">Pending Services</span>
           <span class="dashboard-stat-value summary-metric-value" id="metric-pending-services">${String(pendingServicesCount).padStart(2, '0')}</span>
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable" data-goto-services="Ready" id="dashboard-completed-services-card">
-          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.checkCircle}</span>
+          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.checkCircle}</span>
           <span class="dashboard-stat-label summary-metric-label" id="dash-completed-services-label">Completed Services</span>
           <span class="dashboard-stat-value summary-metric-value" id="metric-completed-services">${String(completedServicesCount).padStart(2, '0')}</span>
         </div>
@@ -10226,7 +10347,7 @@ function renderServicesPage(container) {
         subtitle: 'Track every vehicle, from arrival to delivery'
       })}
 
-      <div class="dashboard-row-3">
+      <div class="dashboard-row-3 gf-summary-cards-row">
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Received' ? 'active-card-outline' : ''}" data-status-pill="Received">
           <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.hourglass}</span>
           <span class="dashboard-stat-label summary-metric-label">Received</span>
@@ -10234,13 +10355,13 @@ function renderServicesPage(container) {
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'In-progress' ? 'active-card-outline' : ''}" data-status-pill="In-progress">
-          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.clock}</span>
+          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.clock}</span>
           <span class="dashboard-stat-label summary-metric-label">In-progress</span>
           <span class="dashboard-stat-value summary-metric-value" id="services-count-inprogress">${pad2(inProgressCount)}</span>
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Ready' ? 'active-card-outline' : ''}" data-status-pill="Ready">
-          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.check}</span>
+          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.check}</span>
           <span class="dashboard-stat-label summary-metric-label">Ready</span>
           <span class="dashboard-stat-value summary-metric-value" id="services-count-ready">${pad2(readyCount)}</span>
         </div>
@@ -11281,20 +11402,22 @@ function renderStaffProfilePage(container, params = {}) {
       </section>
 
       <div class="dashboard-row-3">
-        <div class="dashboard-stat-card white-summary-card">
-          <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.car}</span>
-          <span class="dashboard-stat-label summary-metric-label">Active Jobs</span>
-          <span class="dashboard-stat-value summary-metric-value">${activeJobsCount}</span>
+        <div class="dashboard-stat-card">
+          <span class="dashboard-stat-icon blue">${ICONS.car}</span>
+          <span class="dashboard-stat-label">Active Jobs</span>
+          <span class="dashboard-stat-value">${activeJobsCount}</span>
         </div>
-        <div class="dashboard-stat-card white-summary-card">
-          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.check}</span>
-          <span class="dashboard-stat-label summary-metric-label">Completed Jobs</span>
-          <span class="dashboard-stat-value summary-metric-value">${completedJobsCount}</span>
+
+        <div class="dashboard-stat-card">
+          <span class="dashboard-stat-icon green">${ICONS.check}</span>
+          <span class="dashboard-stat-label">Completed Jobs</span>
+          <span class="dashboard-stat-value">${completedJobsCount}</span>
         </div>
-        <div class="dashboard-stat-card white-summary-card">
-          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.fileText}</span>
-          <span class="dashboard-stat-label summary-metric-label">Total Assigned</span>
-          <span class="dashboard-stat-value summary-metric-value">${totalAssignedCount}</span>
+
+        <div class="dashboard-stat-card">
+          <span class="dashboard-stat-icon blue">${ICONS.fileText}</span>
+          <span class="dashboard-stat-label">Total Assigned</span>
+          <span class="dashboard-stat-value">${totalAssignedCount}</span>
         </div>
       </div>
 
