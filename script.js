@@ -2158,10 +2158,13 @@ const TenantDataService = {
     const paysByInv = new Map();
     ((invPayRes && Array.isArray(invPayRes.data)) ? invPayRes.data : []).forEach((p, idx) => {
       if (!paysByInv.has(p.invoice_id)) paysByInv.set(p.invoice_id, []);
+      const paidIso = p.paid_at ? toLocalIsoDate(p.paid_at) : '';
       paysByInv.get(p.invoice_id).push({
         id: `PAY-${idx + 1}`,
         dbId: p.id,
-        date: p.paid_at ? parseSelectedDateMeta(String(p.paid_at).slice(0, 10)).formattedShort : '',
+        date: paidIso ? parseSelectedDateMeta(paidIso).formattedShort : '',
+        dateIso: paidIso,
+        paidAt: p.paid_at || null,
         amount: Number(p.amount) || 0,
         method: p.payment_method || 'Cash',
         reference: p.reference_note || '',
@@ -4650,13 +4653,16 @@ const AppState = {
     const fullVehicleModel = vehicle ? `${vehicle.brand} ${vehicle.model}`.trim() : payload.vehicleModel || 'Vehicle';
     const vehicleReg = vehicle ? vehicle.regNumber : payload.vehicleNumber || customer.vehicleNumber;
 
+    const billDateIso = toLocalIsoDate(payload.date) || getLocalTodayIso();
+    const nowIso = new Date().toISOString();
     const payments = [];
     if (receivedAmount > 0) {
       payments.push({
         id: `PAY-${Date.now().toString().slice(-4)}`,
-        date: payload.date || parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
-      dateIso: getLocalTodayIso(),
-      createdAt: new Date().toISOString(),
+        date: payload.date || parseSelectedDateMeta(billDateIso).formattedShort,
+        dateIso: billDateIso,
+        paidAt: nowIso,
+        createdAt: nowIso,
         amount: receivedAmount,
         method: payload.paymentMethod || 'Cash',
         reference: '',
@@ -4683,7 +4689,9 @@ const AppState = {
       vehicleDisplayModel: fullVehicleModel,
       vehicleType: vehicle ? vehicle.type : customer.vehicleType,
       jobId: payload.jobId || customer.currentJobId || '',
-      date: payload.date || parseSelectedDateMeta(getLocalTodayIso()).formattedLong,
+      date: payload.date || parseSelectedDateMeta(billDateIso).formattedLong,
+      dateIso: billDateIso,
+      createdAt: nowIso,
       discount,
       items: cleanItems,
       payments
@@ -4899,9 +4907,14 @@ const AppState = {
       };
     }
 
+    const payDateIso = toLocalIsoDate(paymentPayload.date) || getLocalTodayIso();
+    const nowIso = new Date().toISOString();
     const newPayment = {
       id: 'PAY-' + (500 + invoice.payments.length + Math.floor(Math.random() * 900)),
-      date: paymentPayload.date || parseSelectedDateMeta(getLocalTodayIso()).formattedShort,
+      date: paymentPayload.date || parseSelectedDateMeta(payDateIso).formattedShort,
+      dateIso: payDateIso,
+      paidAt: nowIso,
+      createdAt: nowIso,
       amount,
       method: paymentPayload.method || 'Cash',
       reference: paymentPayload.reference || '',
@@ -5810,6 +5823,9 @@ const Router = {
   },
 
   navigate(routeName, params = {}) {
+    if (routeName === 'settings') {
+      routeName = 'dashboard';
+    }
     // Guard protected routes when not signed in (allow 'login' and 'staff-account-setup')
     if (!AppState.user && routeName !== 'login' && routeName !== 'staff-account-setup' && routeName !== 'owner-account-setup' && routeName !== 'reset-password') {
       if (SUPERADMIN_ROUTES.includes(routeName)) {
@@ -6081,6 +6097,109 @@ function toLocalIsoDate(input) {
     return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   }
   return '';
+}
+
+function getPaymentDateIso(payment) {
+  if (!payment || typeof payment !== 'object') return '';
+  return (
+    toLocalIsoDate(payment.dateIso) ||
+    toLocalIsoDate(payment.paidAt) ||
+    toLocalIsoDate(payment.paid_at) ||
+    toLocalIsoDate(payment.createdAt) ||
+    toLocalIsoDate(payment.created_at) ||
+    toLocalIsoDate(payment.date) ||
+    ''
+  );
+}
+
+/**
+ * Cash/collected revenue calculation engine (Today's Revenue, Monthly Revenue, Total Revenue).
+ * - Deduplicates invoices by (dbId || id) and payment records by (dbId || invoiceKey::paymentId).
+ * - Skips deleted or cancelled invoices and non-positive payment records.
+ * - Attributes every valid payment event to its actual local payment transaction date
+ *   (never substituting the invoice's original creation date for a later payment).
+ * - Monthly Revenue matches exact calendar month YYYY-MM (automatically respects 28/29/30/31-day
+ *   months, leap years, and year rollovers).
+ * - Total Revenue is cumulative all-time across all valid recorded payments and never resets.
+ */
+function computeRevenueMetrics(invoices, referenceDateIso = getLocalTodayIso()) {
+  const refIso = toLocalIsoDate(referenceDateIso) || getLocalTodayIso();
+  const refMonthPrefix = refIso.slice(0, 7);
+
+  let todayRevenue = 0;
+  let monthlyRevenue = 0;
+  let totalRevenue = 0;
+
+  const seenInvoiceKeys = new Set();
+  const seenPaymentKeys = new Set();
+
+  (Array.isArray(invoices) ? invoices : []).forEach((inv, invIdx) => {
+    if (!inv || inv.deleted) return;
+    const statusLower = String(inv.status || '').trim().toLowerCase();
+    if (statusLower === 'cancelled' || statusLower === 'void' || statusLower === 'deleted') return;
+
+    const invKey = inv.dbId ? `db:${inv.dbId}` : (inv.id ? `id:${inv.id}` : `idx:${invIdx}`);
+    if (seenInvoiceKeys.has(invKey)) return;
+    seenInvoiceKeys.add(invKey);
+
+    const payments = Array.isArray(inv.payments) ? inv.payments : [];
+    payments.forEach((p, pIdx) => {
+      if (!p || p.deleted) return;
+      const amount = Number(p.amount);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+
+      const payKey = p.dbId
+        ? `paydb:${p.dbId}`
+        : `${invKey}::${p.id ? `payid:${p.id}` : `payidx:${pIdx}`}`;
+      if (seenPaymentKeys.has(payKey)) return;
+      seenPaymentKeys.add(payKey);
+
+      totalRevenue += amount;
+
+      const payDateIso = getPaymentDateIso(p);
+      if (payDateIso) {
+        if (payDateIso === refIso) {
+          todayRevenue += amount;
+        }
+        if (payDateIso.slice(0, 7) === refMonthPrefix) {
+          monthlyRevenue += amount;
+        }
+      }
+    });
+  });
+
+  return {
+    todayRevenue,
+    monthlyRevenue,
+    totalRevenue,
+    referenceDateIso: refIso,
+    referenceMonth: refMonthPrefix
+  };
+}
+
+function ensureRevenueRolloverWatcher() {
+  if (typeof window === 'undefined' || window.__gfDailyRevenueWatcherBound) return;
+  window.__gfDailyRevenueWatcherBound = true;
+  window.__gfLastKnownTodayIso = getLocalTodayIso();
+  const checkDailyRollover = () => {
+    const currentIso = getLocalTodayIso();
+    if (currentIso !== window.__gfLastKnownTodayIso) {
+      window.__gfLastKnownTodayIso = currentIso;
+      if (AppState.data && AppState.data.businessProfile && !AppState.data.businessProfile.calendarDateFilterActive) {
+        AppState.data.businessProfile.selectedDateIso = currentIso;
+        AppState.data.businessProfile.selectedDateFormatted = parseSelectedDateMeta(currentIso).formattedShort;
+      }
+      if (AppState.user && (AppState.currentRoute === 'dashboard' || AppState.currentRoute === 'payments')) {
+        Router.renderCurrent();
+      }
+    }
+  };
+  setInterval(checkDailyRollover, 60 * 1000);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkDailyRollover();
+    });
+  }
 }
 
 function getJobCreatedDateIso(job) {
@@ -8335,30 +8454,8 @@ function renderDashboardPage(container) {
         return sum + calculateInvoiceSummary(inv).total;
       }, 0);
 
-  // Automatic daily rollover watcher: refreshes Home Dashboard automatically when a new day starts
-  if (typeof window !== 'undefined' && !window.__gfDailyRevenueWatcherBound) {
-    window.__gfDailyRevenueWatcherBound = true;
-    window.__gfLastKnownTodayIso = todayIso;
-    const checkDailyRollover = () => {
-      const currentIso = getLocalTodayIso();
-      if (currentIso !== window.__gfLastKnownTodayIso) {
-        window.__gfLastKnownTodayIso = currentIso;
-        if (AppState.data && AppState.data.businessProfile && !AppState.data.businessProfile.calendarDateFilterActive) {
-          AppState.data.businessProfile.selectedDateIso = currentIso;
-          AppState.data.businessProfile.selectedDateFormatted = parseSelectedDateMeta(currentIso).formattedShort;
-        }
-        if (AppState.user && AppState.currentRoute === 'dashboard') {
-          Router.renderCurrent();
-        }
-      }
-    };
-    setInterval(checkDailyRollover, 60 * 1000);
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') checkDailyRollover();
-      });
-    }
-  }
+  // Automatic daily & monthly rollover watcher: refreshes Dashboard & Payments on date change
+  ensureRevenueRolloverWatcher();
 
   const revenueLabel = isCustomDateSelected ? 'Selected Revenue' : "Today's Revenue";
   const dateContextLabel = isCustomDateSelected
@@ -14152,9 +14249,8 @@ function renderPaymentsPage(container) {
     summary: calculateInvoiceSummary(inv)
   }));
 
-  const totalBilled = enrichedInvoices.reduce((acc, x) => acc + x.summary.total, 0);
-  const totalCollected = enrichedInvoices.reduce((acc, x) => acc + x.summary.paid, 0);
-  const totalPending = enrichedInvoices.reduce((acc, x) => acc + x.summary.balance, 0);
+  ensureRevenueRolloverWatcher();
+  const revenueMetrics = computeRevenueMetrics(invoices, getLocalTodayIso());
 
   const filteredInvoices = enrichedInvoices.filter(({ invoice, summary }) => {
     const matchesStatus = activeStatus === 'All' || summary.status === activeStatus;
@@ -14176,38 +14272,23 @@ function renderPaymentsPage(container) {
         subtitle: 'Track collections, invoices and pending bills'
       })}
 
-      <div class="dashboard-row-3" role="region" aria-label="Payment summary cards">
-        <div
-          class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'All' ? 'active-card-outline' : ''}"
-          data-payment-filter="All"
-          role="button"
-          tabindex="0"
-        >
-          <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.fileText}</span>
-          <span class="dashboard-stat-label summary-metric-label">Total Billed</span>
-          <span class="dashboard-stat-value summary-metric-value" id="pay-metric-billed">${formatCurrency(totalBilled)}</span>
+      <div class="dashboard-row-3 gf-summary-cards-row" role="region" aria-label="Revenue summary cards">
+        <div class="dashboard-stat-card white-summary-card" id="pay-card-today-revenue">
+          <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.cash}</span>
+          <span class="dashboard-stat-label summary-metric-label">Today's Revenue</span>
+          <span class="dashboard-stat-value summary-metric-value gf-revenue-value" id="pay-metric-today-revenue">${formatCurrency(revenueMetrics.todayRevenue)}</span>
         </div>
 
-        <div
-          class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Paid' ? 'active-card-outline' : ''}"
-          data-payment-filter="Paid"
-          role="button"
-          tabindex="0"
-        >
-          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.check}</span>
-          <span class="dashboard-stat-label summary-metric-label">Received</span>
-          <span class="dashboard-stat-value summary-metric-value" id="pay-metric-received">${formatCurrency(totalCollected)}</span>
+        <div class="dashboard-stat-card white-summary-card" id="pay-card-monthly-revenue">
+          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.calendar}</span>
+          <span class="dashboard-stat-label summary-metric-label">Monthly Revenue</span>
+          <span class="dashboard-stat-value summary-metric-value gf-revenue-value" id="pay-metric-monthly-revenue">${formatCurrency(revenueMetrics.monthlyRevenue)}</span>
         </div>
 
-        <div
-          class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Unpaid' || activeStatus === 'Partially Paid' ? 'active-card-outline' : ''}"
-          data-payment-filter="Unpaid"
-          role="button"
-          tabindex="0"
-        >
-          <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.clock}</span>
-          <span class="dashboard-stat-label summary-metric-label">Pending</span>
-          <span class="dashboard-stat-value summary-metric-value" id="pay-metric-pending">${formatCurrency(totalPending)}</span>
+        <div class="dashboard-stat-card white-summary-card" id="pay-card-total-revenue">
+          <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.wallet}</span>
+          <span class="dashboard-stat-label summary-metric-label">Total Revenue</span>
+          <span class="dashboard-stat-value summary-metric-value gf-revenue-value" id="pay-metric-total-revenue">${formatCurrency(revenueMetrics.totalRevenue)}</span>
         </div>
       </div>
 
@@ -14494,7 +14575,6 @@ function bindPaymentsEvents(container) {
 }
 
 // GarageFlow — Payment Reminders Screen (WhatsApp Pending Payment Follow-Ups)
-let paymentRemindersFilter = 'all'; // 'all' | 'partial'
 let paymentRemindersQuery = '';
 
 function computePendingReminderRows(invoices, customers) {
@@ -14906,14 +14986,13 @@ function renderPaymentRemindersPage(container) {
 
   const q = String(paymentRemindersQuery || '').trim().toLowerCase();
   const filteredRows = allPendingRows.filter((row) => {
-    const matchesFilter = paymentRemindersFilter === 'all' || row.isPartiallyPaid;
-    const matchesQuery =
+    return (
       !q ||
       row.customerName.toLowerCase().includes(q) ||
       row.vehicleNumber.toLowerCase().includes(q) ||
       row.vehicleBrandModel.toLowerCase().includes(q) ||
-      row.invoiceId.toLowerCase().includes(q);
-    return matchesFilter && matchesQuery;
+      row.invoiceId.toLowerCase().includes(q)
+    );
   });
 
   const waGreenSvg = `
@@ -14958,23 +15037,6 @@ function renderPaymentRemindersPage(container) {
         />
       </div>
 
-      <div class="pr-filter-pills" role="tablist" aria-label="Pending payment filters">
-        <button
-          type="button"
-          class="pr-pill-btn ${paymentRemindersFilter === 'all' ? 'active' : ''}"
-          data-pr-filter="all"
-        >
-          All Pending
-        </button>
-        <button
-          type="button"
-          class="pr-pill-btn ${paymentRemindersFilter === 'partial' ? 'active' : ''}"
-          data-pr-filter="partial"
-        >
-          Partially Paid
-        </button>
-      </div>
-
       <div style="margin-bottom:12px;">
         <h2 style="font-size:1.35rem; font-weight:600; color:#0f172a; line-height:1.25; margin-bottom:4px;">Pending Payments</h2>
         <p style="font-size:0.8125rem; color:#475569; font-weight:400;">Select a customer to send a WhatsApp reminder.</p>
@@ -15000,7 +15062,7 @@ function renderPaymentRemindersPage(container) {
                   </span>
                   <span class="pr-card-amount-col">
                     <span class="pr-card-amount">${escapeHtml(formatCurrency(row.pendingAmount))}</span>
-                    ${row.isPartiallyPaid ? renderStatusBadge('Partially Paid') : `<span class="pr-status-pill">${escapeHtml(row.statusLabel)}</span>`}
+                    ${row.isPartiallyPaid ? '' : `<span class="pr-status-pill">${escapeHtml(row.statusLabel)}</span>`}
                   </span>
                   <span class="pr-card-actions">
                     ${waGreenSvg}
@@ -15032,217 +15094,10 @@ function renderPaymentRemindersPage(container) {
     });
   }
 
-  container.querySelectorAll('[data-pr-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      paymentRemindersFilter = btn.getAttribute('data-pr-filter');
-      renderPaymentRemindersPage(container);
-    });
-  });
-
   container.querySelectorAll('[data-pr-row-idx]').forEach((cardBtn) => {
     cardBtn.addEventListener('click', () => {
       const row = filteredRows[Number(cardBtn.getAttribute('data-pr-row-idx'))];
       if (row) openPaymentReminderChoiceModal(row);
-    });
-  });
-}
-
-// GarageFlow — IMAGE 8: Admin Settings Screen (js/pages/settings.js)
-// Implements Section 12 & Image 8 with EXACTLY three sections:
-// 1. BUSINESS CONFIGURATION: Business Profile & WhatsApp Integration
-// 2. HELP & SUPPORT: Contact Super Admin & Send Feedback (Opens blank Gmail directly)
-// 3. OTHER: Logout (Opens centered Logout Confirmation Popup — Image 11)
-function renderSettingsPage(container) {
-
-  container.innerHTML = `
-    <div class="page-container">
-      <header class="subpage-header">
-        <div class="subpage-header-left">
-          <button
-            type="button"
-            class="back-btn"
-            id="settings-back-btn"
-            aria-label="Back to Home"
-          >
-            ${ICONS.chevronLeft}
-          </button>
-          <div>
-            <h1 class="page-title">Settings</h1>
-            <p class="page-subtitle">Manage your garage preferences</p>
-          </div>
-        </div>
-      </header>
-
-      <div class="settings-section-label">BUSINESS CONFIGURATION</div>
-      <div class="settings-group-card">
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-business-profile-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box blue">${ICONS.storefront}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                Business Profile
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Manage your garage information
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-invoice-payment-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box blue">${ICONS.fileText}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                Invoice &amp; Payment Settings
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Manage invoice and payment preferences
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-notifications-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box blue">${ICONS.bell}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                Notifications
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Manage service and payment alerts
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-      </div>
-
-      <div class="settings-section-label">HELP & SUPPORT</div>
-      <div class="settings-group-card">
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-contact-superadmin-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box blue">${ICONS.headset}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                Contact Super Admin
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Get help with your GarageFlow account
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-send-feedback-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box blue">${ICONS.messageDots}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-text);">
-                Send Feedback
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Share your suggestions and ideas
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-      </div>
-
-      <div class="settings-section-label">OTHER</div>
-      <div class="settings-group-card">
-        <button
-          type="button"
-          class="settings-row-item"
-          id="settings-logout-btn"
-        >
-          <div class="settings-row-left">
-            <span class="settings-icon-box red">${ICONS.logout}</span>
-            <div style="min-width:0;">
-              <div style="font-size:var(--text-base); font-weight:800; color:var(--color-danger);">
-                Logout
-              </div>
-              <div style="font-size:var(--text-xs); color:var(--color-muted); margin-top:2px;">
-                Sign out from your garage account
-              </div>
-            </div>
-          </div>
-          <span class="text-muted">${ICONS.chevronRight}</span>
-        </button>
-      </div>
-    </div>
-  `;
-
-  bindSettingsEvents(container);
-}
-
-function bindSettingsEvents(container) {
-  container.querySelector('#settings-back-btn').addEventListener('click', () => {
-    Router.navigate('dashboard');
-  });
-
-  // 1. Business Profile -> Image 9
-  container.querySelector('#settings-business-profile-btn').addEventListener('click', () => {
-    Router.navigate('business-profile');
-  });
-
-  // 2B. Invoice & Payment Settings -> Image 5 (1000204008.jpg)
-  const invSettingsBtn = container.querySelector('#settings-invoice-payment-btn');
-  if (invSettingsBtn) {
-    invSettingsBtn.addEventListener('click', () => {
-      Router.navigate('invoice-settings');
-    });
-  }
-
-  // 2C. Notifications -> cb97c892.jpeg
-  const notifSettingsBtn = container.querySelector('#settings-notifications-btn');
-  if (notifSettingsBtn) {
-    notifSettingsBtn.addEventListener('click', () => {
-      Router.navigate('notification-settings');
-    });
-  }
-
-  // 3. Contact Super Admin -> Opens blank Gmail compose directly
-  container.querySelector('#settings-contact-superadmin-btn').addEventListener('click', () => {
-    openBlankGmailCompose('');
-  });
-
-  // 4. Send Feedback -> Opens blank Gmail compose directly
-  container.querySelector('#settings-send-feedback-btn').addEventListener('click', () => {
-    openBlankGmailCompose('');
-  });
-
-  // 5. Logout -> Opens centered Logout Confirmation Popup (Image 11)
-  container.querySelector('#settings-logout-btn').addEventListener('click', () => {
-    Modal.openLogoutConfirmation(() => {
-      AppState.logout();
-      showToast('Signed out of your GarageFlow account.');
-      Router.navigate('login');
     });
   });
 }
@@ -15497,7 +15352,7 @@ function renderBusinessProfilePage(container) {
 
 function bindBusinessProfileEvents(container) {
   container.querySelector('#bp-back-btn').addEventListener('click', () => {
-    Router.navigate('settings');
+    Router.navigate('dashboard');
   });
 
   container.querySelectorAll('[data-focus-input]').forEach((btn) => {
@@ -16823,7 +16678,7 @@ function renderInvoiceSettingsPage(container) {
 
 function bindInvoiceSettingsEvents(container) {
   container.querySelector('#inv-settings-back-btn').addEventListener('click', () => {
-    Router.navigate('settings');
+    Router.navigate('dashboard');
   });
 
   // Upload Logo
@@ -17273,7 +17128,7 @@ function renderNotificationSettingsPage(container) {
 
 function bindNotificationSettingsEvents(container) {
   container.querySelector('#notif-settings-back-btn').addEventListener('click', () => {
-    Router.navigate('settings');
+    Router.navigate('dashboard');
   });
 
   const notif = AppState.data.notificationSettings || INITIAL_DATA.notificationSettings;
@@ -18563,7 +18418,6 @@ Router.register('payments', (params) => mountShell(renderPaymentsPage, params));
 Router.register('payment-reminders', (params) => mountShell(renderPaymentRemindersPage, params));
 Router.register('create-bill', (params) => mountShell(renderCreateBillPage, params));
 Router.register('invoice-preview', (params) => mountShell(renderInvoicePreviewPage, params));
-Router.register('settings', (params) => mountShell(renderSettingsPage, params));
 Router.register('business-profile', (params) => mountShell(renderBusinessProfilePage, params));
 Router.register('invoice-settings', (params) => mountShell(renderInvoiceSettingsPage, params));
 Router.register('notification-settings', (params) => mountShell(renderNotificationSettingsPage, params));
@@ -19066,7 +18920,7 @@ document.addEventListener('click', (e) => {
   }
 
   if (action === 'open-settings') {
-    // Section 5: Settings icon opens Superadmin Settings for Superadmin, Admin Settings for Admin, Logout for Staff
+    // Superadmin opens Superadmin Settings, Staff opens Logout confirmation, Admin opens Side Drawer
     if (AppState.user && AppState.user.role === 'superadmin') {
       Router.navigate('superadmin-settings');
     } else if (AppState.user && AppState.user.role === 'staff') {
@@ -19076,7 +18930,7 @@ document.addEventListener('click', (e) => {
         Router.navigate('login');
       });
     } else {
-      Router.navigate('settings');
+      openHamburgerDrawer();
     }
   } else if (action === 'logout') {
     Modal.openLogoutConfirmation(() => {
@@ -19230,6 +19084,8 @@ window.GarageFlow = {
   generateInvoiceA4PdfBlob,
   generateInvoiceImageBlob,
   calculateInvoiceSummary,
+  getPaymentDateIso,
+  computeRevenueMetrics,
   buildOfficialA4InvoiceHtml,
   generateOfficialInvoicePng,
   generateOfficialInvoiceA4PdfBlob

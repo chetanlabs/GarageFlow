@@ -6968,3 +6968,22 @@ small {
     font-size: 19px !important;
   }
 }
+
+/* Responsive currency value sizing for Payments revenue summary cards */
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+  font-size: clamp(14px, 4.1vw, 21px) !important;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+@media (min-width: 769px) {
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 379px) {
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+    font-size: clamp(12.5px, 3.8vw, 17px) !important;
+  }
+}
