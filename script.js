@@ -10447,19 +10447,19 @@ function renderServicesPage(container) {
       <div class="dashboard-row-3 gf-summary-cards-row">
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Received' ? 'active-card-outline' : ''}" data-status-pill="Received">
           <span class="dashboard-stat-icon summary-icon-badge blue">${ICONS.hourglass}</span>
-          <span class="dashboard-stat-label summary-metric-label">Received</span>
+          <span class="dashboard-stat-label summary-metric-label">Received<br />Services</span>
           <span class="dashboard-stat-value summary-metric-value" id="services-count-received">${pad2(receivedCount)}</span>
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'In-progress' ? 'active-card-outline' : ''}" data-status-pill="In-progress">
           <span class="dashboard-stat-icon summary-icon-badge orange">${ICONS.clock}</span>
-          <span class="dashboard-stat-label summary-metric-label">In-progress</span>
+          <span class="dashboard-stat-label summary-metric-label">In-Progress<br />Services</span>
           <span class="dashboard-stat-value summary-metric-value" id="services-count-inprogress">${pad2(inProgressCount)}</span>
         </div>
 
         <div class="dashboard-stat-card white-summary-card clickable ${activeStatus === 'Ready' ? 'active-card-outline' : ''}" data-status-pill="Ready">
           <span class="dashboard-stat-icon summary-icon-badge green">${ICONS.check}</span>
-          <span class="dashboard-stat-label summary-metric-label">Ready</span>
+          <span class="dashboard-stat-label summary-metric-label">Ready<br />Services</span>
           <span class="dashboard-stat-value summary-metric-value" id="services-count-ready">${pad2(readyCount)}</span>
         </div>
       </div>
