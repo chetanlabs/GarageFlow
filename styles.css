@@ -6889,10 +6889,12 @@ small {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
-  font-size: 22px !important;
+  font-size: clamp(14px, 4.1vw, 21px) !important;
   font-weight: 700 !important;
   color: #0f172a !important;
   line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  word-break: keep-all !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
@@ -6934,7 +6936,7 @@ small {
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
   .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
-    font-size: 26px !important;
+    font-size: 24px !important;
   }
 }
 
@@ -6965,7 +6967,7 @@ small {
 
   .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
   .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
-    font-size: 19px !important;
+    font-size: clamp(12.5px, 3.8vw, 17px) !important;
   }
 }
 
