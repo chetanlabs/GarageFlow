@@ -10024,6 +10024,40 @@ function renderNewServiceVisitPage(container, params = {}) {
   }
 
   const selectedCustomer = AppState.getCustomerById(visitState.selectedCustomerId);
+  if (!selectedCustomer) {
+    container.innerHTML = `
+      <div class="page-container">
+        <header class="subpage-header">
+          <div class="subpage-header-left">
+            <button type="button" class="back-btn" id="new-srv-back-btn" aria-label="Back to Service Tracking">
+              ${ICONS.chevronLeft}
+            </button>
+            <div>
+              <h1 class="page-title">New Service Visit</h1>
+              <p class="page-subtitle">Create a service record for a vehicle</p>
+            </div>
+          </div>
+        </header>
+        <section class="card staff-empty-card">
+          <div class="staff-empty-icon">${ICONS.userPlus}</div>
+          <h2 class="section-title" style="margin:0;">Add a Customer First</h2>
+          <p class="page-subtitle" style="max-width:320px; margin:0;">
+            No customers are registered yet. Add a customer and their vehicle to start a new service visit.
+          </p>
+          <button type="button" class="btn btn-primary btn-pill" id="empty-visit-add-customer-btn" style="margin-top:6px;">
+            ${ICONS.plus}
+            <span>Add New Customer</span>
+          </button>
+        </section>
+      </div>
+    `;
+    const backBtn = container.querySelector('#new-srv-back-btn');
+    if (backBtn) backBtn.addEventListener('click', () => Router.navigate('services'));
+    const addBtn = container.querySelector('#empty-visit-add-customer-btn');
+    if (addBtn) addBtn.addEventListener('click', () => Router.navigate('add-customer', { returnTo: 'new-service' }));
+    return;
+  }
+
   const selectedVehicle =
     selectedCustomer.vehicles.find((v) => v.id === visitState.selectedVehicleId) ||
     selectedCustomer.vehicles[0];

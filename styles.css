@@ -7141,3 +7141,24 @@ small {
     font-size: 0.875rem;
   }
 }
+
+/* Empty-state card when creating a New Service Visit with 0 customers */
+.staff-empty-card {
+  text-align: center;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.staff-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
