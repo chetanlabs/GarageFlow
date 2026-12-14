@@ -6989,3 +6989,17 @@ small {
     font-size: clamp(12.5px, 3.8vw, 17px) !important;
   }
 }
+
+/* Liquid Glass effect for Customers & Vehicles count pills (inspired by info banner) */
+.customer-counts-row .count-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(238, 245, 255, 0.62) 100%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1px solid rgba(207, 224, 252, 0.95) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 4px 14px rgba(37, 99, 235, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  padding: 0.62rem 0.85rem !important;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease !important;
+}

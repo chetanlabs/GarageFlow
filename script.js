@@ -3952,7 +3952,7 @@ const AppState = {
         return {
           ok: false,
           field: 'password',
-          error: error && /invalid login credentials/i.test(error.message || '') ? 'Invalid login credentials. Ensure this Superadmin user is created & confirmed in Supabase Dashboard → Authentication → Users.' : (error ? error.message : 'Invalid Superadmin email or password.')
+          error: 'Invalid credentials.'
         };
       }
 
@@ -3967,8 +3967,8 @@ const AppState = {
         }
         return {
           ok: false,
-          field: 'email',
-          error: roleCheck.reason || 'Access denied: This account is not authorized as Superadmin.'
+          field: 'password',
+          error: 'Invalid credentials.'
         };
       }
 
@@ -3986,7 +3986,7 @@ const AppState = {
       return {
         ok: false,
         field: 'password',
-        error: `Authentication error: ${err && err.message ? err.message : 'Unable to reach Supabase Auth.'}`
+        error: 'Invalid credentials.'
       };
     }
   },
@@ -8056,7 +8056,9 @@ function renderLoginPage(container) {
           <div id="login-password-error" class="form-error-msg" hidden></div>
         </div>
 
-        <div class="login-forgot-row" style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
+        ${
+          selectedRole !== 'superadmin'
+            ? `<div class="login-forgot-row" style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
           <button
             type="button"
             id="forgot-password-btn"
@@ -8064,7 +8066,9 @@ function renderLoginPage(container) {
           >
             Forgot password?
           </button>
-        </div>
+        </div>`
+            : ''
+        }
 
         <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block login-submit-btn">
           <span>${
