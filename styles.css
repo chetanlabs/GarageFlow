@@ -7003,3 +7003,141 @@ small {
   padding: 0.62rem 0.85rem !important;
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease !important;
 }
+
+/* ============================================================================
+   GarageFlow — Live Preview! Button & Disclaimer Popup
+   ============================================================================ */
+.login-live-preview-btn {
+  height: clamp(32px, 4.5vh, 40px);
+  min-height: 32px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: clamp(4px, 0.8vh, 8px);
+  padding: 0.3rem 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 245, 255, 0.95) 100%);
+  color: #1d4ed8;
+  border: 1.5px solid #bfdbfe;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-live-preview-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+.login-live-preview-btn:active {
+  transform: scale(0.985);
+}
+
+.lp-disclaimer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 4px 2px 2px;
+}
+
+.lp-disclaimer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.lp-disclaimer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.lp-bullet-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.lp-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.lp-btn-cancel,
+.lp-btn-continue {
+  height: 46px;
+  min-height: 46px;
+  width: 100%;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+.lp-btn-cancel {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.lp-btn-cancel:hover {
+  background: #e2e8f0;
+}
+
+.lp-btn-continue {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid transparent;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.lp-btn-continue:hover {
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36);
+}
+
+.lp-btn-cancel:active,
+.lp-btn-continue:active {
+  transform: scale(0.98);
+}
+
+.lp-btn-cancel:disabled,
+.lp-btn-continue:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+  .lp-disclaimer-item {
+    font-size: 0.875rem;
+  }
+
+  .lp-modal-actions {
+    gap: 8px;
+  }
+
+  .lp-btn-cancel,
+  .lp-btn-continue {
+    height: 42px;
+    min-height: 42px;
+    font-size: 0.875rem;
+  }
+}

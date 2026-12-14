@@ -7922,6 +7922,127 @@ function openStaffRegistrationModal(onRegistered) {
   });
 }
 
+let livePreviewAuthInProgress = false;
+
+function startLivePreviewSession(targetRole) {
+  if (livePreviewAuthInProgress) return false;
+  if (targetRole !== 'admin' && targetRole !== 'staff') {
+    showToast('Live Preview is only available for Owner and Staff roles.', 'warning');
+    return false;
+  }
+
+  const demoAccount = targetRole === 'admin' ? DEMO_CREDENTIALS.admin : DEMO_CREDENTIALS.staff;
+  if (!demoAccount || !demoAccount.email || !demoAccount.password) {
+    showToast('Demo workspace configuration is unavailable.', 'danger');
+    return false;
+  }
+
+  livePreviewAuthInProgress = true;
+  try {
+    // Programmatically execute the exact existing client-side demo login flow
+    const result = AppState.login(targetRole, demoAccount.email, demoAccount.password);
+    if (!result || !result.ok || !AppState.user) {
+      if (AppState.user) AppState.logout();
+      showToast((result && result.error) || 'Unable to start Live Preview. Please try again.', 'danger');
+      return false;
+    }
+
+    // Strict role & landing-route verification (never bypass existing role guards)
+    if (AppState.user.role !== targetRole || !routes || typeof routes['dashboard'] !== 'function') {
+      AppState.logout();
+      showToast('Live Preview workspace could not be initialized safely.', 'danger');
+      return false;
+    }
+
+    postSetupSuccessMessage = '';
+    if (typeof viewportCleanup === 'function') {
+      viewportCleanup();
+      viewportCleanup = null;
+    }
+
+    SessionManager.startAuthenticatedLifecycle(AppState.user);
+    SessionManager.recordGenuineActivity(true);
+
+    const roleDisplay = AppState.user.role === 'admin' ? 'Owner' : 'Staff';
+    showToast(`Signed in as ${roleDisplay}`);
+    Router.navigate('dashboard');
+    return true;
+  } catch (err) {
+    try {
+      if (AppState.user) AppState.logout();
+    } catch (cleanupErr) {
+      // Ignore cleanup errors
+    }
+    showToast('Unable to start Live Preview. Please try again.', 'danger');
+    return false;
+  } finally {
+    livePreviewAuthInProgress = false;
+  }
+}
+
+function openLivePreviewDisclaimerModal(roleAtTrigger) {
+  if (livePreviewAuthInProgress) return;
+  if (roleAtTrigger !== 'admin' && roleAtTrigger !== 'staff') return;
+  if (document.getElementById('live-preview-disclaimer-modal')) return;
+
+  Modal.open({
+    title: 'Live Preview',
+    centered: true,
+    hideHeader: true,
+    bodyHtml: `
+      <div class="lp-disclaimer-wrap" id="live-preview-disclaimer-modal">
+        <ul class="lp-disclaimer-list">
+          <li class="lp-disclaimer-item">
+            <span class="lp-bullet-dot" aria-hidden="true"></span>
+            <span>Sample data only.</span>
+          </li>
+          <li class="lp-disclaimer-item">
+            <span class="lp-bullet-dot" aria-hidden="true"></span>
+            <span>Changes won't be saved.</span>
+          </li>
+          <li class="lp-disclaimer-item">
+            <span class="lp-bullet-dot" aria-hidden="true"></span>
+            <span>Data resets automatically on exit or refresh.</span>
+          </li>
+        </ul>
+        <div class="lp-modal-actions">
+          <button type="button" class="lp-btn-cancel" id="lp-cancel-btn">Cancel</button>
+          <button type="button" class="lp-btn-continue" id="lp-continue-btn">Continue</button>
+        </div>
+      </div>
+    `,
+    onMount(modalEl) {
+      const cancelBtn = modalEl.querySelector('#lp-cancel-btn');
+      const continueBtn = modalEl.querySelector('#lp-continue-btn');
+      let actionLocked = false;
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          if (actionLocked) return;
+          Modal.close();
+        });
+      }
+
+      if (continueBtn) {
+        continueBtn.addEventListener('click', () => {
+          if (actionLocked || livePreviewAuthInProgress) return;
+          const activeRole = selectedRole === 'admin' || selectedRole === 'staff' ? selectedRole : roleAtTrigger;
+          if (activeRole !== roleAtTrigger) {
+            Modal.close();
+            showToast('Login role changed. Please tap Live Preview! again.', 'warning');
+            return;
+          }
+          actionLocked = true;
+          continueBtn.disabled = true;
+          if (cancelBtn) cancelBtn.disabled = true;
+          Modal.close();
+          startLivePreviewSession(activeRole);
+        });
+      }
+    }
+  });
+}
+
 function renderLoginPage(container) {
   if (typeof viewportCleanup === 'function') {
     viewportCleanup();
@@ -8081,6 +8202,14 @@ function renderLoginPage(container) {
           ${ICONS.arrowRight}
         </button>
 
+        ${
+          selectedRole !== 'superadmin'
+            ? `<button type="button" id="live-preview-btn" class="btn btn-block login-live-preview-btn">
+          <span>Live Preview!</span>
+        </button>`
+            : ''
+        }
+
         <div class="login-security-strip">
           <span class="login-security-icon">${ICONS.shieldCheck}</span>
           <span class="login-security-text">Secure access for authorized garage users</span>
@@ -8213,6 +8342,16 @@ function bindLoginEvents(container) {
       passwordInput.type = showPassword ? 'text' : 'password';
       toggleBtn.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
       toggleBtn.innerHTML = showPassword ? ICONS.eyeOff : ICONS.eye;
+    });
+  }
+
+  // Live Preview! button (Owner & Staff only — opens common disclaimer popup)
+  const livePreviewBtn = container.querySelector('#live-preview-btn');
+  if (livePreviewBtn) {
+    livePreviewBtn.addEventListener('click', () => {
+      if (livePreviewAuthInProgress) return;
+      if (selectedRole !== 'admin' && selectedRole !== 'staff') return;
+      openLivePreviewDisclaimerModal(selectedRole);
     });
   }
 
